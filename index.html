@@ -14,7 +14,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#ffffff">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Atkinson+Hyperlegible+Next:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:ital,wdth,wght@0,75..125,200..900;1,75..125,200..900&display=swap">
 <style>
 :root{
   --green-50:#F0FDF9;--green-100:#C0F7EA;--green-200:#91F1DA;--green-300:#67CFB8;--green-400:#40A28C;
@@ -24,7 +24,7 @@
   --text-primary:var(--green-800);--text-strong:var(--green-900);--text-secondary-strong:var(--grey-800);--text-quaternary:var(--grey-500);--text-brand:var(--green-600);--text-on-brand:#fff;--text-on-brand-muted:var(--green-200);--bg-tertiary:var(--grey-100);--bg-brand-solid:var(--green-700);--bg-brand-secondary:var(--green-100);--fg-brand-secondary:var(--green-500);--text-secondary:var(--grey-700);--text-tertiary:var(--grey-600);--bg-primary:#fff;--bg-secondary:var(--grey-50);--bg-brand-soft:var(--green-50);--border-primary:var(--grey-200);--border-secondary:var(--grey-100);--fg-brand:var(--green-700);--text-xs:12px;--text-sm:14px;--text-md:16px;--text-lg:18px;--text-2xs:12px;/* was 11px: nothing in the app goes under 12px */--text-xl:20px;--text-2xl:22px;--text-3xl:24px;--text-4xl:28px;--text-title:26px;--map-water:#AAD3DF;--map-me:#2F6FED;--display-xs:24px;--display-sm:30px;--lh-xs:18px;--lh-sm:20px;--lh-md:24px;--lh-lg:28px;--lh-xl:30px;--radius-xxs:2px;--radius-xs:4px;--radius-sm:6px;--radius-md:8px;--radius-lg:10px;--radius-xl:12px;--radius-2xl:16px;--radius-3xl:20px;--radius-4xl:24px;--radius-5xl:28px;
   /* Tracking has three jobs: tight for display headings, caps for uppercase micro
      labels, wide for a deliberately spaced banner. Eight ad-hoc values did these three. */
-  --track-tight:-.01em;--track-caps:.05em;--track-wide:.1em;--radius-full:9999px;
+  --track-tight:-.01em;--track-caps:.05em;--wdth-body:100;--wdth-title:82;--wdth-tab:88;--wdth-label:76;--track-wide:.1em;--radius-full:9999px;
   /* Selected-tab indicator. One definition for every tab bar in the app. */
   --ico-plus:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>');
   --tab-indicator-h:3px;
@@ -32,7 +32,7 @@
   --tab-gap-above:20px;--tab-label:var(--grey-500);--ov-gap:20px;--space-group:24px;--space-label:8px;--space-sibling:12px;   /* clear space above any tab bar */
   --action:var(--green-500);--action-hover:var(--green-600);--action-soft:var(--green-50);--action-soft-hover:var(--green-100);--line:var(--grey-100);--focus:var(--green-500);--danger:var(--alert);--danger-soft:#FBEAE6;--btn-lg:48px;--btn-md:40px;--btn-sm:36px;--radius-pill:var(--radius-full);--radius-card:12px;
   --apricot-50:#FFF6EB;--apricot-100:#FFE8CC;--apricot-200:#FFD199;--apricot-300:#FFB866;--apricot-400:#FB9E3C;--apricot-500:#E8821E;--apricot-600:#C26614;--apricot-700:#934C10;--apricot-800:#66350D;--apricot-900:#3D2008;--maybe:var(--apricot-300);--maybe-soft:var(--apricot-100);--maybe-ink:var(--apricot-700);--text-on-tertiary:var(--apricot-900);--wait:#434643;--alert:#BC3E2B;
-  --display:Archivo,system-ui,sans-serif;--body:"Atkinson Hyperlegible Next",system-ui,sans-serif;
+  --display:"Mona Sans",system-ui,sans-serif;--body:"Mona Sans",system-ui,sans-serif;
 }
 *{box-sizing:border-box}
 body{margin:0;background:#EEF1EF;font-family:var(--body);line-height:1.5;color:var(--text-primary);display:flex;justify-content:center;padding:24px 12px;min-height:100vh}
@@ -59,6 +59,9 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .hidden{display:none!important}
 svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
 svg.i.sm{width:16px;height:16px}
+
+svg.i.sp,svg.i.sm.sp,svg.i.xs.sp{stroke-width:1.65}
+.banner svg.i.sp,.dbanner svg.i.sp,.gbanner svg.i.sp{stroke-width:1.5}
 
 /* top bar */
 .topbar{display:flex;align-items:center;gap:12px;padding:8px 0 12px}
@@ -95,11 +98,33 @@ svg.i.sm{width:16px;height:16px}
 .arearow.nudge{animation:arNudge .35s ease}
 @keyframes arNudge{20%,60%{transform:translateX(-4px)}40%,80%{transform:translateX(4px)}}
 .arhint{margin:12px 2px 4px}
+/* Join group: App Store "Get" morph (see the group view). */
+#joinGroup{position:relative;overflow:hidden;margin-left:auto;margin-right:auto;
+  transition:width .34s cubic-bezier(.2,.8,.2,1),height .28s ease,margin .28s ease,opacity .22s ease,transform .12s ease}
+#joinGroup:active{transform:scale(.97)}
+#joinGroup .jlabel{transition:opacity .12s ease}
+#joinGroup .jring{position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;opacity:0;transition:opacity .18s ease .18s;overflow:visible}
+#joinGroup.joining{padding:0;pointer-events:none}
+#joinGroup.joining .jlabel{opacity:0}
+#joinGroup.joining .jring{opacity:1}
+#joinGroup .jring circle{fill:none;stroke-width:3}
+#joinGroup .jtrk{stroke:rgba(255,255,255,.28)}
+#joinGroup .jarc{stroke:var(--text-on-brand);stroke-linecap:round;stroke-dasharray:126;stroke-dashoffset:94;transform-origin:24px 24px;animation:jspin .7s linear infinite}
+#joinGroup.jdone .jarc{animation:none;stroke-dashoffset:0;transition:stroke-dashoffset .25s ease-out}
+#joinGroup .jtick{fill:none;stroke:var(--text-on-brand);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24}
+#joinGroup.jdone .jtick{animation:fxDraw .28s ease-out .12s forwards}
+#joinGroup.jdone{animation:fxPop .4s cubic-bezier(.3,1.6,.5,1)}
+#joinGroup.jgone{height:0!important;margin-top:0!important;margin-bottom:0!important;opacity:0;transform:scale(.6)}
+.gsum .tag.jpop{animation:fxPop .45s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes jspin{to{transform:rotate(360deg)}}
 #sharePop:focus{outline:none}
 #h-disc.fx-refresh{animation:fxRise .4s ease both}
 @media (prefers-reduced-motion:reduce){.arearow,.loc.settle,.loc.settle #locName,#h-disc.fx-refresh,.arearow.nudge,.arearow.picked .archeck{animation:none}.loc .locchev{transition:none}}
 .loc{flex:1;min-width:0;background:var(--bg-secondary);border:1px solid var(--border-secondary);border-radius:var(--radius-full);padding:8px 16px;display:flex;align-items:center;gap:8px;font-weight:600;font-size:var(--text-sm);white-space:nowrap;overflow:hidden}
-h1.page{font-family:var(--display);font-size:var(--display-xs);margin:4px 0 12px}
+h1.page{font-family:var(--display);font-size:var(--display-xs);margin:4px 0 12px;text-transform:uppercase;letter-spacing:.02em;font-variation-settings:'wdth' var(--wdth-title)}/* Screen titles are navigation, not content: four fixed words someone glances at
+   to answer "where am I". Caps mark them as chrome and keep them distinct from
+   anything a person wrote. Done here rather than in the markup so screen readers
+   still announce "Calendar". Card titles and game headings stay sentence case. */
 .pagehead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 0 12px}.pagehead h1.page{margin:0}
 h2.sec{font-family:var(--display);font-size:var(--text-lg);margin:20px 0 20px;display:flex;align-items:center;gap:8px}
 /* Quiet section label: the same small grey capitals Home uses for "This week". For busy
@@ -165,7 +190,9 @@ h2.sec .more{margin-left:auto;font-family:var(--body);font-size:var(--text-sm);p
 .gcard .gtxt{padding:12px 12px 12px;flex:1}
 .gcard .gtxt b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.5em;font-size:var(--text-sm);line-height:1.25}
 .gcard .gtxt span{display:block;font-size:var(--text-xs);color:var(--text-tertiary);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ecard h3{font-family:var(--display);font-size:var(--text-md);margin:12px 0 2px}
+.ecard h3{font-family:var(--display);font-size:var(--text-lg);margin:12px 0 2px;line-height:1.28}/* 18px, not 16. Condensing the titles freed enough width that every game title
+   in the data still sets on one line even at 20px, and the step restores the
+   gap between the title and the uppercase meta row beneath it. */
 .ecard .when{font-size:var(--text-xs);font-weight:600;letter-spacing:var(--track-caps);text-transform:uppercase;color:var(--text-tertiary)}
 .ecard .by{font-size:var(--text-sm);color:var(--text-secondary);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .going{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:var(--text-sm);font-weight:600}
@@ -468,6 +495,7 @@ fieldset.q legend{font-weight:700;font-size:var(--text-sm);padding:0 4px}
    nothing else. Track, indicator, bleed and the gap above all come from the shared
    tab rule, so a variant cannot drift from the rest of the app again. */
 .ttabs.seg3{display:flex;gap:24px;background:none;border:0;border-radius:0;overflow-x:auto;scrollbar-width:none}
+#tab-calendar > .calsticky > .ttabs.seg3{padding-top:0;padding-bottom:0}
 .ttabs::-webkit-scrollbar{display:none}
 .ttabs button,.ttabs.seg2 button,.ttabs.seg3 button{flex:0 0 auto;border:0;background:none;border-radius:0;padding:8px 0 12px;font:inherit;font-weight:600;font-size:var(--text-md);color:var(--tab-label);cursor:pointer;position:relative;display:inline-flex;align-items:center;gap:8px}
 .ttabs button[aria-selected="true"],.ttabs button[aria-pressed="true"],.ttabs.seg2 button[aria-pressed="true"],.ttabs.seg3 button[aria-pressed="true"]{background:none;color:var(--text-primary);font-weight:800}
@@ -2329,6 +2357,20 @@ h3{font-family:var(--display);font-size:var(--text-md);font-weight:700;line-heig
 /* Going badge on a Calendar card: white, so it reads as a solid badge on the pale green card
    instead of an empty outline in the same colour. */
 #calList .calcard .tag.in{background:var(--bg-primary)}.pplbody .fh .count{color:var(--text-tertiary);font-weight:600}
+
+/* Mona Sans carries the whole interface. Its width axis does the work two
+   families used to do: titles sit condensed, body sits at normal width, and the
+   small caps labels go tighter still so they fit their chips. */
+body{font-variation-settings:'wdth' var(--wdth-body);font-variant-numeric:slashed-zero}
+/* Slashed zero is the one legibility alternate Mona exposes, and it covers every
+   time, date, price and count in the app. */
+h3,h1.page,.dtitle,.dhero h1,.onb h1,.intro-panel h1,.onb-brand,.intro-brand,
+.hero .big,.ecard h3{font-variation-settings:'wdth' var(--wdth-title);letter-spacing:-.005em}
+/* Condensed enough to put Venues back inside the strip, not so condensed that the
+   tab labels stop matching the body text under them. */
+.ttabs button,.ttabs.seg2 button,.ttabs.seg3 button{font-variation-settings:'wdth' var(--wdth-tab)}
+/* Small uppercase labels sitting inside fixed-size chips. */
+.ncourt small,.datechip span,.dtile small,.cmlegend,.sz{font-variation-settings:'wdth' var(--wdth-label)}
 </style>
 </head>
 <body>
@@ -2633,20 +2675,28 @@ h3{font-family:var(--display);font-size:var(--text-md);font-weight:700;line-heig
 const SPORT_ICON={
   all:'<rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/>',
   tennis:'<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6c3 3 3 9.8 0 12.8"/><path d="M18.4 5.6c-3 3-3 9.8 0 12.8"/>',
-  padel:'<g transform="rotate(-30 12 12)"><rect x="6.5" y="2" width="11" height="13" rx="5.5"/><path d="M12 15v7"/><circle cx="10" cy="7" r=".6" fill="currentColor"/><circle cx="14" cy="7" r=".6" fill="currentColor"/><circle cx="12" cy="10" r=".6" fill="currentColor"/></g>',
+  padel:'<g transform="rotate(-32 12 12)"><path d="M12 2.5c3.7 0 6.2 2.9 6.2 6.4 0 3.7-2.7 6-6.2 6s-6.2-2.3-6.2-6C5.8 5.4 8.3 2.5 12 2.5Z"/><path d="M12 15v6.5"/><circle cx="9.9" cy="8" r="1"/><circle cx="14.1" cy="8" r="1"/><circle cx="12" cy="11.4" r="1"/></g>',
   pickleball:'<circle cx="12" cy="12" r="9"/><circle cx="9" cy="9" r="1"/><circle cx="15" cy="9" r="1"/><circle cx="12" cy="15" r="1"/>',
-  badminton:'<circle cx="12" cy="19" r="3"/><path d="M10 16.5 6 4"/><path d="M14 16.5 18 4"/><path d="M12 16V3"/><path d="M6 4c4-1.3 8-1.3 12 0"/><path d="M7.5 9h9"/>',
+  badminton:'<circle cx="12" cy="18.6" r="2.9"/><path d="M10.1 16.4C8.4 12.5 7 8.2 6.3 4.6"/><path d="M13.9 16.4c1.7-3.9 3.1-8.2 3.8-11.8"/><path d="M12 15.7V3.4"/><path d="M6.3 4.6c3.8-1.6 7.6-1.6 11.4 0"/><path d="M7.8 9.4c2.8-1 5.6-1 8.4 0"/>',
   basketball:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3v18"/><path d="M5.6 5.6c3.4 3.4 3.4 9.4 0 12.8"/><path d="M18.4 5.6c-3.4 3.4-3.4 9.4 0 12.8"/>',
   football:'<circle cx="12" cy="12" r="9"/><path d="M12.00 9.00 L14.85 11.07 L13.76 14.43 L10.24 14.43 L9.15 11.07z" fill="currentColor" stroke-width="1"/><path d="M12.00 9.00L12.00 5.40" stroke-width="1.4"/><path d="M12.00 5.40 L9.83 3.89 L14.17 3.89z" fill="currentColor" stroke-width="1"/><path d="M14.85 11.07L18.28 9.96" stroke-width="1.4"/><path d="M18.28 9.96 L19.04 7.43 L20.39 11.56z" fill="currentColor" stroke-width="1"/><path d="M13.76 14.43L15.88 17.34" stroke-width="1.4"/><path d="M15.88 17.34 L18.53 17.29 L15.01 19.84z" fill="currentColor" stroke-width="1"/><path d="M10.24 14.43L8.12 17.34" stroke-width="1.4"/><path d="M8.12 17.34 L8.99 19.84 L5.47 17.29z" fill="currentColor" stroke-width="1"/><path d="M9.15 11.07L5.72 9.96" stroke-width="1.4"/><path d="M5.72 9.96 L3.61 11.56 L4.96 7.43z" fill="currentColor" stroke-width="1"/>',
-  afl:'<g transform="rotate(-35 12 12)"><ellipse cx="12" cy="12" rx="10" ry="6"/><path d="M4 12h16"/><path d="M10 10.5v3M12 10.5v3M14 10.5v3"/></g>',
-  nrl:'<g transform="rotate(-35 12 12)"><ellipse cx="12" cy="12" rx="10" ry="6"/><path d="M6.5 7.5c1.5 3 1.5 6 0 9"/><path d="M17.5 7.5c-1.5 3-1.5 6 0 9"/><path d="M12 6v12"/></g>',
-  golf:'<path d="M9 19V3l8 3.5L9 10"/><ellipse cx="12" cy="19.5" rx="7.5" ry="2"/>',
-  cricket:'<g transform="rotate(35 11 11)"><rect x="8.5" y="1.5" width="5" height="12.5" rx="1.6"/><path d="M11 14v6.5"/></g><circle cx="18.5" cy="18.5" r="2.6"/>',
-  netball:'<path d="M20 2.5v19"/><path d="M20 6h-2.5"/><ellipse cx="11" cy="6.5" rx="6.5" ry="1.8"/><path d="M4.8 7.2 7.5 14h7l2.7-6.8"/><path d="M9 8.2l.8 5.8M13 8.2l-.8 5.8"/><circle cx="11" cy="19.5" r="2.5"/>',
-  touch:'<g transform="rotate(-35 14 12)"><ellipse cx="14" cy="12" rx="7.5" ry="4.6"/><path d="M9.5 12h9"/></g><path d="M2 9h3.5M1.5 13h3M2.5 17h3"/>',
+  afl:'<g transform="rotate(-30 12 12)"><ellipse cx="12" cy="12" rx="9.8" ry="5.9"/><path d="M3 12c3.2-1.3 14.8-1.3 18 0"/><path d="M10 10.4v3.3M13 10.4v3.3"/></g>',
+  nrl:'<g transform="rotate(-30 12 12)"><ellipse cx="12" cy="12" rx="9.5" ry="5.8"/><path d="M7 7.3c1.9 3 1.9 6.4 0 9.4M17 7.3c-1.9 3-1.9 6.4 0 9.4"/></g>',
+  golf:'<path d="M8.5 20.6V3"/><path d="M8.5 4c2.9-1.7 5.4 1.5 8.2 0v5.4c-2.8 1.5-5.3-1.7-8.2 0z"/><ellipse cx="11.5" cy="20.6" rx="7" ry="1.7"/>',
+  cricket:'<g transform="rotate(26 12 12)"><path d="M8.6 2.4h6.8a1.7 1.7 0 0 1 1.7 1.8l-.7 10.6a1.7 1.7 0 0 1-1.7 1.6H9.3a1.7 1.7 0 0 1-1.7-1.6L6.9 4.2a1.7 1.7 0 0 1 1.7-1.8Z"/><path d="M12 16.4v5.2"/><path d="M8.6 6.4h6.8"/></g>',
+  netball:'<path d="M18.8 2.6v18.8"/><path d="M18.8 5.6h-3.2"/><ellipse cx="9.4" cy="5.6" rx="6.2" ry="2"/><path d="M3.4 6.8c1.1 5.4 3.4 8.6 6 8.6s4.9-3.2 6-8.6"/>',
+  touch:'<g transform="rotate(-28 14.5 12)"><ellipse cx="14.5" cy="12" rx="7" ry="4.4"/><path d="M10.1 12h8.8"/></g><path d="M2.4 8.3c1.2-.4 2.3-.5 3.3-.3M1.4 12.2c1.5-.5 2.8-.6 4-.4M2.4 16.1c1.2-.4 2.3-.5 3.3-.3"/>',
+  squash:'<g transform="rotate(-34 12 12)"><ellipse cx="12" cy="8.4" rx="5.4" ry="6.6"/><path d="M12 15v6.6"/></g>',
+  tabletennis:'<g transform="rotate(-22 11 8.8)"><circle cx="11" cy="8.8" r="5.8"/><path d="M11 14.6v5.8"/></g><circle cx="20" cy="5.2" r="1.8"/>',
+  futsal:'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M12 5v14"/><circle cx="12" cy="12" r="2.6"/><path d="M2 9.5h2.5V15H2M22 9.5h-2.5V15H22"/>',
+  bowls:'<circle cx="12" cy="12" r="9"/><path d="M15.4 5.2c1.6 1.8 2.5 4.2 2.5 6.8s-.9 5-2.5 6.8"/><path d="M19 9.2c.6 1.5.6 4.1 0 5.6"/>',
+  rugby:'<path d="M5.5 21.5V3.5M18.5 21.5V3.5M3.5 9h17"/>',
+  hockey:'<path d="M17.6 2.4 8.4 16.4a4.4 4.4 0 0 0 7.6 4.4l.9-1.4"/>',
+  climbing:'<path d="M4.8 16.6c-1.4-4 .8-8.4 5-10.1 4.2-1.7 9 .1 10.8 4 .7 1.5.2 3.3-1.2 4.2l-9.8 6.2c-1.7 1.1-4-.2-4.8-2.3Z"/><circle cx="10.6" cy="11.4" r="1.3"/>',
+  running:'<path d="M2.4 18.8v-4.6c0-.7.5-1.2 1.2-1.3 2.4-.1 4.4-1.1 5.8-3.1a1.2 1.2 0 0 1 1.9-.1l1.2 1.3c2.2 2.2 4.8 3.6 7.8 4.3 1.1.2 1.9 1.2 1.9 2.4v1.1z"/><path d="M9.6 12.4 7.4 15M12.6 14.2l-2 2.4"/>',
   volleyball:'<circle cx="12" cy="12" r="10"/><path d="M11.1 7.1a16.55 16.55 0 0 1 10.9 4"/><path d="M12 12a12.6 12.6 0 0 1-8.7 5"/><path d="M16.8 13.6a16.55 16.55 0 0 1-9 7.5"/><path d="M20.7 17a12.8 12.8 0 0 0-8.7-5 13.3 13.3 0 0 1 0-10"/><path d="M6.3 3.8a16.55 16.55 0 0 0 1.9 11.5"/>'
 };
-const ico=(k,cls='i')=>`<svg class="${cls}" viewBox="0 0 24 24">${SPORT_ICON[k]||SPORT_ICON.all}</svg>`;
+const ico=(k,cls='i')=>`<svg class="${cls} sp" viewBox="0 0 24 24">${SPORT_ICON[k]||SPORT_ICON.all}</svg>`;
 // Free-licence photos bundled with the page (the artifact host blocks remote images). If one fails, the sport icon shows.
 const BRAND='Campa'; // provisional (chosen by Joseph 13 Nov 2026 to use first; overseas trade mark check and attorney review outstanding). Replace via this constant.
 const LINK_HOST='join'+BRAND.toLowerCase()+'.com'; // placeholder domain, not registered (campa.com, .app and .io belong to others)
@@ -2845,9 +2895,12 @@ function cropSave(){
   document.getElementById('pickNext').onclick=go;
   addEventListener('resize',()=>{if(!document.getElementById('cropWrap').hidden)cropShow(_crop.i);});
 })();
-const SPORTS=['all','tennis','padel','pickleball','badminton','basketball','football','afl','nrl','touch','netball','cricket','volleyball','golf'];
-const SPORT_LABEL={football:'Soccer',afl:'AFL',nrl:'NRL',touch:'Touch & Oztag'};
+const SPORT_LABEL={football:'Soccer',afl:'AFL',nrl:'NRL',touch:'Touch & Oztag',tabletennis:'Table tennis',bowls:'Lawn bowls',rugby:'Rugby union',climbing:'Bouldering'};
 const label=s=>SPORT_LABEL[s]||s[0].toUpperCase()+s.slice(1);
+/* Tennis and padel lead: they are the pilot sports and the first chips anyone sees.
+   The rest sort by the label on screen, so a 21-item picker is predictable to scan
+   and a sport added later lands in the right place on its own. */
+const SPORTS=['all','tennis','padel',...['pickleball','badminton','squash','tabletennis','basketball','football','futsal','afl','nrl','rugby','touch','netball','cricket','hockey','volleyball','golf','bowls','climbing','running'].sort((a,b)=>label(a).localeCompare(label(b)))];
 const DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
 const MON3=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const gameDate=g=>{const d=new Date(2026,10,9+(g.day||0)+7*(g.week||0));return d;};
@@ -3080,7 +3133,7 @@ const vibeName=v=>(VIBES.find(x=>x[0]===v)||[])[1]||'';
 const vibeDesc=v=>(VIBES.find(x=>x[0]===v)||[])[2]||'';
 const vibeOf=g=>g.vibe||'social';
 const vibeChip=g=>`<span class="vibe v-${vibeOf(g)}">${vibeName(vibeOf(g))}</span>`;
-const RACKET={tennis:1,padel:1,pickleball:1,badminton:1};
+const RACKET={tennis:1,padel:1,pickleball:1,badminton:1,squash:1,tabletennis:1};
 const POS={cricket:['Any','Batter','Bowler','All-rounder','Wicketkeeper'],netball:['Any','Shooter','Midcourt','Defence'],touch:['Any','Middle','Link','Wing'],football:['Any','Goalkeeper','Defence','Midfield','Attack'],basketball:['Any','Guard','Forward','Centre'],volleyball:['Any','Setter','Hitter','Libero','Blocker']};
 const CHECK=[['How long have you played?',['Just starting','Under 2 years','2 to 5 years','5 years or more']],['How do rallies usually go?',['A few shots at a time','I can keep a steady rally','I can change pace and direction','I control the point']],['Do you play competition?',['No','Social comps only','Club competition','Higher level competition']],['How often do you play?',['Now and then','Twice a month','Weekly','Several times a week']]];
 let tab='home', stack=[];
@@ -3713,7 +3766,7 @@ function nightNotes(g){const gear=GEAR[g.sport];const sent=g.notes||{};
 function nightHTML(g){
   if(g.mine!=='in'||g.cancelled||isSched(g))return '';
   const h=hoursLeft(g);if(h<-((g.dur||90)/60))return '';
-  const rs=myRounds(g);const unit=g.sport==='golf'?'Group':'Court';
+  const rs=myRounds(g);const unit=g.sport==='golf'?'Group':g.sport==='bowls'?'Rink':'Court';
   let body='';
   if(rs){
     body=rs.map(r=>r.court?`<div class="nround"><div class="ncourt"><small>${unit}</small><b>${r.court}</b></div><div class="nt"><b>${rs.length>1?'Round '+(r.ri+1)+' · ':''}${r.t}</b>${r.partner.length?`<span>With ${esc(andList(r.partner))}</span>`:''}${r.opp.length?`<span>Against ${esc(andList(r.opp))}</span>`:''}</div></div>`
@@ -3801,7 +3854,7 @@ function renderDetail(){
     <div class="list">${top||emptyState(EI.users,'No one yet','Be the first to join this game.')}</div>
     ${isHost(g)?`<div id="otPanel"></div>`:''}
     ${isHost(g)&&payOf(g).mode!=='free'?hostPayments(g):''}
-    ${g.one?'':isHost(g)?`<button class="btn btn-secondary btn-block" id="buildTeams" style="margin-top:12px">Build ${RACKET[g.sport]?"courts":"teams"} by level</button>`:`<details class="grules teamsdd" id="teamsDD"><summary>${RACKET[g.sport]?"Courts":"Teams"} by level <span>preview</span></summary><div id="teams"></div></details>`}
+    ${g.one||NO_TEAMS[g.sport]?'':isHost(g)?`<button class="btn btn-secondary btn-block" id="buildTeams" style="margin-top:12px">Build ${RACKET[g.sport]?"courts":"teams"} by level</button>`:`<details class="grules teamsdd" id="teamsDD"><summary>${RACKET[g.sport]?"Courts":"Teams"} by level <span>preview</span></summary><div id="teams"></div></details>`}
     ${isHost(g)?'<div id="teams"></div>':''}
     <div class="list" style="margin-top:16px"><button class="row" data-view="venue"><div class="sicon"><svg class="i" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></div><div class="main"><b>Venue and booking</b><span>${esc(g.venue)} · courts, parking and directions</span></div>${chevron()}</button></div>`;
   const bar=document.getElementById('rsvpBar');
@@ -4202,8 +4255,12 @@ function orgTool(g,k){
    anything draggable, and the tap route is also what makes it work on a keyboard.
    Swapping rather than free movement keeps the sides even, which is the whole point
    of balancing them. */
-const PER_SIDE={tennis:4,padel:4,pickleball:4,badminton:4,basketball:10,football:10,
-  volleyball:8,afl:18,nrl:14,touch:12,netball:14,cricket:16,golf:4};
+const PER_SIDE={tennis:4,padel:4,pickleball:4,badminton:4,squash:4,tabletennis:4,basketball:10,football:10,
+  futsal:10,volleyball:8,afl:18,nrl:14,rugby:14,touch:12,netball:14,cricket:16,hockey:16,golf:4,bowls:8,
+  climbing:8,running:20};
+/* Nobody splits a run club or a bouldering session into teams, so the organiser
+   is not offered a team builder for these. */
+const NO_TEAMS={running:1,climbing:1};
 let teamPlan=null, teamPick=null;
 const lvlOf=n=>LEVEL[n]??3;
 const sideSum=a=>a.reduce((t,n)=>t+lvlOf(n),0);
@@ -4552,7 +4609,26 @@ const VIEWS={
       </div>
       <div style="height:80px"></div>`,
       after(){
-        const j=document.getElementById('joinGroup'); if(j) j.onclick=()=>{g.member=true;g.role='Player';g.members++;renderGroups();toast(`You joined ${g.name}.`);route();};
+        if(groupJoinFx===g.name){groupJoinFx=null;
+          const row=document.querySelector('#screen-sub .gsum .meta-row');
+          if(row){const t=row.querySelector('.tag.in'),n=row.querySelector('span');
+            if(n){n.classList.add('tick-up');n.style.display='inline-block';}
+            if(t){t.classList.add('jpop');}}}
+        const j=document.getElementById('joinGroup'); if(j) j.onclick=()=>{
+          /* App Store "Get" style: the button folds into a circle, a ring spins, completes
+             into a tick with a success haptic, then the button tucks away and the Member
+             badge and member count update in place. */
+          if(j.classList.contains('joining'))return;
+          const commit=()=>{g.member=true;g.role='Player';g.members++;renderGroups();groupJoinFx=g.name;route();toast(`You joined ${g.name}.`);};
+          if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){haptic('success');commit();return;}
+          haptic('tap');
+          j.style.width=j.offsetWidth+'px';j.setAttribute('aria-busy','true');j.setAttribute('aria-label','Joining '+g.name);
+          j.innerHTML=`<span class="jlabel">${j.textContent}</span><svg class="jring" viewBox="0 0 48 48" aria-hidden="true"><circle class="jtrk" cx="24" cy="24" r="20"/><circle class="jarc" cx="24" cy="24" r="20"/><path class="jtick" d="M16.5 24.5l5 5 10-10.5"/></svg>`;
+          j.getBoundingClientRect();j.classList.add('joining');j.style.width='48px';
+          setTimeout(()=>{j.classList.add('jdone');haptic('success');},900);
+          setTimeout(()=>{j.style.height=j.offsetHeight+'px';j.getBoundingClientRect();j.classList.add('jgone');},1450);
+          setTimeout(commit,1750);
+        };
         g._leave=()=>{if(g.organiser==='You'){toast('You run this group. Hand it to another organiser before leaving.');return;}confirmBox('Leave '+g.name+'?','You will be removed from its games and chats. You can ask to join again later.','Leave group',()=>{g.member=false;g.members--;['in','maybe','wait'].forEach(k=>games.filter(x=>x.group===g.name).forEach(x=>{const i=x[k].indexOf('You');if(i>-1){x[k].splice(i,1);x.mine=null;}}));renderGroups();renderHome();toast(`You left ${g.name}.`);route();},true);};
       }};
   },
@@ -5512,6 +5588,7 @@ function gamesOn(d){
   return calGames().filter(g=>g.day===wd&&((g.week||0)===wk||(wk>=0&&g.series&&!g.seriesOf&&!g.cancelled&&(g.week||0)<wk&&wk<8)));
 }
 let calWeek=0, calMonth=10;
+let groupJoinFx=null;
 function renderCalendar(){
   const _cg=document.getElementById('calGrid'),_ph=_cg?_cg.offsetHeight:0,_pk=renderCalendar._k,_nk=calView+':'+(calView==='agenda'?calWeek:calMonth);
   document.getElementById('calMine').setAttribute('aria-pressed',String(calMode==='mine'));
@@ -7338,9 +7415,25 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-cohost]');
   /* --tab-gap-above is the air the eye sees: from the lowest ink above the bar to the
      top of the bar's own content. Elements above differ in their own bottom padding and
      the bar has its own top padding, so a plain margin left gaps from 30px to 42px. */
+  /* Distance from the top of a main screen's content box down to its tab labels. */
+  const MAIN_TAB_TOP = 60;
   const tabGap = bar => {
     if (bar.hasAttribute('data-nogap')) return;
     const btn = bar.querySelector('button'); if (!btn) return;
+    /* The five main screens each carry a different header above the strip: an avatar
+       row on Home, a title and a button on Alerts and Groups, a bare title on
+       Calendar. Holding a constant gap under each one put the strip in four
+       different places, so it jumped as you moved through the bottom nav. These
+       bars are pinned to one height instead, measured from the screen itself. */
+    const scr = bar.closest('.screen');
+    if (scr && scr.id.startsWith('tab-') && bar === scr.querySelector('.ttabs')) {
+      const want = scr.getBoundingClientRect().top
+        + (parseFloat(getComputedStyle(scr).paddingTop) || 0) + MAIN_TAB_TOP;
+      const cur = parseFloat(getComputedStyle(bar).marginTop) || 0;
+      const next = cur + (want - btn.getBoundingClientRect().top);
+      if (Math.abs(next - cur) > 0.5) bar.style.marginTop = next.toFixed(1) + 'px';
+      return;
+    }
     const want = parseFloat(getComputedStyle(bar).getPropertyValue('--tab-gap-above'));
     if (!isFinite(want)) return;
     const kids = [...btn.querySelectorAll('*')].filter(e => e.getBoundingClientRect().height > 2);
