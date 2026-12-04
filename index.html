@@ -2743,6 +2743,23 @@ nav.tabs.mini{padding:4px 6px calc(4px + env(safe-area-inset-bottom,0px))!import
 @keyframes splashIn{from{opacity:0;transform:scale(.86)}to{opacity:1;transform:none}}
 @keyframes splashUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.splash-mark,.splash-name,.splash-line{animation:none}.splash{transition:opacity .2s linear,visibility 0s linear .2s}}
+/* Communities (Joseph, 4 Dec 2026). One row per community with its group pictures
+   stacked; tap to open. Groups inside are indented under a hairline so the layer reads. */
+.comm{border-bottom:1px solid var(--border-secondary)}
+.comm .commhead{border-bottom:0}
+.commstack{position:relative;width:58px;height:46px;flex:0 0 auto}
+.commstack .gthumb{position:absolute;top:0;width:40px;height:40px;border:2px solid var(--bg-primary);border-radius:var(--radius-lg)}
+.commstack .gthumb:nth-child(1){left:0;top:6px;z-index:3}
+.commstack .gthumb:nth-child(2){left:9px;top:3px;z-index:2}
+.commstack .gthumb:nth-child(3){left:18px;top:0;z-index:1}
+.commchev{flex:0 0 auto;color:var(--fg-brand-secondary);margin-left:4px;transition:transform .28s cubic-bezier(.22,1,.36,1)}
+.comm.open .commchev{transform:rotate(180deg)}
+.commbody{display:grid;grid-template-rows:0fr;transition:grid-template-rows .32s cubic-bezier(.22,1,.36,1)}
+.comm.open .commbody{grid-template-rows:1fr}
+.commin{overflow:hidden;min-height:0;margin-left:22px;border-left:2px solid var(--border-secondary);padding-left:12px}
+.commin .row:last-child{border-bottom:0}
+.comm:not(.open) .commin{visibility:hidden;transition:visibility 0s linear .32s}
+@media (prefers-reduced-motion:reduce){.commbody,.commchev{transition:none}}
 </style>
 </head>
 <body>
@@ -2857,8 +2874,8 @@ nav.tabs.mini{padding:4px 6px calc(4px + env(safe-area-inset-bottom,0px))!import
   </section>
 
   <!-- GROUPS -->
-  <section class="screen hidden" id="tab-groups" aria-label="Games">
-    <div class="pagehead"><h1 class="page">Games</h1><button class="icon-btn" aria-label="Create a group" id="newGroup"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></svg></button></div>
+  <section class="screen hidden" id="tab-groups" aria-label="Groups">
+    <div class="pagehead"><h1 class="page">Groups</h1><button class="icon-btn" aria-label="Create a group" id="newGroup"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></svg></button></div>
     <div class="homesticky">
     <div class="ttabs" role="tablist" aria-label="Groups sections"><button role="tab" data-pane="g-mine" aria-selected="true" aria-controls="g-mine">Your groups</button><button role="tab" data-pane="g-disc" aria-selected="false" aria-controls="g-disc">Discover</button><button role="tab" data-pane="g-inv" aria-selected="false" aria-controls="g-inv">Invites <span class="tdot">1</span></button></div>
     <div id="gCtl">
@@ -3054,7 +3071,7 @@ nav.tabs.mini{padding:4px 6px calc(4px + env(safe-area-inset-bottom,0px))!import
   <nav class="tabs" aria-label="Main" id="tabs">
     <button data-tab="home" aria-current="page"><span class="ico"><svg class="i" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v10.5a1.5 1.5 0 0 0 1.5 1.5H10v-6h4v6h3.5a1.5 1.5 0 0 0 1.5-1.5V9"/></svg></span>Home</button>
     <button data-tab="notifications"><span class="ico"><svg class="i" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="badge" id="nBadge" aria-hidden="true"></span></span>Alerts</button>
-    <button data-tab="groups"><span class="ico"><svg class="i" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span class="badge hidden" id="gBadge" style="background:var(--fg-brand-secondary)"></span></span>Games</button>
+    <button data-tab="groups"><span class="ico"><svg class="i" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span class="badge hidden" id="gBadge" style="background:var(--fg-brand-secondary)"></span></span>Groups</button>
     <button data-tab="calendar"><span class="ico"><svg class="i" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/></svg></span>Calendar</button>
     <button data-tab="settings"><span class="ico"><svg class="i" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></span>Settings</button>
 </nav>
@@ -3364,10 +3381,17 @@ const games=[
   {id:7,img:'g7',series:true,desc:'Indoor doubles on four courts. Rackets and shuttles provided.',sport:'badminton',title:'Wed badminton',vibe:'social',day:2,time:'7:30pm',venue:'Nerang',level:'2.5 to 3.5',cap:8,group:'Nerang Social Badminton',in:['Kai','Priya','Lou'],maybe:['Sam'],wait:[],mine:null},
   {id:14,img:'g14',series:true,desc:'Saturday afternoon doubles. Stronger rallies, rotating partners.',sport:'badminton',title:'Saturday doubles',vibe:'social',day:5,time:'2:00pm',venue:'Nerang',level:'3.5 and up',cap:8,group:'Nerang Social Badminton',in:['Kai','Alex','Mia','Ben','Tom','Ella','Sam','Noah'],maybe:[],wait:['Ava'],mine:null}
 ];
+/* Communities sit above groups (Joseph, 4 Dec 2026): a club or crew that runs several
+   groups. A group belongs to at most one community; groups with none stand alone. */
+const COMMUNITIES=[
+  {id:'gcrs',name:'Gold Coast Racquet Social',about:'Tennis, padel and pickleball groups run by the same crew across the coast.'}
+];
+const openComm=new Set();
+const commOf=g=>COMMUNITIES.find(c=>c.id===g.community)||null;
 const groups=[
-  {name:'Burleigh Doubles Crew',img:'grp-burleigh',sport:'tennis',members:14,next:'Wed 6:30pm',member:true,role:'Player',privacy:'Private',about:'Social doubles every Saturday morning and a Wednesday night hit. Levels 3.0 to 4.0, all welcome to try a session.',organiser:'Sam'},
-  {name:'Southport Picklers',img:'grp-southport',sport:'pickleball',members:22,next:'Thu 7:00pm',member:true,role:'Organiser',privacy:'Discoverable',about:'Weeknight pickleball mixers and a Sunday drill session. Paddles to borrow, beginners welcome.',organiser:'You'},
-  {name:'Robina Thursday Padel',img:'grp-robina',sport:'padel',members:11,next:'Thu 7:30pm',member:true,role:'Player',privacy:'Private',about:'Small padel crew, mostly intermediate. Thursday nights plus extra sessions when courts free up.',organiser:'Tom'},
+  {name:'Burleigh Doubles Crew',community:'gcrs',img:'grp-burleigh',sport:'tennis',members:14,next:'Wed 6:30pm',member:true,role:'Player',privacy:'Private',about:'Social doubles every Saturday morning and a Wednesday night hit. Levels 3.0 to 4.0, all welcome to try a session.',organiser:'Sam'},
+  {name:'Southport Picklers',community:'gcrs',img:'grp-southport',sport:'pickleball',members:22,next:'Thu 7:00pm',member:true,role:'Organiser',privacy:'Discoverable',about:'Weeknight pickleball mixers and a Sunday drill session. Paddles to borrow, beginners welcome.',organiser:'You'},
+  {name:'Robina Thursday Padel',community:'gcrs',img:'grp-robina',sport:'padel',members:11,next:'Thu 7:30pm',member:true,role:'Player',privacy:'Private',about:'Small padel crew, mostly intermediate. Thursday nights plus extra sessions when courts free up.',organiser:'Tom'},
   {name:'Palmy Hoops',img:'grp-palmy',sport:'basketball',members:30,next:'Wed 6:00pm',member:true,role:'Player',privacy:'Discoverable',about:'Pick-up basketball at the Palm Beach courts. Sunday mornings and Wednesday 3x3.',organiser:'Alex'},
   {name:'Miami Friday Soccer',img:'grp-miami',sport:'football',members:24,next:'Tue 5:30pm',member:true,role:'Player',privacy:'Discoverable',about:'Casual small-sided soccer at Miami. Friday 5-a-side and a Tuesday sunset kick-about.',organiser:'Ben'},
   {name:'Broadbeach Beach Volleyball',img:'grp-broadbeach',sport:'volleyball',members:32,next:'Thu 5:30pm',member:false,privacy:'Discoverable',about:'Beach volleyball on the sand at Broadbeach. Bring sunscreen.',organiser:'Mia'},
@@ -4049,12 +4073,39 @@ function renderMyGames(){const el=document.getElementById('myGames');if(!el)retu
 let gSport='all',gQuery='';const gfilt={role:'any',privacy:'any',size:'any'};
 /* Size bands, because headcount is really a question about what the group feels like: a small one needs you every week, a big one is easy to drop in and out of. */
 const gSize=(n,k)=>k==='any'||(k==='s'?n<15:k==='m'?n>=15&&n<=30:n>30);
-const gPass=g=>(gSport==='all'||g.sport===gSport)&&(gfilt.role==='any'||g.role===gfilt.role)&&(gfilt.privacy==='any'||g.privacy===gfilt.privacy)&&gSize(g.members||0,gfilt.size)&&(!gQuery||(g.name+' '+label(g.sport)+' '+g.about).toLowerCase().includes(gQuery));
+const gPass=g=>(gSport==='all'||g.sport===gSport)&&(gfilt.role==='any'||g.role===gfilt.role)&&(gfilt.privacy==='any'||g.privacy===gfilt.privacy)&&gSize(g.members||0,gfilt.size)&&(!gQuery||(g.name+' '+label(g.sport)+' '+g.about+' '+((commOf(g)||{}).name||'')).toLowerCase().includes(gQuery));
 function gEmpty(){return emptyState(EI.search,'No groups found','Try another sport or search, or clear your filters.','<button class="btn btn-secondary btn-md" id="gClear">Clear search and filters</button>');}
+const unreadOf=g=>myChatKeys(g.name).reduce((a,k)=>a+(chats[k].unread||0),0);
+const ucountHTML=u=>u?`<span class="ucount" aria-label="${u} unread message${u>1?'s':''}">${u}</span>`:'';
+const myGroupRow=g=>`<button class="row" data-group="${esc(g.name)}"><div class="gthumb">${pic(g)}</div><div class="main"><b>${esc(g.name)}</b><span>${label(g.sport)} · ${g.role}</span><span class="rnext">Next ${g.next}</span></div>${ucountHTML(unreadOf(g))}<svg class="i sm rowchev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>`;
+/* Your groups, with each community as one row that opens to show its groups. A community
+   sits where its first group would sort. While a search or filter is on, communities with
+   a match open by themselves so the match is never hidden. */
+function myGroupsHTML(list){
+  const filtering=!!gQuery||gSport!=='all'||Object.values(gfilt).some(v=>v!=='any');
+  const seen=new Set(),out=[];
+  list.forEach(g=>{const c=commOf(g);
+    if(!c){out.push(myGroupRow(g));return;}
+    if(seen.has(c.id))return;seen.add(c.id);
+    const gs=list.filter(x=>x.community===c.id),open=filtering||openComm.has(c.id);
+    const u=gs.reduce((a,x)=>a+unreadOf(x),0),sports=[...new Set(gs.map(x=>label(x.sport)))].join(', ');
+    const all=groups.filter(x=>x.member&&x.community===c.id).length;
+    out.push(`<div class="comm${open?' open':''}" data-comm="${c.id}">
+      <button class="row commhead" type="button" aria-expanded="${open}" aria-controls="cb-${c.id}" data-commtoggle="${c.id}">
+        <div class="commstack" aria-hidden="true">${gs.slice(0,3).map(x=>`<div class="gthumb">${pic(x)}</div>`).join('')}</div>
+        <div class="main"><b>${esc(c.name)}</b><span>Community · ${all} group${all===1?'':'s'}</span><span class="rnext">${esc(sports)}</span></div>
+        ${open?'':ucountHTML(u)}
+        <svg class="i sm commchev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <div class="commbody" id="cb-${c.id}" role="group" aria-label="Groups in ${esc(c.name)}"><div class="commin">${gs.map(myGroupRow).join('')}</div></div>
+    </div>`);
+  });
+  return out.join('');
+}
 function renderGroups(){
   document.getElementById('groupRow').innerHTML=groups.filter(g=>g.member).map(g=>`<button class="gcard" data-group="${esc(g.name)}"><div class="gph">${ico(g.sport)}${pic(g)}</div><div class="gtxt"><b>${g.name}</b><span>Next: ${g.next}</span></div></button>`).join('');
   const mine=groups.filter(g=>g.member&&gPass(g)).sort(GSORTS[gSortBy]),disc=groups.filter(g=>!g.member&&gPass(g)).sort(GSORTS[gSortBy]);
-  document.getElementById('groupList').innerHTML=!groups.some(g=>g.member)?emptyState(EI.users,'No groups yet','Groups you join will show up here.','<button class="btn btn-secondary btn-md" data-pane-go="g-disc">Discover groups</button>'):mine.length?mine.map(g=>`<button class="row" data-group="${esc(g.name)}"><div class="gthumb">${pic(g)}</div><div class="main"><b>${g.name}</b><span>${label(g.sport)} · ${g.role}</span><span class="rnext">Next ${g.next}</span></div>${(()=>{const u=myChatKeys(g.name).reduce((a,k)=>a+(chats[k].unread||0),0);return u?`<span class="ucount" aria-label="${u} unread message${u>1?'s':''}">${u}</span>`:'';})()}<svg class="i sm rowchev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>`).join(''):gEmpty();
+  document.getElementById('groupList').innerHTML=!groups.some(g=>g.member)?emptyState(EI.users,'No groups yet','Groups you join will show up here.','<button class="btn btn-secondary btn-md" data-pane-go="g-disc">Discover groups</button>'):mine.length?myGroupsHTML(mine):gEmpty();
   document.getElementById('groupDisc').innerHTML=disc.length?disc.map(g=>`<button class="row" data-group="${esc(g.name)}"><div class="gthumb">${pic(g)}</div><div class="main"><b>${g.name}</b><span>${label(g.sport)} · ${mem(g.members)}</span><span class="rnext">Next ${g.next}</span></div><svg class="i chev" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>`).join(''):gEmpty();
   const have=['all',...SPORTS.filter(x=>x!=='all'&&groups.some(g=>g.sport===x))];
   document.getElementById('gSports').innerHTML=have.map(x=>`<button class="cat" data-gs="${x}" aria-pressed="${x===gSport}"><span class="ci">${ico(x,'i sm')}</span>${x==='all'?'All groups':label(x)}</button>`).join('');
@@ -5272,8 +5323,15 @@ function pop(){const top=stack[stack.length-1];navFx(top&&NAV_UP.includes(top.ty
 function route(){
   if(!stack.length){goTab(tab);return;}
   const v=stack[stack.length-1];
+  /* A link to something that has gone (a deleted group, a cancelled-and-removed game, an
+     old invite) used to open a blank page with no title. It now says so, with Back. */
+  const gone=(title,what)=>{show('screen-sub');document.getElementById('subTitle').textContent=title;document.getElementById('subAct').innerHTML='';
+    document.getElementById('subBody').innerHTML=`<div class="estate" role="status"><p><b>This ${what} isn't available</b></p><p class="hint" style="margin:8px 0 16px">It may have been removed, or you may no longer have access.</p><button class="btn btn-secondary btn-block" type="button" onclick="pop()">Go back</button></div>`;};
+  if(v.type==='game'&&!games.some(g=>g.id===v.id)){gone('Game','game');return;}
   if(v.type==='game'){current=games.find(g=>g.id===v.id);show('screen-game');renderDetail();document.getElementById('screen-game').scrollTop=0;if(!v.seen){v.seen=1;skeleton('screen-game');}return;}
   if(v.type==='people'){show('screen-people');openPeople(v.which);return;}
+  if(v.type==='group'&&!groups.some(g=>g.name===v.name)&&!invites.some(i=>i.group===v.name)){gone('Group','group');return;}
+  if(!VIEWS[v.type]){gone('Not found','page');return;}
   show('screen-sub');
   const view=VIEWS[v.type](v);
   document.getElementById('subTitle').textContent=view.title;
@@ -6716,6 +6774,11 @@ document.addEventListener('click',e=>{
        starred one is somewhere above and you are left scrolling for it. */
     if(ch.dataset.mjump!=null)jumpToMsg(+ch.dataset.mjump);
     return;}
+  const ct=e.target.closest('[data-commtoggle]');
+  if(ct){const id=ct.dataset.commtoggle,box=ct.closest('.comm'),open=!box.classList.contains('open');
+    open?openComm.add(id):openComm.delete(id);box.classList.toggle('open',open);ct.setAttribute('aria-expanded',open);
+    const u=ct.querySelector('.ucount');if(open&&u)u.remove();else if(!open&&!u){const n=groups.filter(g=>g.member&&g.community===id).reduce((a,g)=>a+unreadOf(g),0);if(n)ct.querySelector('.commchev').insertAdjacentHTML('beforebegin',ucountHTML(n));}
+    haptic&&haptic('light');return;}
   const gr=e.target.closest('[data-group]'); if(gr){push({type:'group',name:gr.dataset.group});return;}
   const ck=e.target.closest('[data-chatkey]'); if(ck){showChat(ck.dataset.chatkey);return;}
   const sc=e.target.closest('[data-sheetchat]'); if(sc){showChat(sc.dataset.sheetchat);return;}
@@ -8324,8 +8387,8 @@ const TOUR_STEPS=[
   {sel:'#tabs [data-tab="notifications"]', t:'Alerts',
    b:'Only the things that need you: a spot opening up, a change to a game you are in, an invite.',
    cta:'Next'},
-  {sel:'#tabs [data-tab="groups"]', t:'Games, by group',
-   b:'Every group you play with lives here, with its games and its own chat.',
+  {sel:'#tabs [data-tab="groups"]', t:'Groups and communities',
+   b:'Every group you play with lives here, with its own chat. Communities hold several groups: tap one to open it.',
    cta:'Next'},
   {sel:'#tabs [data-tab="calendar"]', t:'Calendar',
    b:'Every game you are in, day by day. It can feed your phone calendar too.',
