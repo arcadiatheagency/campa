@@ -1141,6 +1141,19 @@ nav.tabs button[data-tab="home"][aria-current="page"] .ico svg path[d^="M5 9"]{f
 .onb.center .onb-body > h1{margin-top:auto}
 .onb.center .onb-body > .lead{margin-bottom:auto}
 .onb-foot>.btn-block,.onb-foot>.btn-social{margin-top:0;margin-bottom:0}
+/* Before an area is chosen the map shows no pin or circle: the app does not know where
+   you are until you pick a suburb or allow location (Joseph, 5 Dec 2026). */
+.armap.empty .arring,.armap.empty .ardot{display:none}
+.armap.empty{background:var(--grey-100)}
+.argen{position:absolute;inset:0;width:100%;height:100%}
+.argen .w{fill:var(--grey-200)}
+.argen .r path{fill:none;stroke:var(--bg-primary);stroke-width:7;stroke-linecap:round}
+.argen .s path{fill:none;stroke:var(--bg-primary);stroke-width:2.5;opacity:.8}
+.arempty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:0 32px;text-align:center;font-size:var(--text-sm);font-weight:600;color:var(--text-secondary);z-index:2}
+
+.arhole{width:96px;height:96px;border-radius:50%;border:2px dashed var(--grey-400);display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.35)}
+.arhole svg{width:28px;height:28px;color:var(--grey-500)}
+.artxt{color:var(--text-secondary);text-shadow:0 0 6px var(--grey-100),0 0 2px var(--grey-100)}
 .onb-hero{margin:0 -24px;height:240px;position:relative;overflow:hidden;border-radius:0 0 32px 32px}
 .onb-hero img{width:100%;height:100%;object-fit:cover}
 
@@ -1986,7 +1999,7 @@ nav.tabs.mini button .badge{transform:scale(.85)}
 section.screen{scroll-padding-bottom:104px}
 .intro-panel .btn{margin-bottom:4px}
 .intro-panel .onb-skip{display:block;width:100%;text-align:center}
-.intro-panel .btn-social{margin-bottom:8px}
+.intro-panel .btn-social{margin-bottom:0} /* 12px gap only, like Apple and Google sign-in (Joseph, 5 Dec 2026) */
 /* Report flow: pick a common reason, or write your own. */
 .rpintro{margin:0 0 12px;font-size:var(--text-sm);color:var(--text-secondary);line-height:1.45}
 .rpopt{position:relative;padding:13px 46px 13px 16px;margin-bottom:6px;font-weight:600}
@@ -8389,8 +8402,9 @@ function obRender(){
     <button class="btn btn-secondary btn-block" data-ob="locate" style="margin-bottom:10px">${obIcon(OBI.pin)}Use my location</button>
     <label class="search obsearch"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input id="obAreaQ" type="search" placeholder="Search suburb, city or postcode" aria-label="Search suburb, city or postcode" autocomplete="off" aria-controls="obAreaList"></label>
     <div class="list obsugg hidden" id="obAreaList" role="listbox"></div>`}
-    <div class="armap" id="arMap">
-      <img class="armapimg" src="img/map.webp" alt="" draggable="false">
+    <div class="armap${ob.areas.length?'':' empty'}" id="arMap">
+      ${ob.areas.length?'<img class="armapimg" src="img/map.webp" alt="" draggable="false">':`<svg class="argen" viewBox="0 0 400 206" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path class="w" d="M300 0h100v206H330c-20-40 10-80-10-120S290 30 300 0Z"/><g class="r"><path d="M-10 60C80 50 140 90 220 70S330 40 410 60"/><path d="M-10 150c90-20 170 10 250-10s120-40 170-30"/><path d="M90-10c10 70-20 130 10 230"/><path d="M230-10c-20 80 20 140 0 230"/></g><g class="s"><path d="M-10 105h420"/><path d="M160-10v230"/><path d="M40 20l80 60M190 120l70 70M250 20l40 40"/></g></svg>
+      <span class="arempty"><span class="arhole">${obIcon(OBI.pin)}</span><span class="artxt">Pick a suburb or use your location</span></span>`}
       <span class="arring" id="arRing" aria-hidden="true"></span>
       <span class="ardot" aria-hidden="true"></span>
       <span class="arfade" aria-hidden="true"></span>
