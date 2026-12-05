@@ -726,7 +726,6 @@ img.face{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;borde
 /* In Settings the surrounding list already draws the card, so these rows sit flush
    inside it rather than drawing a second one inset within the first. The dark tile
    carries the distinction from the rows below, not a nested border. */
-.hoststrip.setstrip{margin:0;padding:12px 0;background:transparent;border:0;border-radius:0}
 /* Settings lead cards (Hosting, profile): the Home outline, so they stand out from the plain settings sections. 15px side padding keeps content aligned with the borderless cards. */
 /* Hosting card removed from Settings (Joseph, 5 Dec 2026): host to-dos live in Alerts, the hub opens from Home. */
 #tab-settings .setprofile{border:1px solid var(--border-secondary);padding-left:15px;padding-right:15px}
@@ -1176,7 +1175,11 @@ nav.tabs button[data-tab="home"][aria-current="page"] .ico svg path[d^="M5 9"]{f
 .osacts button:active{background:rgba(0,0,0,.06)}
 /* Guided tour. The mask is four panels, not one backdrop with a hole punched in it,
    so the control in the middle keeps receiving taps. */
-.tour{position:absolute;inset:0;z-index:1200;pointer-events:none}
+.tour{position:absolute;inset:0;pointer-events:none}
+/* No stacking context on the wrapper, so the lifted target (1210) can sit above the dim
+   (1200) but below the card (1220): the card's buttons are never covered (Joseph, 5 Dec 2026). */
+.tour > *{position:absolute;z-index:1200}
+.tour > .tourcard{z-index:1220}
 .tour.hidden{display:none}
 .tourmask i{position:absolute;background:transparent;pointer-events:auto;transition:all .22s ease}
 /* The four panels only catch taps now. The dim is the ring's own shadow, so the cut-out
@@ -1190,13 +1193,20 @@ nav.tabs button[data-tab="home"][aria-current="page"] .ico svg path[d^="M5 9"]{f
 .tour-lift{position:relative;z-index:1210}
 .tourcard{position:absolute;left:16px;right:16px;background:var(--bg-primary);
   border-radius:var(--radius-3xl);padding:20px;box-shadow:0 12px 40px rgba(8,26,22,.3);
-  pointer-events:auto;max-width:358px;margin:0 auto}
+  pointer-events:auto;max-width:400px;margin:0 auto}
 .tourcard.at-bottom{top:auto;bottom:calc(16px + env(safe-area-inset-bottom,0px))}
 .tourcard.at-top{bottom:auto;top:calc(16px + env(safe-area-inset-top,0px))}
 .tourcard h2{margin:0 0 6px;font-size:var(--text-xl);line-height:1.25;color:var(--text-strong)}
 .tourcard p{margin:0;font-size:var(--text-md);line-height:1.5;color:var(--text-secondary)}
 .tourfoot{display:flex;align-items:center;gap:12px;margin-top:18px}
 .tourfoot .btn{flex:1}
+/* Tour Back is a small arrow, not a labelled button, so it never reads as the screen's own
+   Back (Joseph, 5 Dec 2026). It sits on the right, next to Next, away from the header. */
+.tourskip{margin-right:auto}
+.tourback{flex:none;width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:var(--radius-full);background:var(--bg-tertiary);color:var(--text-secondary);cursor:pointer}
+.tourback .i{width:20px;height:20px}
+.tourback:focus-visible{outline:2px solid var(--action);outline-offset:2px}
+.tourfoot .btn{flex:0 1 auto;min-width:120px}
 .tourskip{background:none;border:0;padding:8px 0;font:inherit;font-size:var(--text-sm);
   font-weight:600;color:var(--text-tertiary);cursor:pointer;text-decoration:underline}
 .tourdots{display:flex;gap:5px;margin-bottom:14px}
@@ -1362,7 +1372,10 @@ h1.hasic{display:flex;align-items:center;gap:12px}
 .hoststrip{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 16px;margin:4px 0 16px;border-radius:var(--radius-xl);background:var(--grey-50);border:1px solid var(--border-secondary);font:inherit;color:inherit;cursor:pointer;margin-top:16px}
 .hoststrip .hic{flex:0 0 auto;width:40px;height:40px;border-radius:var(--radius-xl);background:var(--bg-brand-solid);color:var(--text-on-brand);display:flex;align-items:center;justify-content:center}
 .hoststrip b{display:block;font-size:var(--text-sm)}.hoststrip span{font-size:var(--text-xs);color:var(--text-secondary)}
+.pfcover{height:140px}
 .hswrap{position:relative}
+.hoststrip-home .hoststrip{margin:8px 0 16px}
+#alertHost .hoststrip{margin:4px 0 12px}
 .hoststrip .att.attgap{visibility:hidden}
 .attbtn{position:absolute;top:50%;right:44px;transform:translateY(-50%);border:0;cursor:pointer;min-height:28px;background:var(--apricot-300);color:var(--apricot-900);font:800 var(--text-xs)/1 var(--body);border-radius:var(--radius-full);padding:2px 10px;white-space:nowrap}
 .attbtn::after{content:'';position:absolute;inset:-10px -6px}
@@ -1849,6 +1862,13 @@ nav.tabs.mini button .badge{transform:scale(.85)}
 .mynight .nhead b{font-size:var(--text-lg)}
 .mynight .cdpill{display:inline-flex;align-items:center;gap:6px;font-size:var(--text-sm);font-weight:600;color:var(--green-700);background:var(--green-50);border:1px solid var(--green-500);border-radius:var(--radius-pill);padding:4px 10px;white-space:nowrap}
 .mynight .cdpill svg.i{width:14px;height:14px}
+.cdbig{display:flex;flex-direction:column;gap:6px;margin:8px 0 12px}
+.cdbig .cdlab{font-size:var(--text-sm);font-weight:600;color:var(--text-secondary)}
+.cdsegs{display:flex;gap:8px}
+.cdsegs .seg{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;background:var(--bg-primary);border:1px solid var(--border-secondary);border-radius:var(--radius-lg);padding:10px 4px 8px}
+.cdsegs .seg b{font-family:var(--display);font-size:var(--display-xs);line-height:1;color:var(--fg-brand);font-variant-numeric:tabular-nums}
+.cdsegs .seg small{font-size:var(--text-xs);font-weight:600;color:var(--text-tertiary)}
+.cdsegs .seg.now{align-items:flex-start;padding:12px}
 .nround{display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--border-secondary)}
 .nround:first-of-type{border-top:0}
 .ncourt{flex:none;width:56px;height:56px;border-radius:var(--radius-lg);background:var(--bg-brand-solid);color:var(--text-on-brand);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
@@ -2631,6 +2651,12 @@ h3,.dtitle,.dhero h1,.onb h1,.intro-panel h1,.intro-brand,
    a keyframe that starts at opacity 0 makes the whole bar flash, which was the jolt. */
 .rsvp-bar{transition:background-color .34s cubic-bezier(.32,.72,0,1),border-top-color .34s cubic-bezier(.32,.72,0,1)}
 /* Held opaque for the length of a content swap, whatever colour the bar is. */
+.rsvp-bar.past{background:var(--bg-secondary)!important;border-top:1px solid var(--border-secondary)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.rsvp-bar.past .rbar{opacity:.6}
+.rsvp-bar.past .pring{background:var(--grey-400)!important}
+.rsvp-bar.past .ptxt{display:flex;flex-direction:column;min-width:0}.rsvp-bar.past .ptxt b{font-family:var(--display);font-size:var(--text-lg);line-height:1.15;color:var(--text-primary)}
+.rsvp-bar.past .ptxt > span{font-size:var(--text-xs);color:var(--text-tertiary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rsvp-bar.past .rinfo{flex-direction:row;align-items:center;gap:12px}
 .rsvp-bar.whiten,.rsvp-bar.whiten.dropping,.rsvp-bar.whiten.confirmed{background:#fff!important;border-top-color:var(--border-secondary)!important}
 .rsvp-bar.swapping{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
   background:var(--bg-primary)}
@@ -2654,6 +2680,9 @@ h3,.dtitle,.dhero h1,.onb h1,.intro-panel h1,.intro-brand,
 .rsvp-bar.pending .rinfo .pring{background:var(--apricot-600)}
 .rsvp-bar.pending .rinfo .pring .tick{stroke:var(--text-on-brand)}
 .rsvp-bar.pending .ptxt{flex:1;min-width:0}
+/* "Hosting & playing" (Joseph, 5 Dec 2026) is longer than "Playing": one line at 16px,
+   like Payment pending, so the bar keeps the same height. */
+.rsvp-bar .ptxt b.hp{font-size:var(--text-md);white-space:nowrap}
 /* 16px, not the confirmed state's 18px, and nowrap. "Playing" is one short word and
    fits at 18; "Payment pending" is two long ones and wrapped to a second line, which
    pushed the sub-line down and made the bar taller than every other state. */
@@ -2896,8 +2925,9 @@ nav.tabs.mini{padding:4px 6px calc(4px + env(safe-area-inset-bottom,0px))!import
 #detail .dbody.dtop{margin:12px 0 0}
 /* Progress to full, back by request: it shows at a glance how close the game is. */
 #detail .dbar{margin:16px 0 0}
-#detail .dbar + .alertnudge,#detail .dbar + .urgent-card{margin-top:20px!important}
+#detail .dbar + .alertnudge,#detail .dbar + .urgent-card,#detail .dbar + .mynight{margin-top:20px!important}
 #detail .dbar .bar{height:8px;border-radius:4px;background:var(--bg-tertiary)}
+#detail .dbar.full .bar-label{color:var(--fg-brand);font-weight:600} /* full: the words go dark green with the bar (Joseph, 5 Dec 2026) */
 #detail .dbar .bar-label{display:flex;justify-content:space-between;margin:8px 0 0;font-size:var(--text-sm);line-height:var(--lh-sm);color:var(--text-tertiary)}
 #detail .orgline{border:0;background:none;padding:0;margin:0;border-radius:0;gap:16px}
 #detail .orgline > .avatar.sm{width:48px;height:48px;font-size:var(--text-md)}
@@ -2957,7 +2987,7 @@ nav.tabs.mini{padding:4px 6px calc(4px + env(safe-area-inset-bottom,0px))!import
     <h2 class="sec">Your groups <button class="link more" data-go="groups">See all</button></h2>
     <div class="groups-row" id="groupRow"></div>
     </div>
-    <div class="tpane" id="h-mine" role="tabpanel"><h2 class="sr-only">Your games</h2><div id="hostStrip"></div><div id="hero" class="nextwrap"></div><div id="myGames"></div></div>
+    <div class="tpane" id="h-mine" role="tabpanel"><h2 class="sr-only">Your games</h2><div id="hostStrip" class="hoststrip-home"></div><div id="hero" class="nextwrap"></div><div id="myGames"></div></div>
     <div class="tpane hidden" id="h-org" role="tabpanel"><h2 class="sr-only">Organisers</h2><p class="hint" style="margin:2px 0 8px">People who run regular games near you. Follow to see their new games first.</p><div id="orgList"></div></div>
     <div class="tpane hidden" id="h-offers" role="tabpanel">
     <p class="hint" style="margin:2px 0 12px">Offers come only from venues and clubs that opt in. No third-party advertising.</p>
@@ -3005,6 +3035,7 @@ nav.tabs.mini{padding:4px 6px calc(4px + env(safe-area-inset-bottom,0px))!import
   <section class="screen hidden" id="tab-notifications" aria-label="Notifications">
     <div class="pagehead"><h1 class="page">Alerts</h1><button class="icon-btn" id="nTrashBtn" aria-label="Trash"><svg class="i" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button></div>
     <div class="ttabs" role="tablist" aria-label="Filter notifications" id="nTabs"><button role="tab" data-nf="all" aria-selected="true">All</button><button role="tab" data-nf="game" aria-selected="false">Games</button><button role="tab" data-nf="group" aria-selected="false">Groups</button><button role="tab" data-nf="following" aria-selected="false">People</button><button role="tab" data-nf="saved" aria-selected="false">Saved</button></div>
+    <div id="alertHost"></div>
     <h2 class="sec lbl nsec hidden" id="nHostHead">Hosting</h2>
     <div class="list" id="nHostList">
       <div class="row nrow" data-kind="group" data-cohostrow data-role="host" data-ctx="Burleigh Doubles Crew"><div class="avatar">SA</div><div class="main"><button class="nlink"><b>Sam asked you to co-host the next game</b><span>You could edit it, message players and mark attendance</span></button><div class="nacts"><button class="btn btn-secondary btn-sm" data-cohost="yes" data-who="Sam">Accept</button><button class="btn btn-outline btn-sm" data-cohost="no" data-who="Sam">Decline</button></div></div><span class="ntime">12m</span><span class="unreaddot" aria-label="Unread"></span></div>
@@ -3680,10 +3711,22 @@ function fitsBand(g,lv){const b=bandOf(g);return !b||lv==null||(lv>=b[0]&&lv<=b[
 const lvlName=v=>v==null?'':(LEVELS[Math.max(1,Math.min(5,Math.round(v)))-1]||'');
 const LV_MIN=1, LV_MAX=5;
 const lvlShow=v=>lvlName(v);
+/* Profile cover: your own photo or a free stock image; by default the photo of your first sport (Joseph, 5 Dec 2026). */
+function pfCoverHTML(){const k=Object.keys(me.levels)[0];
+  const img=me.cover?`<img class="ph loaded" src="${esc(me.cover)}" alt="Your cover photo" onerror="this.remove()"><span class="shade"></span>`:(k?photo(k):'');
+  return `<div class="coverpick pfcover">${img}</div>
+    <p class="hint" style="margin:8px 0 0">${me.cover?'Your own cover. It sits behind your name on your profile.':`Using the ${k?label(k).toLowerCase():'sport'} photo for now. Add your own if you like.`}</p>
+    <div class="cvbtns" style="margin-top:8px"><button type="button" class="plus" data-pfc="photo">${me.cover?'Change photo':'Add photo'}</button><button type="button" class="plus" data-pfc="stock">Add free stock</button></div>
+    ${me.cover?'<button type="button" class="btn btn-ghost btn-sm" data-pfc="reset" style="margin-top:4px">Use my sport photo instead</button>':''}`;}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pfc]');if(!b)return;const k=b.dataset.pfc;
+  const redraw=msg=>{const w=document.getElementById('pfCover');if(w)w.innerHTML=pfCoverHTML();const pv=document.getElementById('pf-view');if(pv)pv.innerHTML=profilePreview();if(msg)toast(msg);};
+  if(k==='reset'){me.cover=null;redraw('Back to your sport photo.');return;}
+  if(k==='photo'){openPicker({max:1,existing:[],done:l=>{if(l&&l[0]){me.cover=l[0].src;redraw('Cover photo updated.');}}});return;}
+  openStock(Object.keys(me.levels)[0]||'tennis',0,n=>{const [kind,file]=String(n).split(':');me.cover=(kind==='ph'?'img/ev/':'img/ill/')+file+'.webp';redraw('Cover photo updated.');});});
 function profilePreview(){
   const ks=Object.keys(me.levels);
   return `<p class="hint" style="margin:8px 0 12px">This is how organisers and players in your groups see you.</p>
-  <div class="pcard"><div class="pcard-top">${ks[0]?photo(ks[0]):''}<div class="pcard-name"><div class="avatar xl">${esc(me.name).slice(0,2).toUpperCase()}${face(me.name)}</div><div><b>${esc(me.name)}</b><span>${esc(me.area)}</span></div></div></div>
+  <div class="pcard"><div class="pcard-top">${me.cover?`<img class="ph loaded" src="${esc(me.cover)}" alt="" onerror="this.remove()"><span class="shade"></span>`:ks[0]?photo(ks[0]):''}<div class="pcard-name"><div class="avatar xl">${esc(me.name).slice(0,2).toUpperCase()}${face(me.name)}</div><div><b>${esc(me.name)}</b><span>${esc(me.area)}</span></div></div></div>
   <div class="pcard-body">
    ${me.bio?`<p class="pq">${esc(me.bio)}</p>`:''}
    <div class="pchips">${ks.map(k=>`<span class="pchip">${ico(k,'i sm')}${label(k)} <b>${lvlShow(me.levels[k],k)}</b></span>`).join('')}</div>
@@ -4531,6 +4574,12 @@ function cdText(h){if(h<=0)return 'On now';
   const m=Math.round(h*60);
   if(h<24)return Math.floor(m/60)+'h '+String(m%60).padStart(2,'0')+'m';
   const d=Math.floor(h/24),hh=Math.floor(h%24);return d+(d>1?' days':' day')+(hh?' '+hh+' hr':'');}
+/* The big countdown (Joseph, 5 Dec 2026): bigger, and always to the second. */
+function cdParts(h){const s=Math.max(0,Math.floor(h*3600));const d=Math.floor(s/86400),hh=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),sc=s%60;
+  return d?[[d,d===1?'day':'days'],[hh,'hrs'],[m,'min'],[sc,'sec']]:[[hh,'hrs'],[m,'min'],[sc,'sec']];}
+function cdSegs(h){if(h<=0)return '<span class="seg now"><b>On now</b></span>';
+  return cdParts(h).map(([n,u],i)=>`<span class="seg"><b>${i?String(n).padStart(2,'0'):n}</b><small>${u}</small></span>`).join('');}
+function cdSpoken(h){if(h<=0)return 'Happening now';return 'Starts in '+cdParts(h).filter(([n])=>n).map(([n,u])=>n+' '+u).join(' ');}
 function addMins(t,m){const x=/^(\d+):(\d+)(am|pm)$/.exec(t);if(!x)return t;let mm=((+x[1]%12)+(x[3]==='pm'?12:0))*60+(+x[2])+m;mm=((mm%1440)+1440)%1440;const h=Math.floor(mm/60),mi=mm%60;return `${h%12||12}:${String(mi).padStart(2,'0')}${h<12?'am':'pm'}`;}
 function nightPlan(g){const roster=[...g.in].sort().join('|');if(teamPlan&&teamPlan.gid===g.id&&teamPlan.roster===roster)return teamPlan;return planTeams(g);}
 function myRounds(g){
@@ -4562,7 +4611,8 @@ function nightHTML(g){
     body=`<p class="nempty">Your court and court-mates appear here once ${PER_SIDE[g.sport]||4} players are in.</p>`;
   }
   return `<section class="mynight" aria-label="Your game">
-    <div class="nhead"><b>Your game</b><span class="cdpill"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>${h>0?'Starts in ':''}<span data-cd="${g.id}">${cdText(h)}</span></span></span></div>
+    <div class="nhead"><b>Your game</b></div>
+    <div class="cdbig" role="timer" aria-label="${esc(cdSpoken(h))}"><span class="cdlab">${h>0?'Starts in':'Happening'}</span><div class="cdsegs" data-cdb="${g.id}">${cdSegs(h)}</div></div>
     ${body}
     ${isHost(g)?'':nightNotes(g)}
   </section>`;
@@ -4611,6 +4661,11 @@ setInterval(()=>document.querySelectorAll('[data-cd]').forEach(el=>{
   if(h>1 && el._t && (Date.now()-el._t)<30000) return;
   const t=cdText(h); if(t!==el.textContent){el.textContent=t;} el._t=Date.now();
 }),1000);
+setInterval(()=>document.querySelectorAll('[data-cdb]').forEach(el=>{
+  const g=games.find(x=>x.id===+el.dataset.cdb); if(!g)return;const h=hoursLeft(g);
+  const html=cdSegs(h); if(html!==el._h){el.innerHTML=html;el._h=html;}
+  const w=el.closest('.cdbig'),mk=Math.floor(h*60); if(w&&w._m!==mk){w.setAttribute('aria-label',cdSpoken(h));w._m=mk;}
+}),1000);
 /* Game page, Airbnb-style (Joseph, 4 Dec 2026): icon, dark title line, one grey line. */
 const DI=Object.fromEntries(Object.entries({clock:'<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',pin:'<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',level:'<path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/>',card:'<rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/>',check:'<path d="M20 6 9 17l-5-5"/>'}).map(([k,v])=>[k,`<svg class="i di" viewBox="0 0 24 24" aria-hidden="true">${v}</svg>`]));
 const STREET_NO={'Burleigh Heads':'27','Robina':'19','Southport':'12','Nerang':'8','Palm Beach':'44','Miami':'3','Broadbeach':'101','Mermaid Beach':'15'};
@@ -4634,7 +4689,7 @@ function renderDetail(){
     <h1 class="dtitle">${esc(g.title)}</h1>
     <p class="dsum">${label(g.sport)} · ${vibeName(vibeOf(g))}</p>
     ${g.desc?`<p class="dbody dtop">${esc(g.desc)}</p>`:''}
-    <div class="dbar"><div class="bar gbar"><div style="width:${pct}%"></div></div><div class="bar-label"><span>${g.in.length} of ${g.cap} going</span><span>${spotsText(g)}</span></div></div>
+    <div class="dbar${g.in.length>=g.cap?' full':''}"><div class="bar gbar"><div style="width:${pct}%"></div></div><div class="bar-label"><span>${g.in.length} of ${g.cap} going</span><span>${spotsText(g)}</span></div></div>
     ${g.cancelled?`<div class="urgent-card" style="margin:8px 0 12px"><b>Cancelled${g.cancelReason?': '+esc(g.cancelReason):''}</b><br><span style="font-size:var(--text-sm)">Everyone who replied has been told${payOf(g).mode==='fixed'?' and card payments refunded':''}.</span></div>`:''}
     ${!notifOn&&!g.cancelled&&['in','wait','offered'].includes(g.mine)?`<div class="alertnudge"><span class="an-ic"><svg class="i" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span><span class="an-t"><b>${g.mine==='wait'?'Know the moment a spot opens':'Hear if this game changes'}</b><small>Alerts are off. We only send urgent ones about games you're in.</small><button class="btn btn-secondary btn-sm" id="alertOn">Turn on alerts</button></span></div>`:''}
     ${nightHTML(g)}
@@ -4777,7 +4832,14 @@ function drawRsvp(g){
   const link=(v,label)=>`<button class="link" data-v="${v}">${label}</button>`;
   let info,act,sub='',confirmed=false,pending=false;
   const price=`<b>${amt}</b><span>${g.in.length} of ${g.cap} in</span>`;
-  if(g.mine==='in'){
+  /* A game that has happened: just the outcome, muted, no buttons (Joseph, 5 Dec 2026). */
+  const past=isPast(g)&&!g.cancelled;
+  if(past){const wasIn=g.in.includes('You')||g.mine==='in';
+    info=wasIn?`<span class="pring">${TICK}</span><span class="ptxt"><b>Played</b><span>${DAYS[g.day%7]} \u00b7 ${g.time} \u00b7 ${esc(g.venue)}</span></span>`
+      :host?`<span class="ptxt"><b>Hosted</b><span>${g.in.length} played \u00b7 ${DAYS[g.day%7]} ${g.time}</span></span>`
+      :`<span class="ptxt"><b>Not played</b><span>${DAYS[g.day%7]} \u00b7 ${g.time} \u00b7 ${esc(g.venue)}</span></span>`;
+    act='';
+  } else if(g.mine==='in'){
     const pend=iPending(g),due=paid&&!host&&!iPaid(g)&&!pend;
     if(!pend&&!due){
       /* Confirmed, nothing owing. "Playing" rather than "Going": it can only
@@ -4785,7 +4847,7 @@ function drawRsvp(g){
          "Going" can beside "6 going". The bar has the width for the venue, so
          it answers when and where without the player scrolling. */
       confirmed=true;
-      info=`<span class="pring">${TICK}</span><span class="ptxt"><b>Playing</b><span>${DAYS[g.day%7]} \u00b7 ${g.time} \u00b7 ${esc(g.venue)}</span></span>`;
+      info=`<span class="pring">${TICK}</span><span class="ptxt"><b${isHost(g)?' class="hp"':''}>${isHost(g)?'Hosting &amp; playing':'Playing'}</b><span>${DAYS[g.day%7]} \u00b7 ${g.time} \u00b7 ${esc(g.venue)}</span></span>`;
       act=link('out',host?"Can't play":"Can't make it");
     } else if(pend){
       /* Waiting on the organiser. Same construction as the confirmed state, apricot
@@ -4880,7 +4942,7 @@ function drawRsvp(g){
      ri.innerHTML=info; ra.innerHTML=act;
    }}
   const rs=document.getElementById('rSub');rs.innerHTML=sub;rs.classList.toggle('hidden',!sub);
-  {const rb=document.getElementById('rsvpBar');if(!rb._keep){rb.classList.toggle('confirmed',confirmed);
+  {const rb=document.getElementById('rsvpBar');rb.classList.toggle('past',past);if(!rb._keep){rb.classList.toggle('confirmed',confirmed&&!past);
    rb.classList.toggle('pending',pending);rb.classList.remove('dropping');}}
   rsvpFx(g);
   requestAnimationFrame(placeFab);
@@ -5741,7 +5803,7 @@ const VIEWS={
       <div class="tpane hidden" id="gp-mem" role="tabpanel">${!g.member&&g.privacy==='Private'?`<p class="hint notice">Members are only shown to people in this group. ${g.organiser} is the organiser.</p>`:`<h2 class="sec" style="margin-top:8px">Members ${seeAllBtn(memberList(g).length,'memAll')}</h2><div class="list">${rankPeople(memberList(g),[g.organiser]).slice(0,PEOPLE_MAX).map(n=>memberRow(g,n)).join('')}</div><p class="hint" style="margin:12px 0 0">${mem(g.members)}. Organisers, you and people you play with are shown first.</p>`}</div>
       <div class="tpane hidden" id="gp-about" role="tabpanel">
       ${g.about?`<p style="font-size:var(--text-sm);margin:0 0 8px">${esc(g.about)}</p>`:''}
-      ${(g.rules||[]).length?`<h2 class="sec">Group rules ${g.role==='Organiser'?'<button class="link more" data-rules-edit>Edit</button>':''}</h2>${rulesList(g.rules)}<p class="hint">These show on every game in this group.</p>`:''}
+      ${(g.rules||[]).length?`<h2 class="sec">Group rules ${g.role==='Organiser'?'<button class="link more" data-rules-edit>Edit</button>':''}</h2>${rulesList(g.rules)}<p class="hint" style="margin-top:12px">These show on every game in this group.</p>`:''}
       ${g.member?`<h2 class="sec">Notifications for this group</h2>
       <div class="set-group">
         <div class="toggle"><span>New games<small>One message when a game is posted</small></span><button type="button" class="switch" role="switch" aria-checked="true" aria-label="New games"></button></div>
@@ -6411,6 +6473,8 @@ const VIEWS={
       <div class="list">${mine.map(k=>{const i=me.info[k]||{};return `<button class="row" data-view="sport" data-sport="${k}"><div class="sicon">${ico(k)}</div><div class="main"><b>${label(k)}</b><span>${lvlName(me.levels[k],k)} · ${i.format||i.pos||'Any format'}${i.years?' · '+i.years:''}</span></div><span class="lvlbadge">${lvlShow(me.levels[k],k)}</span>${chevron()}</button>`;}).join('')||'<p class="hint notice">Add a sport so organisers can match you to the right games.</p>'}</div>
       ${others.length?`<p class="hint pilot-hide" style="margin:12px 0 8px">Add a sport</p><div class="chips pilot-hide" style="flex-wrap:wrap;margin:0;padding:0">${others.map(k=>`<button class="chip" data-view="sport" data-sport="${k}">${ico(k,'i sm')}${label(k)}</button>`).join('')}</div>`:''}
 
+      <h2 class="sec">Cover photo</h2>
+      <div id="pfCover">${pfCoverHTML()}</div>
       <h2 class="sec">About you</h2>
       <form id="profForm">
         <label class="field req"><span>Display name</span><input name="name" value="${esc(me.name)}" autocomplete="nickname" aria-required="true"></label><p class="reqnote"><b>*</b> Required</p>
@@ -8652,7 +8716,8 @@ function hostAttention(){const out=[];
     const left=g.cap-g.in.length;if(g.minp&&g.in.length<g.minp)out.push({g,t:`${g.title} is short`,s:`${g.in.length} of ${g.minp} needed · ${DAYS[g.day%7]} ${g.time}`,i:'!'});
     else if(left>0&&left>=Math.ceil(g.cap/2))out.push({g,t:`${left} spots to fill`,s:`${g.title} · ${DAYS[g.day%7]} ${g.time}`,i:'!'});});
   return out;}
-function renderHostStrip(){const el=document.getElementById('hostStrip');const set=document.getElementById('setHosting');const hs=hostedGames();
+/* Hosting hub entry: top of Alerts, and a reminder on Home under your games. Nowhere else (Joseph, 5 Dec 2026). */
+function renderHostStrip(){const el=document.getElementById('hostStrip');const set=document.getElementById('alertHost');const hs=hostedGames();
   const grps=groups.filter(g=>g.organiser==='You');
   if(!grps.length){if(el)el.innerHTML='';if(set)set.innerHTML='';return;}
   const att=hostAttention().length;
@@ -8660,7 +8725,7 @@ function renderHostStrip(){const el=document.getElementById('hostStrip');const s
   /* The "N to do" pill is its own button: those to-dos are Host alerts, so it opens Alerts (Joseph, 5 Dec 2026). */
   const html=att?`<div class="hswrap"><button class="hoststrip" data-view="hosting" aria-label="Hosting: ${hs.length} games this week, open the hosting hub">${hostStripInner.replace(/<span class="att">[^<]*<\/span>/,'<span class="att attgap" aria-hidden="true">'+att+' to do</span>')}</button><button type="button" class="att attbtn" data-hosttodo aria-label="${att} hosting to-dos, open Alerts">${att} to do</button></div>`:`<button class="hoststrip" data-view="hosting">${hostStripInner}</button>`;
   if(el)el.innerHTML=html;
-  if(set)set.innerHTML=`<button class="hoststrip setstrip" data-view="hosting">${hostStripInner}</button>`;}
+  if(set)set.innerHTML=`<button class="hoststrip alertstrip" data-view="hosting">${hostStripInner}</button>`;}
 
 /* 1 on 1 games: a hit for two is a normal game with two spots, posted from New game and found with the Game type filter. Proposed for after the pilot. */
 VIEWS.lfg=function(){
@@ -8795,8 +8860,12 @@ const TOUR_STEPS=[
      Part two is hosting, shown in both places it can be reached from. Every step can
      be skipped, and the first one can be declined outright. */
   {t:'A quick tour',
-   b:'About a minute. First how to find and join games, then where hosting lives. You can skip at any point.',
+   b:'About a minute. First how to find and join games, then where hosting lives. You can go back or skip at any point.',
    cta:'Show me', skip:'No thanks'},
+  {sel:'#tabs [data-tab="home"]', t:'Home',
+   b:'Home is where your games live. Everything you are in, and new games to join.',
+   cta:'Next',
+   before(){stack=[];goTab('home');const b=document.querySelector('.ttabs [data-pane="h-mine"]');if(b&&b.getAttribute('aria-selected')!=='true')b.click();}},
   {sel:'#tab-home .ttabs', t:'Your games and Discover',
    b:'Your games is everything you are in. Discover shows games near you that you can join.',
    cta:'Next',
@@ -8804,32 +8873,36 @@ const TOUR_STEPS=[
   {sel:'#h-mine .ecard', t:'Open a game to join it',
    b:'Each card shows when, where, the price and how many are in. Open one to join, or to say you can no longer make it.',
    cta:'Next'},
-  {sel:'#tabs [data-tab="notifications"]', t:'Alerts',
-   b:'Only the things that need you: a spot opening up, a change to a game you are in, an invite.',
-   cta:'Next'},
   {sel:'#tabs [data-tab="groups"]', t:'Groups and communities',
    b:'Every group you play with lives here, with its own chat. Communities hold several groups: tap one to open it.',
    cta:'Next'},
   {sel:'#tabs [data-tab="calendar"]', t:'Calendar',
    b:'Every game you are in, day by day. It can feed your phone calendar too.',
    cta:'Next'},
-  {sel:'#hostStrip', t:'Hosting lives here',
-   b:'If you run games, this is your way in: your groups, the games you host, and anything waiting on you.',
+  {sel:'#tabs [data-tab="notifications"]', t:'Alerts',
+   b:'Only the things that need you: a spot opening up, a change to a game you are in, an invite. If you host, your hosting hub is in here too.',
+   cta:'Next',
+   before(){stack=[];goTab('home');}},
+  {sel:'#alertHost .hoststrip', t:'Hosting lives in Alerts',
+   b:'If you run games, this is your way in: your groups, the games you host, and anything waiting on you. A reminder also sits at the top of Home.',
    tap:'Tap Hosting to open it',
-   before(){goTab('home');const b=document.querySelector('.ttabs [data-pane="h-mine"]');if(b&&b.getAttribute('aria-selected')!=='true')b.click();}},
+   before(){stack=[];goTab('notifications');const sc=document.getElementById('tab-notifications');if(sc)sc.scrollTop=0;}},
   {t:'This is your hosting hub',
    b:'Post a game, see who is in, and clear your to-do list. Nothing here is visible to players.',
    cta:'Got it',
    /* If Continue was used instead of tapping Hosting, open the hub anyway so the next step has a Back button to point at. */
    before(){const top=stack[stack.length-1];if(!top||top.type!=='hosting')push({type:'hosting'});}},
-  {sel:'#subBack', t:'Back takes you home',
+  {sel:'#subBack', t:'Back takes you out',
    b:'The bottom tabs are hidden while you are inside a screen. Back returns you to where you were.',
    tap:'Tap Back to carry on',
    before(){const top=stack[stack.length-1];if(!top||top.type!=='hosting')push({type:'hosting'});}},
-  {sel:'#startTour', t:'That is the tour',
-   b:'You can run it again any time from here in Settings.',
-   cta:'Done',
-   before(){goTab('settings');}}
+  /* End on Home, pointed at Discover, so the next thing they do is find a game rather
+     than sit in Settings (Joseph, 5 Dec 2026). */
+  {sel:'#tab-home .ttabs [data-pane="h-disc"]', t:'Now find a game',
+   b:'Discover has games near you that need players. Join one and you are set. You can replay this tour from Settings.',
+   cta:'Find a game',
+   before(){stack=[];goTab('home');},
+   finish(){const d=document.querySelector('#tab-home .ttabs [data-pane="h-disc"]');if(d)d.click();}}
 ];
 let tourAt=-1, tourTapTarget=null;
 /* Some targets exist twice in the page, once in a pane that is not showing. Take the
@@ -8858,10 +8931,13 @@ function tourGo(i){
     ${st.tap?`<span class="tourtap"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 13V5a2 2 0 1 1 4 0v6"/><path d="M12 11V4a2 2 0 1 1 4 0v7"/><path d="M16 11V6a2 2 0 1 1 4 0v9a6 6 0 0 1-6 6h-2a6 6 0 0 1-6-6v-1l-2-3a1.6 1.6 0 0 1 2.6-1.9L8 13"/></svg>${esc(st.tap)}</span>`:''}
     <div class="tourfoot">
       <button type="button" class="tourskip" id="tourSkip">${esc(st.skip||'Skip tour')}</button>
+      ${i>0?`<button type="button" class="tourback" id="tourBack" aria-label="Previous step"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg></button>`:''}
       ${st.cta?`<button type="button" class="btn btn-primary" id="tourNext">${esc(st.cta)}</button>`:''}
     </div>`;
   card.querySelector('#tourSkip').onclick=()=>{tourEnd();toast('Tour skipped. It is in Settings if you want it later.');};
-  const nx=card.querySelector('#tourNext'); if(nx)nx.onclick=()=>tourGo(i+1);
+  const nx=card.querySelector('#tourNext'); if(nx)nx.onclick=()=>{tourGo(i+1);if(st.finish&&i+1>=TOUR_STEPS.length)st.finish();};
+  /* Back: return to a clean Home first, then let the earlier step set itself up again. */
+  const bk=card.querySelector('#tourBack'); if(bk)bk.onclick=()=>{stack=[];goTab('home');const h=document.querySelector('.ttabs [data-pane="h-mine"]');if(h&&h.getAttribute('aria-selected')!=='true')h.click();tourGo(i-1);};
   /* A step that asks for a tap waits for the real control, not a Next button. */
   tourTapTarget=null;
   const tel=tourEl(st);
@@ -8898,8 +8974,11 @@ function tourPlace(){
   const vr=el.getBoundingClientRect(), pad=8;
   /* Frame-relative, not viewport-relative. */
   const r={left:vr.left-fb.left,top:vr.top-fb.top,width:vr.width,height:vr.height};
-  const x=Math.max(0,r.left-pad), y=Math.max(0,r.top-pad),
+  let x=Math.max(0,r.left-pad), y=Math.max(0,r.top-pad),
         w=Math.min(W-x,r.width+pad*2), hh=Math.min(H-y,r.height+pad*2);
+  /* A wide target (a row, a card) gets a spotlight as wide as the tour card below it,
+     so the two line up (Joseph, 5 Dec 2026). */
+  if(r.width>W*0.6){const cw=Math.min(W-32,400),cx0=(W-cw)/2;if(cw>w){x=cx0;w=cw;}}
   panels[0].classList.remove('dim');
   panels[0].style.cssText=`left:0;top:0;width:${W}px;height:${y}px`;
   panels[1].style.cssText=`left:0;top:${y+hh}px;width:${W}px;height:${Math.max(0,H-y-hh)}px`;
@@ -8928,8 +9007,14 @@ function tourPlace(){
      top only when the bottom would cover the highlighted control. */
   const ch=card.offsetHeight||180, below=H-(y+hh), above=y;
   const coversBottom=below<ch+28, coversTop=above<ch+28;
-  tourDock(card, (coversBottom&&(!coversTop||above>below))?'top':'bottom');
+  const where=(coversBottom&&(!coversTop||above>below))?'top':'bottom';
+  /* A tall target on a small phone can sit under the card either way. Scroll its screen
+     a little so the highlight clears the card, once per step. */
+  if(coversTop&&coversBottom&&tourNudged!==tourAt){let sc=el.parentElement;while(sc&&!(sc.scrollHeight>sc.clientHeight+2&&/auto|scroll/.test(getComputedStyle(sc).overflowY)))sc=sc.parentElement;
+    if(sc){tourNudged=tourAt;const need=where==='top'?-((ch+28)-above):((ch+28)-below);const before=sc.scrollTop;sc.scrollTop+=need;if(sc.scrollTop!==before)requestAnimationFrame(tourPlace);}}
+  tourDock(card,where);
 }
+let tourNudged=-1;
 function tourDock(card,where){
   card.style.top=''; card.style.bottom='';
   card.classList.toggle('at-top',where==='top');
