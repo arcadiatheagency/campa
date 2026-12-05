@@ -2706,6 +2706,14 @@ h3,.dtitle,.dhero h1,.onb h1,.intro-panel h1,.intro-brand,
 .pfnudge span{font-weight:600;color:var(--fg-brand);font-size:var(--text-sm)}
 .pfnudge small{font-size:var(--text-xs);color:var(--text-secondary)}
 .field em.opt{font-style:normal;font-weight:400;color:var(--text-tertiary);font-size:var(--text-xs);margin-left:6px}
+.cusfoot{position:sticky;bottom:0;background:var(--bg-primary);padding:12px 0 4px;margin-top:8px}
+.chipadd{border-style:dashed!important}
+.obsportq{margin:0 0 12px}
+.vtag{display:inline-block!important;width:auto!important;font-style:normal;vertical-align:2px;margin-left:6px;padding:2px 7px;border-radius:var(--radius-pill);background:var(--green-50);border:1px solid var(--green-200);font:600 var(--text-xs)/1.2 var(--body);color:var(--fg-brand)}
+.avatar.isvenue{border-radius:var(--radius-lg);background:var(--bg-brand-solid);color:var(--text-on-brand);font-family:var(--body);font-weight:700}
+.avatar.xxl.isvenue{font-size:var(--text-xl);border-radius:var(--radius-2xl);display:inline-flex;align-items:center;justify-content:center;line-height:1}
+.orglbl{margin:16px 0 4px}#orgList > .orglbl:first-child{margin-top:8px}
+.onb-pill[hidden]{display:none!important}
 .rsvp-bar .ptxt b.hp{font-size:var(--text-md);white-space:nowrap}
 /* 16px, not the confirmed state's 18px, and nowrap. "Playing" is one short word and
    fits at 18; "Payment pending" is two long ones and wrapped to a second line, which
@@ -2828,6 +2836,8 @@ nav.tabs.mini{padding:4px 6px calc(4px + env(safe-area-inset-bottom,0px))!import
 .commstack .gthumb:nth-child(1){left:0;top:6px;z-index:3}
 .commstack .gthumb:nth-child(2){left:9px;top:3px;z-index:2}
 .commstack .gthumb:nth-child(3){left:18px;top:0;z-index:1}
+.commstack .cspare{background:var(--grey-100);display:flex;align-items:center;justify-content:center;color:var(--grey-500)}
+.commstack .cspare .i{width:18px;height:18px}
 .commchev{flex:0 0 auto;color:var(--fg-brand-secondary);margin-left:4px;transition:transform .28s cubic-bezier(.22,1,.36,1)}
 .comm.open .commchev{transform:rotate(180deg)}
 .commbody{display:grid;grid-template-rows:0fr;transition:grid-template-rows .32s cubic-bezier(.22,1,.36,1)}
@@ -2960,7 +2970,9 @@ nav.tabs.mini{padding:4px 6px calc(4px + env(safe-area-inset-bottom,0px))!import
 #detail .avstack.lg{display:flex;flex:0 0 auto}
 #detail .avstack.lg .avatar{width:36px;height:36px;margin-left:-10px;border:2px solid var(--bg-primary);font-size:var(--text-xs)}
 #detail .avstack.lg .avatar:first-child{margin-left:0}
-#detail .btn-soft{display:block;width:100%;min-height:48px;border:0;border-radius:var(--radius-lg);background:var(--bg-tertiary);font:600 var(--text-md)/1 var(--body);color:var(--text-primary);cursor:pointer}
+/* Show all players uses the card shade (grey-50, 1px border), the same surface as the
+   Hosting card, not a one-off grey fill (Joseph, 5 Dec 2026). */
+#detail .btn-soft{display:block;width:100%;min-height:48px;border:1px solid var(--border-secondary);border-radius:var(--radius-xl);background:var(--grey-50);font:600 var(--text-md)/1 var(--body);color:var(--text-primary);cursor:pointer}
 #detail .btn-soft:active{transform:scale(.99)}
 #detail .rules{margin:0}
 #detail .dmap{position:relative;display:block;width:100%;height:160px;border:0;padding:0;border-radius:var(--radius-2xl);overflow:hidden;cursor:pointer;background:linear-gradient(135deg,var(--green-50,#eef4f0),var(--grey-100))}
@@ -3118,7 +3130,7 @@ nav.tabs.mini{padding:4px 6px calc(4px + env(safe-area-inset-bottom,0px))!import
     </div>
     <div id="calGrid"></div>
     <div id="calList"></div>
-    <button class="feed calsync" data-view="calfeed"><span class="sicon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m8.5 15.5 2.5 2.5 4.5-5"/></svg></span><span style="flex:1"><b>Show my games in my phone calendar</b><span>Updates automatically when games change</span></span><svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
+    <button class="feed calsync" data-view="calfeed"><span class="sicon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m8.5 15.5 2.5 2.5 4.5-5"/></svg></span><span style="flex:1"><b>Sync my games to my phone calendar</b><span>Updates automatically when games change</span></span><svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
   </section>
 
   <!-- SETTINGS -->
@@ -3132,7 +3144,7 @@ nav.tabs.mini{padding:4px 6px calc(4px + env(safe-area-inset-bottom,0px))!import
       <div class="toggle" id="setAlertRow"></div>
       <div class="toggle"><svg class="i srowic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 3H2l8 9.46V19l4 2v-8.54z"/></svg><span>Only tell me about my games<small>Quiet by default. No noise from games you have not joined.</small></span><button class="switch" role="switch" aria-checked="true" aria-label="Quiet by default"></button></div>
       <div class="toggle"><svg class="i srowic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><span>Daily summary<small>One message at 7am</small></span><button class="switch" role="switch" aria-checked="false" aria-label="Daily summary"></button></div>
-      <div class="toggle"><svg class="i srowic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span>Add my games to my phone calendar<small>Games you join appear in Apple or Google Calendar, and update if they change</small></span><button class="switch" role="switch" aria-checked="true" aria-label="Add my games to my phone calendar"></button></div>
+      <div class="toggle"><svg class="i srowic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span>Sync my games to my phone calendar<small>Games you join appear in Apple or Google Calendar, and update if they change</small></span><button class="switch" role="switch" aria-checked="true" aria-label="Add my games to my phone calendar"></button></div>
       <div class="toggle"><svg class="i srowic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span>Game reminders<small>One reminder, 2 hours before</small></span><button class="switch" role="switch" aria-checked="true" aria-label="Game reminders"></button></div>
     </div>
     <div class="set-group">
@@ -3141,7 +3153,7 @@ nav.tabs.mini{padding:4px 6px calc(4px + env(safe-area-inset-bottom,0px))!import
       <button class="toggle" data-view="ratings" style="width:100%;border-left:0;border-right:0;border-top:0;background:none;text-align:left;cursor:pointer"><svg class="i srowic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span>Linked ratings<small>UTR or Playtomic, optional</small></span><svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
       <button class="toggle" data-view="wallet" style="width:100%;border-left:0;border-right:0;border-top:0;background:none;text-align:left;cursor:pointer"><svg class="i srowic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg><span>Payments and wallet<small>Cards, credit, passes and payouts</small></span><svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
       <button class="toggle" data-view="starred" style="width:100%;border-left:0;border-right:0;border-top:0;background:none;text-align:left;cursor:pointer"><svg class="i srowic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.5 3.2a.6.6 0 0 1 1 0l2.3 4.6 5.1.75a.6.6 0 0 1 .33 1.02l-3.7 3.6.87 5.08a.6.6 0 0 1-.87.63L12 16.5l-4.56 2.4a.6.6 0 0 1-.87-.64l.87-5.07-3.7-3.6a.6.6 0 0 1 .34-1.03l5.1-.74z"/></svg><span>Starred messages<small>Messages you starred in group chats</small></span><svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
-      <button class="toggle" data-view="follows" style="width:100%;border-left:0;border-right:0;border-top:0;background:none;text-align:left;cursor:pointer"><svg class="i srowic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Following and followers<small id="setFollow">0 following · 9 followers</small></span><svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
+      <button class="toggle" data-view="follows" style="width:100%;border-left:0;border-right:0;border-top:0;background:none;text-align:left;cursor:pointer"><svg class="i srowic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Following and followers<small id="setFollow">2 following · 9 followers</small></span><svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
       <button class="toggle" data-view="contactset" style="width:100%;border-left:0;border-right:0;border-top:0;background:none;text-align:left;cursor:pointer"><svg class="i srowic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span>Contact sharing<small id="setContact">On request</small></span><svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
       <button class="toggle" data-view="privacy" style="width:100%;border-left:0;border-right:0;border-top:0;background:none;text-align:left;cursor:pointer"><svg class="i srowic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>Privacy and blocking<small>Who sees you, blocked people</small></span><svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
       <button class="toggle" id="startTour" style="width:100%;border-left:0;border-right:0;border-top:0;background:none;text-align:left;cursor:pointer"><svg class="i srowic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m14.5 9.5-2 5-5 2 2-5z"/></svg><span>Show me around<small>A short tour of where things live</small></span><svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button><button class="toggle" id="replayOnb" style="width:100%;border-left:0;border-right:0;border-top:0;background:none;text-align:left;cursor:pointer"><svg class="i srowic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z"/></svg><span>Replay sign-up<small>See the welcome screens again</small></span><svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
@@ -3292,6 +3304,27 @@ nav.tabs.mini{padding:4px 6px calc(4px + env(safe-area-inset-bottom,0px))!import
 
 <script>
 const SPORT_ICON={
+  surfing:'<g transform="rotate(-35 12 12)"><path d="M12 2c3.2 4 3.2 16 0 20-3.2-4-3.2-16 0-20Z"/><path d="M12 7v10"/></g>',
+  swimming:'<circle cx="17" cy="6" r="2"/><path d="M4 12l5-4 4 3"/><path d="M2 16c2 0 2-1.5 4-1.5s2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/><path d="M2 20.5c2 0 2-1.5 4-1.5s2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/>',
+  sup:'<path d="M2.5 17.5h19l-2 3h-15z"/><path d="M15.5 2.5 10 17.5"/><path d="M14.4 2.2l2.6.9-1 2.8-2.6-.9z"/>',
+  cycling:'<circle cx="5.5" cy="17" r="3.5"/><circle cx="18.5" cy="17" r="3.5"/><path d="M5.5 17 9 9.5h6.5L18.5 17"/><path d="M9 9.5l3.5 7.5h0"/><path d="M7.5 6.5h3"/><circle cx="15.5" cy="5.5" r="1.2"/>',
+  hiking:'<path d="m2.5 20 6.5-12 4.5 7 2.5-3.5 5.5 8.5z"/><path d="m7 11 2 2.5 1.5-1.5"/>',
+  trailrun:'<path d="m2 20 5-8 3.5 4.5 3-4.5 5 8"/><path d="M15 6.5a2 2 0 1 0 0-.1"/><path d="M21 20h1"/>',
+  beachvolley:'<circle cx="10" cy="14" r="7"/><path d="M10 7c2.2 3 2.2 11 0 14"/><path d="M3.3 12c3.2 1.3 10.2 1.3 13.4 0"/><circle cx="19" cy="5" r="2"/><path d="M19 1.2v.6M22.8 5h-.6M15.8 5h-.6"/>',
+  baseball:'<path d="M20.5 2.5 8.6 14.4l1 1L21.5 3.5z"/><path d="m8.6 15.4-3.4 3.4 1 1 3.4-3.4"/><circle cx="6" cy="7" r="3"/>',
+  ultimate:'<ellipse cx="12" cy="11" rx="10" ry="4"/><path d="M2 11v1.6c0 2.2 4.5 4 10 4s10-1.8 10-4V11"/><ellipse cx="12" cy="11" rx="5" ry="1.8"/>',
+  dodgeball:'<circle cx="14.5" cy="12" r="7"/><path d="M1.5 9h4.5M1 12h4.5M1.5 15h4.5"/><path d="M10 7.5c2.5 1.5 4 4 4 8"/>',
+  waterpolo:'<circle cx="12" cy="9" r="6"/><path d="M8.2 4.6c2 2 2 6.8 0 8.8M15.8 4.6c-2 2-2 6.8 0 8.8"/><path d="M2 19.5c2 0 2-1.5 4-1.5s2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/>',
+  lacrosse:'<path d="M4 21.5 12.6 10"/><path d="M12.6 10c-1.4-3.2.8-7.4 4.8-7.4 2.3 0 3.6 2 2.6 4.4-1.2 2.8-4.3 4.1-7.4 3"/><path d="M15 5.2l3.4 3.2M13.8 7.4l2.9 2.6"/>',
+  handball:'<circle cx="16.5" cy="7" r="4.5"/><path d="M6 21.5v-5.5l-2.4-4.1 1.7-1 2.4 2.9V8.4a1.4 1.4 0 0 1 2.8 0v5.1"/><path d="M10.5 13.5v-3a1.3 1.3 0 0 1 2.6 0v3.5c0 3-1.5 5-3 7.5"/>',
+  yoga:'<circle cx="12" cy="4.5" r="2"/><path d="M12 7v6.5"/><path d="M4.5 10l7.5 2 7.5-2"/><path d="M7.5 21 12 13.5l4.5 7.5"/>',
+  bootcamp:'<path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/>',
+  roundnet:'<ellipse cx="12" cy="15" rx="9" ry="3.5"/><path d="M5 17.6l-1 3.6M19 17.6l1 3.6M12 18.5v3"/><circle cx="12" cy="5.5" r="2.5"/>',
+  tenpin:'<path d="M8.5 2.5c-1.6 0-1.7 3-1.1 4.6-1.6 3-1.6 6.3-.5 9.9h3.2c1.1-3.6 1.1-6.9-.5-9.9.6-1.6.5-4.6-1.1-4.6z"/><path d="M7.3 7.1h2.4"/><circle cx="17" cy="16.5" r="4.5"/><path d="M16 15h.01M18 15h.01M17 13.6h.01"/>',
+  pooldarts:'<circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="1.5"/><path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4"/>',
+  discgolf:'<path d="M5.5 7.5h13"/><path d="M12 3v18"/><path d="M6.5 7.5l2 6h7l2-6"/><path d="M7.5 21h9"/><path d="M8 10.5h8"/>',
+  croquet:'<path d="M3.5 6h7.5"/><path d="M3.5 3.8v4.4M11 3.8v4.4"/><path d="M7.2 8.2l5.8 12.3"/><path d="M15 21v-6a3 3 0 0 1 6 0v6"/>',
+  custom:'<circle cx="12" cy="14.5" r="6"/><path d="M8.6 9.8 6 2.5h4.2l1.8 4 1.8-4H18l-2.6 7.3"/><path d="M12 12v5M9.5 14.5h5"/>',
   all:'<rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/>',
   tennis:'<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6c3 3 3 9.8 0 12.8"/><path d="M18.4 5.6c-3 3-3 9.8 0 12.8"/>',
   padel:'<g transform="rotate(-32 12 12)"><path d="M12 2.5c3.7 0 6.2 2.9 6.2 6.4 0 3.7-2.7 6-6.2 6s-6.2-2.3-6.2-6C5.8 5.4 8.3 2.5 12 2.5Z"/><path d="M12 15v6.5"/><circle cx="9.9" cy="8" r="1"/><circle cx="14.1" cy="8" r="1"/><circle cx="12" cy="11.4" r="1"/></g>',
@@ -3526,12 +3559,14 @@ function cropSave(){
   document.getElementById('pickNext').onclick=go;
   addEventListener('resize',()=>{if(!document.getElementById('cropWrap').hidden)cropShow(_crop.i);});
 })();
-const SPORT_LABEL={football:'Soccer',afl:'AFL',nrl:'NRL',touch:'Touch & Oztag',tabletennis:'Table tennis',bowls:'Lawn bowls',rugby:'Rugby union',climbing:'Bouldering'};
+const SPORT_LABEL={surfing:'Surfing',swimming:'Swimming',sup:'SUP & kayaking',cycling:'Cycling',hiking:'Hiking & bushwalks',trailrun:'Trail running',beachvolley:'Beach volleyball',baseball:'Baseball & softball',ultimate:'Ultimate frisbee',dodgeball:'Dodgeball',waterpolo:'Water polo',lacrosse:'Lacrosse',handball:'Handball',yoga:'Yoga & Pilates',bootcamp:'Bootcamp & gym',roundnet:'Roundnet',tenpin:'Ten-pin bowling',pooldarts:'Pool & darts',discgolf:'Disc golf',croquet:'Croquet',football:'Soccer',afl:'AFL',nrl:'NRL',touch:'Touch & Oztag',tabletennis:'Table tennis',bowls:'Lawn bowls',rugby:'Rugby union',climbing:'Bouldering'};
 const label=s=>SPORT_LABEL[s]||s[0].toUpperCase()+s.slice(1);
 /* Tennis and padel lead: they are the pilot sports and the first chips anyone sees.
    The rest sort by the label on screen, so a 21-item picker is predictable to scan
    and a sport added later lands in the right place on its own. */
-const SPORTS=['all','tennis','padel',...['pickleball','badminton','squash','tabletennis','basketball','football','futsal','afl','nrl','rugby','touch','netball','cricket','hockey','volleyball','golf','bowls','climbing','running'].sort((a,b)=>label(a).localeCompare(label(b)))];
+const SPORTS=['all','tennis','padel',...['pickleball','badminton','squash','tabletennis','basketball','football','futsal','afl','nrl','rugby','touch','netball','cricket','hockey','volleyball','golf','bowls','climbing','running',
+  /* 5 Dec 2026: every common social sport on the coast, so nobody has to pick "close enough". */
+  'surfing','swimming','sup','cycling','hiking','trailrun','beachvolley','baseball','ultimate','dodgeball','waterpolo','lacrosse','handball','yoga','bootcamp','roundnet','tenpin','pooldarts','discgolf','croquet'].sort((a,b)=>label(a).localeCompare(label(b)))];
 const DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
 const MON3=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const gameDate=g=>{const d=new Date(2026,10,9+(g.day||0)+7*(g.week||0));return d;};
@@ -3575,6 +3610,11 @@ const games=[
   {id:8,img:'g8',series:true,desc:'Midweek hit under lights. Rallies, serves and a few tiebreak sets.',sport:'tennis',title:'Wed night hit',vibe:'social',day:2,time:'6:30pm',venue:'Burleigh Heads',level:'3.5 to 4.5',cap:4,group:'Burleigh Doubles Crew',in:['Sam','Priya','Liam'],maybe:[],wait:[],mine:null},
   {id:15,img:'g15',series:true,desc:'Early hit before the heat. Mixed doubles, partners swap each set.',sport:'tennis',title:'Sunrise mixed doubles',vibe:'social',day:5,time:'6:30am',venue:'Mermaid Beach',level:'3.0 to 4.0',cap:8,group:'Mermaid Beach Tennis',in:['Priya','Zoe','Alex','Grace','Jo'],maybe:['Ava'],wait:[],mine:null},
   {id:16,series:true,desc:'Casual hit-and-giggle doubles. All welcome, balls provided.',sport:'tennis',title:'Thursday tennis',vibe:'social',day:3,time:'5:30pm',venue:'Mermaid Beach',level:'2.5 to 3.5',cap:8,group:'Mermaid Beach Tennis',in:['Ava','Grace','Zoe'],maybe:[],wait:[],mine:null},
+  /* Venue-run (Joseph, 5 Dec 2026): Robina Padel Hub, a fictional venue, runs its own
+     community, groups and games, to show how a venue would use the app. */
+  {id:41,img:'s11',series:true,desc:'Run by the venue. Mixed levels, new partner every round, rackets to borrow at the desk.',sport:'padel',title:'Friday night padel mixer',vibe:'social',day:4,time:'6:30pm',venue:'Robina',level:'All levels',cap:16,group:'Padel Hub Social',in:['Ella','Noah','Grace','Liam','Zoe','Ava','Jo','Lou','Kai','Ben','Mia'],maybe:[],wait:[],mine:null},
+  {id:42,img:'s12',series:true,desc:'Never played? One hour with a coach, then a friendly match. Racket and balls included.',sport:'padel',title:'Beginner padel clinic',vibe:'social',day:5,time:'9:00am',venue:'Robina',level:'2.0 to 3.0',cap:8,group:'Padel Hub Beginners',in:['Grace','Lou','Zoe'],maybe:[],wait:[],mine:null},
+  {id:43,img:'g10',desc:'Four teams, three rounds, prizes from the café. Sign up as a pair or on your own.',sport:'padel',title:'Sunday Americano cup',vibe:'competitive',day:6,time:'2:00pm',venue:'Robina',level:'3.0 to 4.0',cap:16,group:'Padel Hub Social',in:['Tom','Mia','Noah','Sam','Ella','Ava','Ben','Kai','Liam'],maybe:[],wait:[],mine:null},
   {id:17,series:true,desc:'Americano format, new partner every round. Paddles to borrow.',sport:'padel',title:'Padel Americano night',vibe:'social',day:4,time:'7:00pm',venue:'Robina',level:'2.5 to 3.5',cap:8,group:'Robina Thursday Padel',in:['Tom','Mia','Kai','Ella','Noah'],maybe:[],wait:[],mine:null},
   {id:18,series:true,desc:'Beginner-friendly round robin. We teach the kitchen rule.',sport:'pickleball',title:'Pickleball for beginners',vibe:'social',day:1,time:'9:30am',venue:'Southport',level:'2.0 to 3.0',cap:12,group:'Southport Picklers',in:['Priya','Ben','Grace','Lou'],maybe:[],wait:[],mine:null},
   {id:19,series:true,desc:'Doubles rotation on four courts. Shuttles provided.',sport:'badminton',title:'Sunday badminton',vibe:'social',day:6,time:'2:00pm',venue:'Nerang',level:'2.5 to 3.5',cap:16,group:'Nerang Social Badminton',in:['Kai','Ella','Liam','Mia','Zoe','Jo'],maybe:[],wait:[],mine:null,img:'g7'},
@@ -3600,7 +3640,8 @@ const games=[
    groups. A group belongs to at most one community; groups with none stand alone. */
 const COMMUNITIES=[
   {id:'gcrs',name:'Gold Coast Racquet Social',owner:'Sam',about:'Tennis and padel groups run by Sam across the coast. Join one, and the others are a tap away.'},
-  {id:'sgcp',name:'Southern Coast Pickleball',owner:'Nina',about:'Two pickleball groups at the south end, weekday mornings and weekend round robins.'}
+  {id:'sgcp',name:'Southern Coast Pickleball',owner:'Nina',about:'Two pickleball groups at the south end, weekday mornings and weekend round robins.'},
+  {id:'rph',name:'Robina Padel Hub',owner:'Robina Padel Hub',venue:true,about:'Run by the venue. Social mixers, beginner clinics and a Sunday cup on our four covered courts. Book a court or join a session.'}
 ];
 /* Hosts run communities: a community only holds groups its owner organises, a group sits
    in at most one, and members keep their own groups (Joseph, 4 to 5 Dec 2026). */
@@ -3622,8 +3663,10 @@ const groups=[
 ,
   {name:'Mermaid Beach Tennis Club',img:'grp-mermaid',sport:'tennis',members:31,next:'Sat 7:00am',member:false,privacy:'Discoverable',about:'Saturday morning social doubles and a Tuesday night comp. Four courts, levels 2.5 to 4.5.',organiser:'Mia'},
   {name:'Burleigh Sunrise Tennis',community:'gcrs',img:'g8',sport:'tennis',members:23,next:'Tue 5:45am',member:false,privacy:'Discoverable',about:'Early hits before work, Tuesday and Thursday. Done by 7am so you make the office.',organiser:'Sam'},
-  {name:'Coolangatta Morning Hit',img:'g1',sport:'tennis',members:18,next:'Mon 6:00am',member:false,privacy:'Discoverable',about:'Relaxed singles and doubles down the south end. Good for anyone getting back into it.',organiser:'Jess'},
+  {name:'Coolangatta Morning Hit',img:'g1',sport:'tennis',members:18,next:'Mon 6:00am',member:false,privacy:'Private',about:'Relaxed singles and doubles down the south end. Good for anyone getting back into it.',organiser:'Jess'},
   {name:'Varsity Lakes Padel',img:'g10',sport:'padel',members:16,next:'Tue 7:00pm',member:false,privacy:'Discoverable',about:'Two courts booked every Tuesday and Sunday. Mostly improvers, happy to teach the walls.',organiser:'Theo'},
+  {name:'Padel Hub Social',community:'rph',img:'s11',sport:'padel',members:86,next:'Fri 6:30pm',member:false,privacy:'Discoverable',about:'The venue\'s own social group. Friday mixers and a Sunday Americano cup on four covered courts.',organiser:'Robina Padel Hub'},
+  {name:'Padel Hub Beginners',community:'rph',img:'s12',sport:'padel',members:41,next:'Sat 9:00am',member:false,privacy:'Discoverable',about:'Coached clinics for new players. Rackets and balls included, no partner needed.',organiser:'Robina Padel Hub'},
   {name:'Nobby Beach Pickleball',community:'sgcp',img:'g3',sport:'pickleball',members:27,next:'Wed 9:30am',member:false,privacy:'Discoverable',about:'Midweek morning social pickleball. Spare paddles in the bag, first session is free.',organiser:'Nina'},
   {name:'Palm Beach Pickleball Social',community:'sgcp',img:'g9',sport:'pickleball',members:19,next:'Sat 8:00am',member:false,privacy:'Discoverable',about:'Weekend round robin at the Palm Beach courts. Beginners play on court three.',organiser:'Nina'},
   {name:'Currumbin Valley Badminton',img:'g7',sport:'badminton',members:12,next:'Thu 7:30pm',member:false,privacy:'Discoverable',about:'Small Thursday night crew in the hall. Shuttles provided, bring your own racket.',organiser:'Fern'},
@@ -3809,6 +3852,7 @@ function vibePass(g){if(filt.vsocial===filt.vcomp)return true;
   return vibeOf(g)==='mixed'||vibeOf(g)===(filt.vsocial?'social':'comp');}
 let nextId=100;
 const PAY={1:{mode:'split',amt:60},2:{mode:'fixed',amt:15},3:{mode:'venue',amt:8,pending:['Priya','Ava']},4:{mode:'free'},5:{mode:'venue',amt:6,pending:['Jo']},6:{mode:'free'},7:{mode:'fixed',amt:12},
+  41:{mode:'fixed',amt:25},42:{mode:'fixed',amt:35},43:{mode:'fixed',amt:30},
   8:{mode:'split',amt:40},9:{mode:'fixed',amt:6},10:{mode:'split',amt:120},11:{mode:'free'},12:{mode:'free'},13:{mode:'venue',amt:5,pending:[]},14:{mode:'fixed',amt:14},15:{mode:'split',amt:64}};
 // Nobody counts as In on a paid game until their payment has gone through (card) or the organiser has confirmed it (pay host).
 function initPaid(){games.forEach(g=>{const p=payOf(g);if(p.mode==='free')return;p.pending=p.pending||[];p.paid=g.in.filter(n=>!p.pending.includes(n));});}
@@ -4095,7 +4139,7 @@ const FACES=['Sam','Jo','Priya','Tom','Alex','Mia','Kai','Lou','Ben','Ava','Zoe'
 const ME_PHOTO='';
 const face=n=>(n==='You'||n===me.name)?'':FACES.includes(n)?`<img class="face" src="img/av/${n.toLowerCase()}.webp" alt="" loading="lazy" onerror="this.remove()">`:'';
 const myIni=()=>{const w=String(me.name||'').trim().split(/\s+/).filter(Boolean);return w.length>1?(w[0][0]+w[w.length-1][0]).toUpperCase():(w[0]||'JS').slice(0,2).toUpperCase();};
-const ini=n=>n==='You'||n===me.name?myIni():String(n).slice(0,2).toUpperCase();
+const ini=n=>n==='You'||n===me.name?myIni():(typeof HOSTS!=='undefined'&&HOSTS[n]&&HOSTS[n].venue)?String(n).split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase():String(n).slice(0,2).toUpperCase();
 function avStack(names){return '<span class="stack">'+names.slice(0,3).map(n=>`<span title="${esc(n)}">${ini(n)}${face(n)}</span>`).join('')+'</span>';}
 function renderChips(){
   document.getElementById('times').innerHTML=TIMES.map(([k,l])=>`<button class="chip time" data-w="${k}" aria-pressed="${k===when}">${l}</button>`).join('');
@@ -4260,9 +4304,10 @@ const HOSTS={
   Tom:{area:'Robina',since:'2025',hosted:19,regulars:9,fill:91,bio:'Small padel crew, mostly intermediate. Courts booked weekly under lights.'},
   Mia:{area:'Broadbeach',since:'2022',hosted:64,regulars:32,fill:97,bio:'Beach volleyball every Sunday morning. Beginners welcome, bring sunscreen.'},
   Kai:{area:'Nerang',since:'2024',hosted:27,regulars:18,fill:85,bio:'Indoor social badminton. Rackets and shuttles provided, all levels.'},
-  Priya:{area:'Mermaid Beach',since:'2025',hosted:12,regulars:11,fill:92,bio:'Early Saturday tennis hits before the heat. Levels 3.0 to 4.0.'}
+  Priya:{area:'Mermaid Beach',since:'2025',hosted:12,regulars:11,fill:92,bio:'Early Saturday tennis hits before the heat. Levels 3.0 to 4.0.'},
+  'Robina Padel Hub':{venue:true,area:'Robina',since:'2024',hosted:210,regulars:140,fill:93,bio:'Four covered padel courts in Robina. We run social mixers, beginner clinics and a Sunday cup. Fictional venue for this prototype.'}
 };
-const following=new Set();
+const following=new Set(['Tom','Mia']); /* two already followed, so the Following list has something in it */
 const FOLLOWERS=['Jo','Priya','Lou','Ava','Ella','Noah','Grace','Liam','Ben'];
 function hostGroups(n){return groups.filter(g=>g.organiser===n).concat(invites.filter(v=>v.from===n&&!groups.some(g=>g.name===v.group)).map(v=>({name:v.group,sport:v.sport,members:v.members,privacy:'Private',invite:true})));}
 function hostGames(n){const gs=hostGroups(n).map(g=>g.name);return games.filter(g=>gs.includes(g.group)&&!isGone(g)).sort((a,b)=>a.day-b.day);}
@@ -4270,7 +4315,11 @@ function hostSports(n){return [...new Set(hostGroups(n).map(g=>g.sport))];}
 const followLabel=on=>on?TICK+'Following':'Follow';
 function followBtn(n){const on=following.has(n);return `<button type="button" class="btn btn-outline btn-sm followbtn" data-follow="${esc(n)}" aria-pressed="${on}">${followLabel(on)}</button>`;}
 function renderOrgs(){const el=document.getElementById('orgList');if(!el)return;
-  el.innerHTML=Object.keys(HOSTS).map(n=>{const h=HOSTS[n],gr=hostGroups(n);return `<div class="orgcard"><button class="orgmain" data-view="host" data-host="${esc(n)}"><span class="avatar lg">${ini(n)}${face(n)}</span><span class="orgtxt"><b>${n}</b><span>Runs ${gr.map(g=>g.name).join(', ')||'games'}</span><span class="orgmeta">${hostSports(n).map(k=>ico(k,'i xs')).join('')} ${h.hosted} games hosted · ${h.area}</span></span></button>${followBtn(n)}</div>`;}).join('');}
+  /* Following first, then suggestions, with small labels like Alerts (Joseph, 5 Dec 2026).
+     Rows stay put while you tap Follow; they regroup the next time the list draws. */
+  const card=n=>{const h=HOSTS[n],gr=hostGroups(n);return `<div class="orgcard"><button class="orgmain" data-view="host" data-host="${esc(n)}"><span class="avatar lg${h.venue?' isvenue':''}">${ini(n)}${face(n)}</span><span class="orgtxt"><b>${n}${h.venue?'<em class="vtag">Venue</em>':''}</b><span>Runs ${gr.map(g=>g.name).join(', ')||'games'}</span><span class="orgmeta">${hostSports(n).map(k=>ico(k,'i xs')).join('')} ${h.hosted} games hosted · ${h.area}</span></span></button>${followBtn(n)}</div>`;};
+  const all=Object.keys(HOSTS),fol=all.filter(n=>following.has(n)),sug=all.filter(n=>!following.has(n));
+  el.innerHTML=(fol.length?`<h2 class="sec lbl orglbl">Following</h2>${fol.map(card).join('')}`:'')+(sug.length?`<h2 class="sec lbl orglbl">Suggested</h2>${sug.map(card).join('')}`:'');}
 function renderInvites(){const el=document.getElementById('invList');if(!el)return;
   el.innerHTML=invites.length?invites.map((v,i)=>`<div class="invcard"><div class="gph">${ico(v.sport)}${picCar(v)}</div><div style="padding:12px 16px"><b>${v.group}</b><span class="invfrom"><span class="avatar xs">${face(v.from)}</span>${v.from} invited you · ${mem(v.members)}</span><div class="pick two" style="margin-top:12px"><button type="button" data-inv="${i}" data-a="no">Decline</button><button type="button" data-inv="${i}" data-a="yes" aria-pressed="true">Join</button></div></div></div>`).join(''):emptyState(EI.users,'No invites right now','When someone invites you to their group, it shows up here.');
   const d=document.querySelector('#tab-groups .tdot'); if(d){d.textContent=invites.length;d.classList.toggle('hidden',!invites.length);}if(typeof updateMsgBadge==='function'&&document.getElementById('chatFab'))updateMsgBadge();}
@@ -4337,7 +4386,7 @@ function myGroupsHTML(list){
     if(rows.length)rows[rows.length-1]=rows[rows.length-1].replace('class="row"','class="row lastg"');
     out.push(`<div class="comm${open||ed?' open':''}${mine?' mine':''}${ed?' editing':''}" data-comm="${c.id}">
       <button class="row commhead" type="button" aria-expanded="${open}" aria-controls="cb-${c.id}" data-commtoggle="${c.id}">
-        <div class="commstack" aria-hidden="true">${gs.slice(0,3).map(x=>`<div class="gthumb">${pic(x)}</div>`).join('')}</div>
+        ${commStack(c)}
         <div class="main"><b>${esc(c.name)}</b><span>Community · ${all} group${all===1?'':'s'}${c.owner==='You'?' · You run it':''}</span><span class="rnext">${esc(sports)}</span></div>
         ${open||ed?'':ucountHTML(u)}
         <svg class="i sm commchev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
@@ -4349,9 +4398,16 @@ function myGroupsHTML(list){
 }
 
 /* ===== Communities: host prompt, Discover rows, and the views to create and manage them ===== */
+/* A community always shows as a stack of three tiles, so it never looks like one of its
+   own groups (Joseph, 5 Dec 2026). Groups you are not in go in front; spare tiles show the
+   sport icon on grey. */
+function commStack(c){const gs=commGroups(c).slice().sort((a,b)=>(a.member?1:0)-(b.member?1:0)).slice(0,3);
+  const sp=(gs[0]||{}).sport||'all';const tiles=gs.map(x=>`<div class="gthumb">${pic(x)}</div>`);
+  while(tiles.length<3)tiles.push(`<div class="gthumb cspare">${ico(sp)}</div>`);
+  return `<div class="commstack" aria-hidden="true">${tiles.join('')}</div>`;}
 const STACK_I='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="13" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-3"/></svg>';
 function commRow(c){const gs=commGroups(c),sports=[...new Set(gs.map(x=>label(x.sport)))].join(', ');
-  return `<button class="row commhead" type="button" data-commview="${c.id}"><div class="commstack" aria-hidden="true">${gs.slice(0,3).map(x=>`<div class="gthumb">${pic(x)}</div>`).join('')}</div>
+  return `<button class="row commhead" type="button" data-commview="${c.id}">${commStack(c)}
     <div class="main"><b>${esc(c.name)}</b><span>${gs.length} group${gs.length===1?'':'s'} · Run by ${c.owner==='You'?'you':esc(c.owner)}</span><span class="rnext">${esc(sports)}</span></div>
     <svg class="i sm rowchev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>`;}
 /* Separate a group from its community. If it was the last group, the community goes too.
@@ -5395,10 +5451,45 @@ function orgTool(g,k){
    of balancing them. */
 const PER_SIDE={tennis:4,padel:4,pickleball:4,badminton:4,squash:4,tabletennis:4,basketball:10,football:10,
   futsal:10,volleyball:8,afl:18,nrl:14,rugby:14,touch:12,netball:14,cricket:16,hockey:16,golf:4,bowls:8,
-  climbing:8,running:20};
+  climbing:8,running:20,surfing:8,swimming:10,sup:8,cycling:12,hiking:12,trailrun:15,beachvolley:4,baseball:18,
+  ultimate:14,dodgeball:12,waterpolo:14,lacrosse:20,handball:14,yoga:15,bootcamp:15,roundnet:4,tenpin:6,pooldarts:4,discgolf:4,croquet:4};
 /* Nobody splits a run club or a bouldering session into teams, so the organiser
    is not offered a team builder for these. */
-const NO_TEAMS={running:1,climbing:1};
+const NO_TEAMS={running:1,climbing:1,surfing:1,swimming:1,sup:1,cycling:1,hiking:1,trailrun:1,yoga:1,bootcamp:1};
+/* Make your own sport (Joseph, 5 Dec 2026): anything not on the list gets a plain icon,
+   the standard five levels, and no court or team builder until someone asks for one. */
+const CUSTOM_SPORTS={};
+function addCustomSport(name){name=String(name||'').trim().replace(/\s+/g,' ').slice(0,30);if(name.length<2)return null;if(name===name.toLowerCase())name=name[0].toUpperCase()+name.slice(1);
+  const hit=SPORTS.find(k=>k!=='all'&&label(k).toLowerCase()===name.toLowerCase());if(hit)return hit;
+  const key='c_'+name.toLowerCase().replace(/[^a-z0-9]+/g,'').slice(0,20);if(!SPORTS.includes(key)){
+  SPORT_LABEL[key]=name;SPORT_ICON[key]=SPORT_ICON.custom;NO_TEAMS[key]=1;CUSTOM_SPORTS[key]=1;
+  const rest=SPORTS.splice(3);rest.push(key);rest.sort((a,b)=>label(a).localeCompare(label(b)));SPORTS.push(...rest);}
+  return key;}
+/* Add your own sport: a bottom sheet with the name box and a sticky Add button, used by
+   sign-up, Edit profile and every sport dropdown (Joseph, 5 Dec 2026). */
+function openCustomSport(done,pre,from){shareOpener=from||document.activeElement;
+  document.getElementById('shareTitle').textContent='Add your own sport';
+  document.getElementById('shareBody').innerHTML=`<p class="hint" style="margin:0 0 12px">Not on the list? Name it and it is added for you. It gets the standard five levels.</p>
+    <label class="field"><span>Sport name</span><input id="cusName" maxlength="30" value="${esc(pre||'')}" placeholder="e.g. Boxing, Futnet" autocomplete="off" enterkeyhint="done"></label>
+    <p class="ferr hidden" id="cusErr" role="alert">Use at least 2 letters.</p>
+    <div class="cusfoot"><button type="button" class="btn btn-primary btn-block" id="cusAdd">Add sport</button></div>`;
+  let ok=false;const i=document.getElementById('cusName');
+  const go=()=>{const k=addCustomSport(i.value);if(!k){i.setAttribute('aria-invalid','true');document.getElementById('cusErr').classList.remove('hidden');i.focus();return;}
+    ok=true;closeShare();toast(label(k)+' added.');done(k);};
+  document.getElementById('cusAdd').onclick=go;i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();go();}};
+  openCustomSport._cancel=()=>{if(!ok)done(null);};
+  document.getElementById('shareBg').classList.remove('hidden');document.getElementById('sharePop').classList.remove('hidden');setTimeout(()=>i.focus(),250);}
+const sportOpts=sel=>opts([...SPORTS.filter(x=>x!=='all').map(x=>[x,label(x)]),['__custom','Other: add your own']],sel);
+/* Any sport select gets "Other: add your own" at the foot. Choosing it opens a name box
+   under the select; Add creates the sport and selects it. */
+document.addEventListener('change',e=>{const sel=e.target;if(!(sel instanceof HTMLSelectElement)||sel.value!=='__custom')return;
+  e.stopImmediatePropagation(); /* the form only hears about it once a real sport is chosen */
+  const prev=sel.dataset.prev||'tennis';sel.value=prev;
+  openCustomSport(k=>{if(k){sel.innerHTML=sportOpts(k);sel.dataset.prev=k;sel.dispatchEvent(new Event('change',{bubbles:true}));sel.dispatchEvent(new Event('input',{bubbles:true}));}else sel.focus();},'',sel);},true);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pfother]');if(!b)return;
+  openCustomSport(k=>{if(k)push({type:'sport',sport:k});},'',b);});
+document.addEventListener('change',e=>{const sel=e.target;if(sel instanceof HTMLSelectElement&&sel.value&&sel.value!=='__custom')sel.dataset.prev=sel.value;});
+document.addEventListener('focusin',e=>{const sel=e.target;if(sel instanceof HTMLSelectElement&&sel.value!=='__custom')sel.dataset.prev=sel.value;});
 let teamPlan=null, teamPick=null;
 const lvlOf=n=>LEVEL[n]??3;
 const sideSum=a=>a.reduce((t,n)=>t+lvlOf(n),0);
@@ -5892,9 +5983,7 @@ const VIEWS={
         <div class="fgroup ftitle req"><span class="ftreq" aria-hidden="true">*</span><input name="title" aria-label="Title" aria-required="true" placeholder="Game title, e.g. Wednesday doubles" value="${v.edit?esc(v.edit.title):''}">
           <textarea name="desc" aria-label="Description" placeholder="Description: pace, what to bring, who it suits">${v.edit?esc(v.edit.desc||''):''}</textarea></div><p class="reqnote"><b>*</b> Required</p>
         <div class="fgroup">
-          ${frow('sports','Sport',`<select name="sport" id="gameSport">${opts(
-              SPORTS.filter(x=>x!=='all').map(x=>[x,label(x)]),
-              v.edit?v.edit.sport:((groups.find(g=>g.name===pre)||{}).sport||'tennis'))}</select>`)}
+          ${frow('sports','Sport',`<select name="sport" id="gameSport">${sportOpts(v.edit?v.edit.sport:((groups.find(g=>g.name===pre)||{}).sport||'tennis'))}</select>`)}
           ${isEdit?frow('users','Group',`<select name="group">${opts(pool.map(g=>[g.name,g.name]),pre)}</select>`):`
           <label class="frow" id="ptGroupRow">${FI('users')}<span class="fl" id="ptGroupLbl">Group</span><select name="group" id="ptGroup">${opts(pool.map(g=>[g.name,g.name]).concat([['__new','+ New group']]),pre)}</select></label>
           <div class="ptnew hidden" id="ptNewGroup"><label class="field req"><span>New group name</span><input id="ptNGName" maxlength="40" autocomplete="off" aria-required="true" placeholder="e.g. Runaway Bay Social"></label><p class="hint" style="margin:-4px 0 0">Created when you post, with you as organiser. You can add a photo and invite people after.</p></div>`}
@@ -6167,7 +6256,7 @@ const VIEWS={
         <label class="field req"><span>Group name</span><input name="name" required placeholder="e.g. Mermaid Beach Social Tennis"></label><p class="reqnote"><b>*</b> Required to create the group.</p>
         <!-- Sport sits above the cover on purpose: the stock images are sport specific,
              so the choice has to be made before there is anything sensible to show. -->
-        <label class="field"><span>Main sport</span><select name="sport" id="ngSport">${opts(SPORTS.filter(s=>s!=='all').map(s=>[s,label(s)]),'tennis')}</select></label>
+        <label class="field"><span>Main sport</span><select name="sport" id="ngSport">${sportOpts('tennis')}</select></label>
         <div class="field"><span id="ngCovLbl">Cover</span>
           <div class="coverpick" id="ngCover" aria-labelledby="ngCovLbl"></div>
           <p class="hint" id="ngCount" style="margin:8px 0 0"></p>
@@ -6495,7 +6584,7 @@ const VIEWS={
 
       <h2 class="sec">My sports and levels</h2>
       <div class="list">${mine.map(k=>{const i=me.info[k]||{};return `<button class="row" data-view="sport" data-sport="${k}"><div class="sicon">${ico(k)}</div><div class="main"><b>${label(k)}</b><span>${lvlName(me.levels[k],k)} · ${i.format||i.pos||'Any format'}${i.years?' · '+i.years:''}</span></div><span class="lvlbadge">${lvlShow(me.levels[k],k)}</span>${chevron()}</button>`;}).join('')||'<p class="hint notice">Add a sport so organisers can match you to the right games.</p>'}</div>
-      ${others.length?`<p class="hint pilot-hide" style="margin:12px 0 8px">Add a sport</p><div class="chips pilot-hide" style="flex-wrap:wrap;margin:0;padding:0">${others.map(k=>`<button class="chip" data-view="sport" data-sport="${k}">${ico(k,'i sm')}${label(k)}</button>`).join('')}</div>`:''}
+      ${others.length?`<p class="hint pilot-hide" style="margin:12px 0 8px">Add a sport</p><div class="chips pilot-hide" style="flex-wrap:wrap;margin:0;padding:0">${others.map(k=>`<button class="chip" data-view="sport" data-sport="${k}">${ico(k,'i sm')}${label(k)}</button>`).join('')}<button type="button" class="chip chipadd" data-pfother="1" aria-label="Add your own sport"><svg class="i sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add your own</button></div>`:''}
 
       <h2 class="sec">Cover photo</h2>
       <div id="pfCover">${pfCoverHTML()}</div>
@@ -6591,7 +6680,7 @@ const VIEWS={
     const own=c.owner==='You';
     const row=g=>(own?'<div class="cgrow">':'')+`<button class="row" data-group="${esc(g.name)}"><div class="gthumb">${pic(g)}</div><div class="main"><b>${esc(g.name)}</b><span>${label(g.sport)} · ${mem(g.members)}${g.privacy==='Private'?' · Private':''}</span><span class="rnext">Next ${g.next}</span></div>${g.member&&!own?'<span class="tag in">Member</span>':''}<svg class="i sm rowchev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>`+(own?`<button type="button" class="btn btn-ghost btn-sm takeout" data-takeout="${esc(g.name)}" aria-label="Take ${esc(g.name)} out of ${esc(c.name)}">Take out</button></div>`:'');
     return {title:'Community',html:`
-      <div class="commhero"><div class="commstack" aria-hidden="true">${gs.slice(0,3).map(x=>`<div class="gthumb">${pic(x)}</div>`).join('')}</div></div>
+      <div class="commhero">${commStack(c)}</div>
       <h1 class="gtitle" style="margin-top:16px">${esc(c.name)}</h1>
       <div class="gsum">
         <div class="meta-row">${STACK_I}<span>${gs.length} group${gs.length===1?'':'s'}${mineN?` · you're in ${mineN}`:''}</span></div>
@@ -6638,7 +6727,7 @@ const VIEWS={
     after(){const f=document.getElementById('cardForm');cardFormat(f);f.onsubmit=e=>{e.preventDefault();const c=cardRead(f);if(!c)return;const sb=f.querySelector('[type=submit]');busy(sb,'Saving…',()=>{wallet.card=c.label;wallet.exp=c.exp;pop();toast(`${c.label} saved.`);},700);};}};},
   host(v){const n=v.host,h=HOSTS[n],gr=hostGroups(n),gs=hostGames(n);
     return {title:n,html:`
-      <div class="hosthead"><span class="avatar xxl">${ini(n)}${face(n)}</span><div style="flex:1;min-width:0"><b class="pname" style="color:var(--text-strong)">${n}</b><span>Organiser</span></div><span id="hostFollow" style="align-self:center">${followBtn(n)}</span></div>
+      <div class="hosthead"><span class="avatar xxl${h.venue?' isvenue':''}">${ini(n)}${face(n)}</span><div style="flex:1;min-width:0"><b class="pname" style="color:var(--text-strong)">${n}</b><span>${h.venue?'Venue':'Organiser'}</span></div><span id="hostFollow" style="align-self:center">${followBtn(n)}</span></div>
       <div class="gsum">
         <div class="meta-row"><svg class="i" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>${h.area}</span></div>
         <div class="meta-row"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg><span>Hosting since ${h.since}</span></div>
@@ -6979,6 +7068,15 @@ function sheetMode(list){
   clearTimeout(s._fit);
   s._fit=setTimeout(()=>{s.style.transition='';s.style.height='';},320);
 }
+/* Who can see a chat (Joseph, 5 Dec 2026): members always; anyone can read a public
+   group's chat but must join to post; a private group's chat stays hidden until your
+   request or invite is accepted. A game chat is open to everyone in the game. */
+function chatAccess(key){const gm=key&&key.startsWith('game-')?games.find(x=>x.id===+key.slice(5)):null;
+  if(gm&&(['in','wait','offered'].includes(gm.mine)||isHost(gm)||gm.one))return 'full';
+  const gg=gm?groups.find(x=>x.name===gm.group):chatGroup(key);
+  if(!gg){const gn=gm?gm.group:String(key||'').replace(/^grp-/,'');return invites.some(i=>i.group===gn)?'none':'full';}
+  if(gg.member)return 'full';
+  return gg.privacy==='Private'?'none':'read';}
 function showChat(key,keepFilter){
   sheetMode(false);
   key=chatKey(key);if(key!==sheetKey&&!keepFilter){chatFilter='';chatQ='';hideChatSearch();}
@@ -6990,7 +7088,8 @@ function showChat(key,keepFilter){
    t.querySelector('#chatMenuBtn').onclick=()=>openChatMenu(key);}
   document.getElementById('sheetTitle').classList.add('haschat');
   document.querySelector('.sheet-head').classList.toggle('noback',!!sheetScope);
-  document.getElementById('sheetComposer').classList.remove('hidden');
+  const acc=chatAccess(key);
+  document.getElementById('sheetComposer').classList.toggle('hidden',acc!=='full');
   document.getElementById('sheetIn').placeholder='Message';
   const pin=canPin(key);
   /* The button only appears once this chat actually holds a star, so it is not a dead
@@ -6998,8 +7097,10 @@ function showChat(key,keepFilter){
      how you get back to one. */
   document.getElementById('sheetBody').innerHTML=
     (c.pinned?`<button class="pinned" data-jump aria-label="Pinned by ${esc(c.pinned.by||c.pinned.who)}: ${esc(c.pinned.text)}. Go to message"><span class="pi">${PIN_I}</span><span class="ptxt">${esc(c.pinned.text)}</span></button>`:'')+
+    (acc==='none'?`<div class="chatempty"><b>This chat is private</b><span>Only members can see it. Ask to join the group, or accept your invite, to read and post.</span></div>`:
     `<div class="chatlog">${chatLogHTML(c)||'<div class="chatempty"><b>No messages yet</b><span>Say hi to get things going.</span></div>'}</div>`+
-    (c.msgs.length?'<p class="hint" style="text-align:center;margin:12px 0 0">Press and hold a message to react, reply, star'+(pin?' or pin':'')+'.</p>':'');
+    (acc==='read'?`<p class="hint notice" style="margin:12px 0 0">You can read this public group's chat. Join the group to post.</p>`:''))+
+    (c.msgs.length&&acc==='full'?'<p class="hint" style="text-align:center;margin:12px 0 0">Press and hold a message to react, reply, star'+(pin?' or pin':'')+'.</p>':'');
   renderReplyBar();
   const b=document.getElementById('sheetBody'); b.scrollTop=b.scrollHeight;
 }
@@ -7035,7 +7136,7 @@ function renderCalendar(){
   document.getElementById('calAll').setAttribute('aria-pressed',String(calMode==='all'));
   document.getElementById('vAgenda').setAttribute('aria-pressed',String(calView==='agenda'));
   document.getElementById('vMonth').setAttribute('aria-pressed',String(calView==='month'));
-  document.getElementById('calSports').innerHTML=SPORTS.map(x=>`<button class="cat" data-cs="${x}" aria-pressed="${x===calSport}"><span class="ci">${ico(x,'i sm')}</span>${x==='all'?'All sports':label(x)}</button>`).join('');
+  document.getElementById('calSports').innerHTML=SPORTS.filter(x=>x==='all'||x===calSport||games.some(g=>g.sport===x)).map(x=>`<button class="cat" data-cs="${x}" aria-pressed="${x===calSport}"><span class="ci">${ico(x,'i sm')}</span>${x==='all'?'All sports':label(x)}</button>`).join('');
   const grid=document.getElementById('calGrid');
   if(calView==='agenda'){
     const w0=new Date(2026,10,9+calWeek*7);document.getElementById('calTitle').innerHTML=`<button class="navb" id="calPrev" aria-label="Previous week" ${calWeek?'':'disabled'}><svg class="i" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>${calWeek===0?'This week':calWeek===1?'Next week':`Week of ${w0.getDate()} ${MON3[w0.getMonth()]}`}<button class="navb" id="calNext" aria-label="Next week"><svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>`;
@@ -7133,8 +7234,8 @@ function show(id){
   document.getElementById('tabs').classList.toggle('hidden',sub);
   document.getElementById('rsvpBar').classList.toggle('hidden',!inGame||(current&&current.cancelled));
   document.getElementById('mapBtn').classList.toggle('hidden',id!=='tab-home'||document.getElementById('h-disc').classList.contains('hidden'));
-  const top=stack.length?stack[stack.length-1]:null, onGroup=id==='screen-sub'&&top&&top.type==='group'&&(groups.find(g=>g.name===top.name)||{}).member;
-  const fab=document.getElementById('chatFab'); fab.classList.toggle('hidden',!(id==='tab-groups'||onGroup||inGame)); fab.classList.toggle('low',!!onGroup); fab.classList.toggle('ongame',inGame);placeFab();requestAnimationFrame(placeFab);
+  const top=stack.length?stack[stack.length-1]:null, onGroup=id==='screen-sub'&&top&&top.type==='group'&&(g0=>g0&&(g0.member||g0.privacy!=='Private'))(groups.find(g=>g.name===top.name));
+  const fab=document.getElementById('chatFab'); fab.classList.toggle('hidden',!(id==='tab-groups'||onGroup||(inGame&&current&&chatAccess('game-'+current.id)!=='none'))); fab.classList.toggle('low',!!onGroup); fab.classList.toggle('ongame',inGame);placeFab();requestAnimationFrame(placeFab);
   fab.dataset.key=inGame&&current?'game-'+current.id:'';
   fab.dataset.scope=onGroup?top.name:'';
   updateMsgBadge();
@@ -7838,7 +7939,7 @@ function openAreaSheet(ev){
   setTimeout(()=>{const on=document.querySelector('.arearow.on'),pop=document.getElementById('sharePop');if(byKey&&on)on.focus({preventScroll:true});else{if(!pop.hasAttribute('tabindex'))pop.setAttribute('tabindex','-1');pop.focus({preventScroll:true});}},60);
 }
 document.getElementById('locBtn').addEventListener('click',()=>push({type:'location'}));
-function closeShare(){stopDeck();const lb=document.getElementById('locBtn');if(lb)lb.classList.remove('open');document.getElementById('shareBg').classList.add('hidden');
+function closeShare(){if(openCustomSport._cancel){const c=openCustomSport._cancel;openCustomSport._cancel=null;setTimeout(()=>c(),0);}stopDeck();const lb=document.getElementById('locBtn');if(lb)lb.classList.remove('open');document.getElementById('shareBg').classList.add('hidden');
   const pop=document.getElementById('sharePop');pop.classList.add('hidden');
   pop.classList.remove('pop-split','pop-scrolls');
   const f=document.getElementById('shareFoot');f.innerHTML='';f.classList.add('hidden');
@@ -8318,7 +8419,9 @@ function obRender(){
     <p class="reqnote"><b>*</b> Required</p>
     <div class="onb-foot">${next('Continue')}</div>`;
   if(key==='sports') h=`<h1 id="onbTitle">What do you play?</h1><p class="lead">Pick as many as you like. This helps us find games that fit your criteria.${ob.sports.length?` <b>${ob.sports.length} selected.</b>`:''}</p>
-    <div class="onb-pills" role="group" aria-label="Sports">${SPORTS.filter(k=>k!=='all').map(k=>`<button type="button" class="chip mchip onb-pill" data-ob="sport" data-v="${k}" aria-pressed="${ob.sports.includes(k)}">${ico(k,'i sm')}${label(k)}</button>`).join('')}</div>
+    <label class="search obsearch obsportq"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input id="obSportQ" type="search" placeholder="Search sports" aria-label="Search sports" autocomplete="off" enterkeyhint="search"></label>
+    <p class="hint hidden" id="obSportNone" role="status"></p>
+    <div class="onb-pills" role="group" aria-label="Sports">${SPORTS.filter(k=>k!=='all').map(k=>`<button type="button" class="chip mchip onb-pill" data-ob="sport" data-v="${k}" aria-pressed="${ob.sports.includes(k)}">${ico(k,'i sm')}${label(k)}</button>`).join('')}<button type="button" class="chip mchip onb-pill onb-other chipadd" data-ob="sportother" aria-label="Add your own sport"><svg class="i sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add your own</button></div>
     <div class="onb-foot">${next('Continue',!ob.sports.length)}</div>`;
   /* Not a wall of legal text with one tick under it. The three things a player actually
      signs up to are stated in plain English first, then one tick covers them. The full
@@ -8693,6 +8796,12 @@ function clearOverlays(){
   ['shareBg','osBg','osPop'].forEach(id=>{const e=document.getElementById(id);if(e)e.classList.add('hidden');});
   document.querySelectorAll('.sheet-bg').forEach(e=>e.classList.add('hidden'));}
 function closeOnboarding(){clearOverlays();document.getElementById('onb').classList.add('hidden');try{localStorage.setItem('onbDone','1');}catch(e){}}
+/* Sport search on sign-up: filters the pills as you type. With no match, offers to add it. */
+document.getElementById('onb').addEventListener('input',e=>{if(e.target.id!=='obSportQ')return;const q=e.target.value.trim().toLowerCase();let n=0;
+  document.querySelectorAll('#onb .onb-pill[data-v]').forEach(p=>{const hit=!q||label(p.dataset.v).toLowerCase().includes(q)||p.getAttribute('aria-pressed')==='true';p.hidden=!hit;if(hit&&q&&!(p.getAttribute('aria-pressed')==='true'&&!label(p.dataset.v).toLowerCase().includes(q)))n++;});
+  const none=document.getElementById('obSportNone');const add=document.querySelector('#onb .onb-other');
+  if(add)add.innerHTML=`<svg class="i sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>${q&&!n?'Add “'+esc(e.target.value.trim().slice(0,30))+'”':'Add your own'}`;
+  if(none){none.classList.toggle('hidden',!(q&&!n));none.textContent=q&&!n?'No sport matches that. Add it as your own.':'';}});
 document.getElementById('onb').addEventListener('click',e=>{const b=e.target.closest('[data-ob]');if(!b||b.disabled)return;const a=b.dataset.ob,v=b.dataset.v;
   if(a==='via'){ob.via=v;obNext();}
   else if(a==='next'){ob.lvg=null;obNext();}
@@ -8700,6 +8809,7 @@ document.getElementById('onb').addEventListener('click',e=>{const b=e.target.clo
      member, with no sign-up steps and no tour. */
   else if(a==='login'){closeOnboarding();stack=[];goTab('home');setTimeout(()=>toast(`Welcome back, ${me.name.split(' ')[0]}.`),300);}
   else if(a==='back'){obSave();ob.lvg=null;ob.step=Math.max(0,ob.step-1);obRender();}
+  else if(a==='sportother'){const q=(document.getElementById('obSportQ')||{}).value||'';openCustomSport(k=>{if(k){if(!ob.sports.includes(k))ob.sports=[...ob.sports,k];obRender();}},q,b);}
   else if(a==='sport'){ob.sports=ob.sports.includes(v)?ob.sports.filter(x=>x!==v):[...ob.sports,v];obRender();}
   else if(a==='lv'){ob.levels[b.dataset.k]=v;obRender();}
   else if(a==='area'||a==='pick'){ob.areas=[v.replace(/ (QLD|NSW|VIC|WA|SA|TAS|ACT|NT)$/,'')];obRender();}
@@ -8767,7 +8877,7 @@ VIEWS.lfg=function(){
     <div class="seg2" role="group" aria-label="What are you posting"><button type="button" aria-pressed="false" onclick="stack.pop();push({type:'create-game'})">Group game</button><button type="button" aria-pressed="true">1 on 1</button></div>
     <p style="margin:0 0 16px;color:var(--text-secondary)">Post a game for two. It shows with other games near you as 1/2 players, and the first person to tap In gets the spot.</p>
     <div class="fgroup">
-      ${frow('sports','Sport',`<select id="lfSport">${opts(SPORTS.filter(x=>x!=='all').map(x=>[x,label(x)]),st.sport)}</select>`)}
+      ${frow('sports','Sport',`<select id="lfSport">${sportOpts(st.sport)}</select>`)}
       <button type="button" class="frow" id="lfDateRow" aria-expanded="false" aria-controls="lfCal">${FI('cal')}<span class="fl" id="lfCalLbl">Date</span><span class="fv" id="lfDateVal"></span>${chevron()}</button>
       <div class="mcal fexp hidden" id="lfCal" role="group" aria-labelledby="lfCalLbl"></div>
       ${frow('clock','Starts',`<input id="lfTime" type="time" value="${st.time}">`)}
@@ -9183,6 +9293,21 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-cohost]');
     }
     const want = parseFloat(getComputedStyle(bar).getPropertyValue('--tab-gap-above'));
     if (!isFinite(want)) return;
+    /* Measure only at rest. Screens slide and fade in, and the summary above a group's
+       tabs animates on arrival, so a first measurement taken mid-animation set the
+       margin 4px off and the next tap "corrected" it: the tabs jumped on the first click
+       (Joseph, 5 Dec 2026). Anything moving above or around the bar waits and retries. */
+    { const scr0 = bar.closest('.screen') || document.body;
+      const moving = n => n && n.getAnimations && n.getAnimations().some(a => a.playState === 'running');
+      for (let n = bar; n && n !== scr0.parentElement; n = n.parentElement) {
+        if (moving(n)) { later(bar); return; }
+        const tf = getComputedStyle(n).transform; if (tf && tf !== 'none' && n !== bar) { later(bar); return; } }
+      for (let p = bar.previousElementSibling; p; p = p.previousElementSibling)
+        if (moving(p) || [...p.querySelectorAll('*')].some(moving)) { later(bar); return; } }
+    /* Margins above the bar can collapse with the element above, so a change of a few px
+       may not move it at all. Re-measure and repeat until the gap is right, in one go, so
+       nothing is left for a later tap to finish off (that was the tab jump). */
+    for (let pass = 0; pass < 8; pass++) {
     const kids = [...btn.querySelectorAll('*')].filter(e => e.getBoundingClientRect().height > 2);
     let top = kids.length ? Math.min(...kids.map(e => e.getBoundingClientRect().top)) : null;
     const tn = [...btn.childNodes].find(n => n.nodeType === 3 && n.textContent.trim());
@@ -9203,7 +9328,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-cohost]');
     /* A small negative margin is allowed: some rows sit under an element with no
        bottom padding, where zero margin already overshoots the target. */
     const next = Math.max(-12, cur + (want - (top - ink)));
-    if (Math.abs(next - cur) > 0.5) bar.style.marginTop = next.toFixed(1) + 'px';
+    if (Math.abs(next - cur) <= 0.5) break;
+    bar.style.marginTop = next.toFixed(1) + 'px';
+    }
   };
   const place=(bar,anim)=>{let ind=bar.querySelector(':scope > .tind'),fresh=false;
     if(!ind){ind=document.createElement('span');ind.className='tind';ind.setAttribute('aria-hidden','true');bar.appendChild(ind);bar.classList.add('has-ind');fresh=true;}
