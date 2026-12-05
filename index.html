@@ -2710,6 +2710,8 @@ h3,.dtitle,.dhero h1,.onb h1,.intro-panel h1,.intro-brand,
 .chipadd{border-style:dashed!important}
 .obsportq{margin:0 0 12px}
 .vtag{display:inline-block!important;width:auto!important;font-style:normal;vertical-align:2px;margin-left:6px;padding:2px 7px;border-radius:var(--radius-pill);background:var(--green-50);border:1px solid var(--green-200);font:600 var(--text-xs)/1.2 var(--body);color:var(--fg-brand)}
+.avatar .face.logo{border-radius:inherit;object-fit:cover}
+.avatar:has(.face.logo){border-radius:var(--radius-lg);background:transparent}
 .avatar.isvenue{border-radius:var(--radius-lg);background:var(--bg-brand-solid);color:var(--text-on-brand);font-family:var(--body);font-weight:700}
 .avatar.xxl.isvenue{font-size:var(--text-xl);border-radius:var(--radius-2xl);display:inline-flex;align-items:center;justify-content:center;line-height:1}
 .orglbl{margin:16px 0 4px}#orgList > .orglbl:first-child{margin-top:8px}
@@ -3724,6 +3726,40 @@ const LVL_GENERIC=[
   'Plays or has played club competition.'];
 /* Per-sport wording. Any sport not listed falls back to the generic lines above. */
 const LVL_DESC={
+  /* 5 Dec 2026: every listed sport now has its own wording (draft for Joseph's review). */
+  football:['Learning to pass and trap the ball.','Can play a game, touch still developing.','Plays regularly, reliable passing and positioning.','Strong first touch, reads the game.','Plays or has played club or premier league.'],
+  futsal:['Learning close control and the small ball.','Can play, still getting used to the pace.','Quick passing, comfortable in tight spaces.','Strong on the ball, plays tactically.','Plays or has played league futsal.'],
+  afl:['Learning to kick, handball and mark.','Can play, still building skills and fitness.','Plays regularly, kicks and marks reliably.','Strong on both sides, reads the play.','Plays or has played club footy.'],
+  nrl:['Learning to pass, catch and tackle safely.','Can play touch or social, building confidence.','Plays regularly, solid in defence and attack.','Strong runner and tackler, reads the play.','Plays or has played club rugby league.'],
+  rugby:['Learning to pass, catch and tackle safely.','Can play social, building confidence in contact.','Plays regularly, knows the breakdown.','Strong in contact, reads the play.','Plays or has played club rugby.'],
+  touch:['Learning the rollball and the six touches.','Can play a game, still finding position.','Plays regularly, reliable in the line.','Fast and smart with the ball, runs plays.','Plays or has played representative touch.'],
+  cricket:['Learning to bat, bowl and catch.','Can play a social game, still building skills.','Plays regularly, handy with bat or ball.','Strong all-rounder or specialist.','Plays or has played grade or club cricket.'],
+  hockey:['Learning to hold the stick and push pass.','Can play a game, still building control.','Plays regularly, reliable passing and tackling.','Strong stick skills, reads the play.','Plays or has played club or state league.'],
+  squash:['Learning the serve and to keep it off the tin.','Rallies a few shots, still finding the ball.','Consistent length, plays most weeks.','Strong drives and drops, controls the T.','Plays or has played pennant squash.'],
+  tabletennis:['Learning to serve and keep the ball on the table.','Rallies, still finding spin.','Consistent forehand and backhand, some spin.','Strong spin and placement, plays tactically.','Plays or has played club or ranked comp.'],
+  bowls:['Learning the grip and the bias.','Getting close to the jack sometimes.','Plays regularly, draws to the jack.','Reliable weight and line, plays tactically.','Plays or has played pennant bowls.'],
+  climbing:['New to bouldering, learning the basics.','Comfortable on easy problems (V0 to V1).','Climbs most weeks, around V2 to V3.','Strong technique, around V4 to V5.','Climbs V6 or harder, or competes.'],
+  running:['Building up to running 5 km.','Runs 5 km comfortably.','Runs 10 km, around 5 to 6 min per km.','Runs half marathons, steady pace under 5 min per km.','Races regularly or runs marathons.'],
+  surfing:['Learning to stand up in the white water.','Catching green waves on a longboard or foamie.','Surfs most weeks, turns on open faces.','Strong in bigger surf, links manoeuvres.','Surfs the points in solid swell or competes.'],
+  swimming:['Learning to swim laps comfortably.','Swims 200 m without stopping.','Swims 1 km, happy in the ocean on calm days.','Strong ocean swimmer, 2 km or more.','Races ocean swims or masters squad.'],
+  sup:['Learning to stand and paddle on flat water.','Paddles a few km on calm water.','Comfortable with some chop and wind.','Strong paddler, handles open water and small surf.','Races or paddles long distances.'],
+  cycling:['Rides casually on paths, up to 20 km.','Rides 30 to 50 km at an easy pace.','Rides 50 to 80 km, holds a bunch wheel.','Strong in bunch rides, 100 km plus.','Races or rides at a fast group pace.'],
+  hiking:['Short, easy walks up to 5 km.','Walks 5 to 10 km with some hills.','Day hikes of 10 to 15 km with climbs.','Long or steep hikes, comfortable off track.','Multi-day or very demanding hikes.'],
+  trailrun:['Run-walks easy trails up to 5 km.','Runs 5 to 10 km on easy trails.','Runs 10 to 15 km with hills.','Strong on technical trails, 20 km plus.','Races trail events or ultras.'],
+  beachvolley:['Learning to pass and serve in the sand.','Can keep a rally going.','Consistent passing and setting, plays most weeks.','Strong attack and defence in pairs.','Plays or has played beach tournaments.'],
+  baseball:['Learning to throw, catch and hit.','Can play a social game, still building skills.','Plays regularly, reliable fielding and batting.','Strong hitter or fielder, knows the game.','Plays or has played club or league.'],
+  ultimate:['Learning to throw and catch the disc.','Can throw a backhand, still learning the rules.','Plays regularly, forehand and backhand.','Strong thrower, plays set offence and defence.','Plays or has played club or nationals.'],
+  dodgeball:['New to it, learning the rules.','Plays a social game, still building aim.','Plays regularly, good catches and throws.','Strong arm, plays tactically as a team.','Plays or has played league dodgeball.'],
+  waterpolo:['Learning to tread water and pass.','Can play a game, still building fitness.','Plays regularly, reliable passing and shooting.','Strong swimmer and shooter, reads the play.','Plays or has played club or league.'],
+  lacrosse:['Learning to cradle, catch and throw.','Can play, still building stick skills.','Plays regularly, reliable on both hands.','Strong stick skills, reads the play.','Plays or has played club or state league.'],
+  handball:['Learning to pass, catch and shoot.','Can play a game, still learning the rules.','Plays regularly, reliable in attack and defence.','Strong shooter, plays tactically.','Plays or has played league handball.'],
+  yoga:['New to yoga or Pilates.','Knows the basics, some classes a month.','Practises weekly, comfortable with most poses.','Strong, flexible and confident with harder flows.','Teaches or practises at an advanced level.'],
+  bootcamp:['New to training, starting out.','Trains now and then, building fitness.','Trains most weeks, good base fitness.','Strong and fit, trains hard several times a week.','Competes or trains at a very high level.'],
+  roundnet:['Learning to serve and hit the net.','Can keep a rally going.','Plays regularly, consistent sets and hits.','Strong serves and defence, plays tactically.','Plays or has played roundnet tournaments.'],
+  tenpin:['New to bowling, averages under 100.','Averages around 100 to 130.','Bowls regularly, averages 130 to 160.','Strong hook, averages 160 to 190.','League bowler, averages 190 or more.'],
+  pooldarts:['New to it, learning the basics.','Plays now and then, wins the odd game.','Plays regularly, holds their own.','Strong player, plays tactically.','Plays or has played league or comp.'],
+  discgolf:['Learning to throw, playing the short holes.','Plays a round, still learning throws.','Plays regularly, backhand and forehand.','Strong thrower, scores near par.','Plays or has played tournaments.'],
+  croquet:['Learning the hoops and the rules.','Can play a game, still learning tactics.','Plays regularly, reliable hoop running.','Strong breaks, plays tactically.','Plays or has played club or tournament.'],
   tennis:['Learning to rally and serve.','Keeps a rally going, serve still coming.',
           'Consistent with some pace. Plays most weeks.','Reliable under pressure, plays tactically.',
           'Plays or has played club comp or pennants.'],
@@ -4137,7 +4173,8 @@ function matchWhen(g){
 // 12 of 16 people have a photo (75%). Liam, Noah, Grace and You show initials, as in a real app where not everyone adds one.
 const FACES=['Sam','Jo','Priya','Tom','Alex','Mia','Kai','Lou','Ben','Ava','Zoe','Ella'];
 const ME_PHOTO='';
-const face=n=>(n==='You'||n===me.name)?'':FACES.includes(n)?`<img class="face" src="img/av/${n.toLowerCase()}.webp" alt="" loading="lazy" onerror="this.remove()">`:'';
+/* Venues and clubs show their logo, not a face (Joseph, 5 Dec 2026). */
+const face=n=>(typeof HOSTS!=='undefined'&&HOSTS[n]&&HOSTS[n].logo)?`<img class="face logo" src="${HOSTS[n].logo}" alt="" onerror="this.remove()">`:(n==='You'||n===me.name)?'':FACES.includes(n)?`<img class="face" src="img/av/${n.toLowerCase()}.webp" alt="" loading="lazy" onerror="this.remove()">`:'';
 const myIni=()=>{const w=String(me.name||'').trim().split(/\s+/).filter(Boolean);return w.length>1?(w[0][0]+w[w.length-1][0]).toUpperCase():(w[0]||'JS').slice(0,2).toUpperCase();};
 const ini=n=>n==='You'||n===me.name?myIni():(typeof HOSTS!=='undefined'&&HOSTS[n]&&HOSTS[n].venue)?String(n).split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase():String(n).slice(0,2).toUpperCase();
 function avStack(names){return '<span class="stack">'+names.slice(0,3).map(n=>`<span title="${esc(n)}">${ini(n)}${face(n)}</span>`).join('')+'</span>';}
@@ -4305,7 +4342,7 @@ const HOSTS={
   Mia:{area:'Broadbeach',since:'2022',hosted:64,regulars:32,fill:97,bio:'Beach volleyball every Sunday morning. Beginners welcome, bring sunscreen.'},
   Kai:{area:'Nerang',since:'2024',hosted:27,regulars:18,fill:85,bio:'Indoor social badminton. Rackets and shuttles provided, all levels.'},
   Priya:{area:'Mermaid Beach',since:'2025',hosted:12,regulars:11,fill:92,bio:'Early Saturday tennis hits before the heat. Levels 3.0 to 4.0.'},
-  'Robina Padel Hub':{venue:true,area:'Robina',since:'2024',hosted:210,regulars:140,fill:93,bio:'Four covered padel courts in Robina. We run social mixers, beginner clinics and a Sunday cup. Fictional venue for this prototype.'}
+  'Robina Padel Hub':{venue:true,logo:'img/logo/robina-padel-hub.svg',area:'Robina',since:'2024',hosted:210,regulars:140,fill:93,bio:'Four covered padel courts in Robina. We run social mixers, beginner clinics and a Sunday cup. Fictional venue for this prototype.'}
 };
 const following=new Set(['Tom','Mia']); /* two already followed, so the Following list has something in it */
 const FOLLOWERS=['Jo','Priya','Lou','Ava','Ella','Noah','Grace','Liam','Ben'];
