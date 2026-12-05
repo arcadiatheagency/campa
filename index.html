@@ -745,6 +745,17 @@ img.face{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;borde
 /* 8px padding-bottom matches the week bar's 8px margin-top, so the row sits evenly. */
 .calsticky{display:flow-root;position:sticky;top:-16px;z-index:6;background:var(--bg-primary);margin:0 -16px;padding:0 16px 8px;box-shadow:0 6px 16px -6px rgba(2,30,24,.10),0 1px 0 var(--grey-100)}
 .share-pop{max-height:86%;overflow-y:auto;scrollbar-width:none}
+/* Only the body of a pop-up scrolls; the grip and title stay put. Scrolling the whole
+   panel let the title and grip slide up out of view (Joseph, 5 Dec 2026). The body
+   takes the panel's side padding as its own so full-bleed rows are not clipped. */
+.share-pop:not(.hidden):is(#sharePop,#pplPop,#ctPop,#docPop,#payPop){display:flex;flex-direction:column;overflow:hidden}
+.share-pop>*:not(#shareBody,#pplBody,#ctBody,#docBody,#payBody){flex:0 0 auto}
+.share-pop>#shareBody,.share-pop>#pplBody,.share-pop>#ctBody,.share-pop>#docBody,.share-pop>#payBody{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px}
+.share-pop>#shareBody::-webkit-scrollbar,.share-pop>#pplBody::-webkit-scrollbar,.share-pop>#ctBody::-webkit-scrollbar,.share-pop>#docBody::-webkit-scrollbar,.share-pop>#payBody::-webkit-scrollbar{display:none}
+/* Filter panels are one flat list, so they keep scrolling as a whole, with the grip
+   and title pinned on top. */
+#filtPop>.sheet-grip,#gfiltPop>.sheet-grip{position:sticky;top:0;z-index:6;margin:0 -16px;width:auto;height:14px;border-radius:0;background:linear-gradient(var(--grey-200),var(--grey-200)) center 8px/40px 4px no-repeat,var(--bg-primary)}
+#filtPop>.share-head,#gfiltPop>.share-head{position:sticky;top:14px;z-index:6;background:var(--bg-primary)}
 .phone:has(#onb:not(.hidden)) #shareBg{z-index:50}
 .phone:has(#onb:not(.hidden)) #sharePop{z-index:51}
 .takehome{font-size:var(--text-sm);background:var(--bg-brand-soft);border-radius:var(--radius-xl);padding:12px 12px;margin:-4px 0 16px;line-height:1.45}.takehome:empty{display:none}.takehome span{color:var(--text-tertiary);font-size:var(--text-xs)}
@@ -1289,8 +1300,24 @@ h1.hasic{display:flex;align-items:center;gap:12px}
 .arring{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;
   width:var(--ar,150px);height:var(--ar,150px);background:rgba(47,111,237,.12);
   border:2px solid rgba(47,111,237,.55);transition:width .18s ease,height .18s ease;z-index:2}
-.ardot{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:14px;height:14px;
-  border-radius:50%;background:var(--map-me);border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.3);z-index:3}
+.ardot{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:10px;height:10px;
+  border-radius:50%;background:var(--map-me);border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.3);z-index:3}
+/* A location pin stands on the centre point, its tip on the dot (Joseph, 5 Dec 2026). */
+.ardot::after{content:'';position:absolute;left:50%;bottom:50%;width:30px;height:40px;transform:translateX(-50%);
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 40'%3E%3Cpath d='M15 39C15 39 2 23.5 2 14.5A13 13 0 0 1 28 14.5C28 23.5 15 39 15 39Z' fill='%23287D6B' stroke='%23fff' stroke-width='2'/%3E%3Ccircle cx='15' cy='14.5' r='5' fill='%23fff'/%3E%3C/svg%3E") center/contain no-repeat;
+  filter:drop-shadow(0 2px 3px rgba(0,0,0,.25))}
+.armap:not(.empty):not(.off){cursor:grab;touch-action:none}.armap.panning{cursor:grabbing}
+.armap.panning .arring{transition:none}
+.arhint{position:absolute;right:10px;bottom:10px;z-index:4;padding:4px 10px;border-radius:var(--radius-pill);background:rgba(255,255,255,.92);font:600 var(--text-xs)/1.3 var(--body);color:var(--text-secondary);pointer-events:none}
+.armap.panning .arhint{opacity:0;transition:opacity .2s}
+.vpickrow .fv{max-width:62%}
+.vslist .vsrow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:0;font:inherit;cursor:pointer;padding:12px 0}
+.vslist .vsrow .i{flex:none;width:20px;height:20px;color:var(--text-tertiary)}
+.vslist .vsrow .main{display:flex;flex-direction:column;gap:2px;min-width:0}
+.vslist .vsrow b{font-weight:600;color:var(--text-primary)}.vslist .vsrow .main span{font-size:var(--text-sm);color:var(--text-secondary)}
+.vslist .vsown b{color:var(--fg-brand)}
+.vshead{margin:8px 0 0;font-size:var(--text-xs);font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text-tertiary)}
+.vsnote{margin:12px 0 4px!important;text-align:left!important}
 .arlabel{text-align:center;margin:0 0 6px;font-size:var(--text-md);color:var(--text-secondary)}
 /* Your area screen (Hinge style) */
 .arv .arpick{margin:4px 0 0}
@@ -2722,7 +2749,18 @@ h3,.dtitle,.dhero h1,.onb h1,.intro-panel h1,.intro-brand,
 .avatar:has(.face.logo){border-radius:var(--radius-lg);background:transparent}
 .avatar.isvenue{border-radius:var(--radius-lg);background:var(--bg-brand-solid);color:var(--text-on-brand);font-family:var(--body);font-weight:700}
 .avatar.xxl.isvenue{font-size:var(--text-xl);border-radius:var(--radius-2xl);display:inline-flex;align-items:center;justify-content:center;line-height:1}
-.orglbl{margin:16px 0 4px}#orgList > .orglbl:first-child{margin-top:8px}
+.orglbl{margin:16px 0 4px}
+/* "You're a member" on a group page (Joseph, 5 Dec 2026): your photo with a green tick,
+   laid out like the organiser line on a game. Tapping it opens Members. */
+.memline{display:flex;align-items:center;gap:16px;width:100%;margin:16px 0 8px;padding:0;border:0;background:none;font:inherit;text-align:left;color:var(--text-primary);cursor:pointer}
+.memline .memav{position:relative;width:48px;height:48px;flex:none;overflow:visible;font-size:var(--text-md)}
+.memav .face{border-radius:50%}
+.memtick{position:absolute;right:-2px;bottom:-2px;width:20px;height:20px;border-radius:50%;background:var(--bg-brand-solid);border:2px solid var(--bg-primary);display:flex;align-items:center;justify-content:center}
+.memtick svg{width:10px;height:10px;fill:none;stroke:#fff;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.memtxt{display:flex;flex-direction:column;align-items:flex-start;gap:0;font-size:var(--text-md);line-height:var(--lh-sm)}
+.memtxt>*{line-height:var(--lh-sm)}
+/* Same type as "You organise this game" on a game page. */
+.memtxt b{min-height:24px;display:inline-flex;align-items:center;font-weight:700;color:var(--fg-brand);text-decoration:underline;text-underline-offset:3px}#orgList > .orglbl:first-child{margin-top:8px}
 .onb-pill[hidden]{display:none!important}
 .rsvp-bar .ptxt b.hp{font-size:var(--text-md);white-space:nowrap}
 /* 16px, not the confirmed state's 18px, and nowrap. "Playing" is one short word and
@@ -3569,6 +3607,65 @@ function cropSave(){
   document.getElementById('pickNext').onclick=go;
   addEventListener('resize',()=>{if(!document.getElementById('cropWrap').hidden)cropShow(_crop.i);});
 })();
+/* Drag to move the play-area map (Joseph, 5 Dec 2026). The map never pans past its own edges. */
+(function(){let drag=null;
+  /* Uber-style: the map moves under a fixed centre pin, so the pin and its circle mark
+     whatever point is in the middle (Joseph, 5 Dec 2026). */
+  const nodes=m=>m.querySelectorAll('.armapimg');
+  document.addEventListener('pointerdown',e=>{const m=e.target.closest('.armap');if(!m||m.classList.contains('empty')||m.classList.contains('off'))return;
+    const img=m.querySelector('.armapimg');if(!img)return;
+    const b=/translate\(([-\d.]+)px,\s*([-\d.]+)px\)\s*$/.exec(img.style.transform||'')||[0,'-18','96'];
+    const cur=(img.style.translate||'0px 0px').split(' ').map(v=>parseFloat(v)||0);
+    drag={m,x:e.clientX,y:e.clientY,bx:+b[1],by:+b[2],px:cur[0],py:cur[1]||0,moved:false};m.classList.add('panning');try{m.setPointerCapture(e.pointerId);}catch(_){}});
+  document.addEventListener('pointermove',e=>{if(!drag)return;const {m}=drag;const W=990,H=1254;
+    const mx=(W-m.clientWidth)/2,my=(H-m.clientHeight)/2,cl=(v,a)=>Math.max(-a,Math.min(a,v));
+    const nx=cl(drag.bx+drag.px+(e.clientX-drag.x),mx)-drag.bx,ny=cl(drag.by+drag.py+(e.clientY-drag.y),my)-drag.by;
+    if(Math.abs(e.clientX-drag.x)+Math.abs(e.clientY-drag.y)>3)drag.moved=true;
+    nodes(m).forEach(n=>n.style.translate=`${nx.toFixed(0)}px ${ny.toFixed(0)}px`);});
+  const end=()=>{if(drag){drag.m.classList.remove('panning');drag=null;}};
+  document.addEventListener('pointerup',end);document.addEventListener('pointercancel',end);})();
+/* ---- Venue search (Joseph, 5 Dec 2026) ----
+   Type and pick from suggestions. The live app asks Google Places Autocomplete, biased
+   to where the organiser is, so it works in any city or country. The prototype cannot
+   call Google, so it suggests from its own venues and a few sample places, and always
+   offers what you typed as a custom address. */
+const PLACE_SAMPLES=[
+  {name:'Coastline Tennis Centre',street:'Matilda Street, Burleigh Heads QLD 4220',area:'Burleigh Heads'},
+  {name:'Robina Padel Hub courts',street:'Robina Town Centre Drive, Robina QLD 4226',area:'Robina'},
+  {name:'Southport Pickle Courts',street:'Queen Street, Southport QLD 4215',area:'Southport'},
+  {name:'Nerang Indoor Sports Hall',street:'Price Street, Nerang QLD 4211',area:'Nerang'},
+  {name:'Palm Beach Parklands',street:'Eleventh Avenue, Palm Beach QLD 4221',area:'Palm Beach'},
+  {name:'Miami Sports Fields',street:'Oceanic Drive, Miami QLD 4220',area:'Miami'},
+  {name:'Broadbeach Sand Courts',street:'Old Burleigh Road, Broadbeach QLD 4218',area:'Broadbeach'},
+  {name:'Pizzey Park',street:'Bermuda Street, Miami QLD 4220',custom:true},
+  {name:'Mermaid Beach Park',street:'Seagull Avenue, Mermaid Beach QLD 4218',custom:true},
+  {name:'Coolangatta beachfront',street:'Marine Parade, Coolangatta QLD 4225',custom:true},
+  {name:'Southport Broadwater Parklands',street:'Marine Parade, Southport QLD 4215',custom:true},
+  {name:'Labrador Park',street:'Muir Street, Labrador QLD 4215',custom:true}];
+function venueRowHTML(cur,name){const v=VENUES.find(x=>x.area===cur);const label=v?v.name:cur&&cur!=='Other'?cur:'Search for a venue';
+  return `<button type="button" class="frow vpickrow" data-venuepick="${name||'venue'}">${FI('pin')}<span class="fl">Venue</span><span class="fv" data-vlabel>${esc(label)}</span>${chevron()}</button>
+    <input type="hidden" name="${name||'venue'}" value="${esc(cur||'')}"><input type="hidden" name="${name||'venue'}Place" value="">`;}
+function openVenueSearch(row){const form=row.closest('form')||document;const nm=row.dataset.venuepick;
+  const hid=form.querySelector(`input[name="${nm}"]`),hidP=form.querySelector(`input[name="${nm}Place"]`);
+  shareOpener=row;document.getElementById('shareTitle').textContent='Where is it?';
+  document.getElementById('shareBody').innerHTML=`<label class="search" style="margin:0 0 8px"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input id="vsQ" type="search" placeholder="Search venue or address" aria-label="Search venue or address" autocomplete="off" enterkeyhint="search" aria-controls="vsList"></label>
+    <div class="list vslist" id="vsList" role="listbox" aria-label="Suggestions"></div>
+    <p class="hint vsnote">In the live app these suggestions come from Google Maps, so any venue or address worldwide can be found.</p>`;
+  const q=document.getElementById('vsQ'),list=document.getElementById('vsList');
+  const PIN='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>';
+  const draw=()=>{const t=q.value.trim().toLowerCase();
+    const hits=(t?PLACE_SAMPLES.filter(p=>(p.name+' '+p.street).toLowerCase().includes(t)):PLACE_SAMPLES.slice(0,6)).slice(0,6);
+    list.innerHTML=(t?'':'<p class="vshead">Suggested near you</p>')+hits.map((p,i)=>`<button type="button" class="row vsrow" role="option" data-vs="${PLACE_SAMPLES.indexOf(p)}">${PIN}<span class="main"><b>${esc(p.name)}</b><span>${esc(p.street)}</span></span></button>`).join('')
+      +(t?`<button type="button" class="row vsrow vsown" role="option" data-vsown="1">${PIN}<span class="main"><b>Use “${esc(q.value.trim())}”</b><span>As typed, for anywhere not listed</span></span></button>`:'');};
+  draw();q.oninput=draw;
+  list.onclick=e=>{const r=e.target.closest('[data-vs],[data-vsown]');if(!r)return;let p;
+    if(r.dataset.vsown)p={name:q.value.trim(),street:q.value.trim(),custom:true};else p=PLACE_SAMPLES[+r.dataset.vs];
+    hid.value=p.custom?p.name:p.area;hidP.value=p.custom?JSON.stringify(p):'';
+    row.querySelector('[data-vlabel]').textContent=p.name;row.querySelector('[data-vlabel]').classList.add('set');
+    hid.dispatchEvent(new Event('input',{bubbles:true}));hid.dispatchEvent(new Event('change',{bubbles:true}));
+    closeShare();toast('Venue set.');};
+  document.getElementById('shareBg').classList.remove('hidden');document.getElementById('sharePop').classList.remove('hidden');setTimeout(()=>q.focus(),250);}
+document.addEventListener('click',e=>{const r=e.target.closest('[data-venuepick]');if(!r)return;e.preventDefault();openVenueSearch(r);});
 const SPORT_LABEL={surfing:'Surfing',swimming:'Swimming',sup:'SUP & kayaking',cycling:'Cycling',hiking:'Hiking & bushwalks',trailrun:'Trail running',beachvolley:'Beach volleyball',baseball:'Baseball & softball',ultimate:'Ultimate frisbee',dodgeball:'Dodgeball',waterpolo:'Water polo',lacrosse:'Lacrosse',handball:'Handball',yoga:'Yoga & Pilates',bootcamp:'Bootcamp & gym',roundnet:'Roundnet',tenpin:'Ten-pin bowling',pooldarts:'Pool & darts',discgolf:'Disc golf',croquet:'Croquet',football:'Soccer',afl:'AFL',nrl:'NRL',touch:'Touch & Oztag',tabletennis:'Table tennis',bowls:'Lawn bowls',rugby:'Rugby union',climbing:'Bouldering'};
 const label=s=>SPORT_LABEL[s]||s[0].toUpperCase()+s.slice(1);
 /* Tennis and padel lead: they are the pilot sports and the first chips anyone sees.
@@ -3857,7 +3954,7 @@ const VENUES=[
 /* Street addresses. Venue names in the prototype are fictional, so no real business is shown with made-up prices;
    the streets are real. In the live app hosts pick a venue from an address search. */
 const VENUE_ST={'Burleigh Heads':'Matilda Street, Burleigh Heads QLD 4220','Robina':'Robina Town Centre Drive, Robina QLD 4226','Southport':'Queen Street, Southport QLD 4215','Nerang':'Price Street, Nerang QLD 4211','Palm Beach':'Eleventh Avenue, Palm Beach QLD 4221','Miami':'Courtside Drive, Miami QLD 4218','Broadbeach':'Old Burleigh Road, Broadbeach QLD 4218','Mermaid Beach':'Pizzey Drive, Mermaid Waters QLD 4218'};
-function venueOf(g){if(g.venueOpen)return {name:g.venue+' area',street:'Venue agreed in chat'};const v=VENUES.find(x=>x.area===g.venue);return {name:g.booked?g.booked.ven:v?v.name:g.venue==='Mermaid Beach'?'Mermaid Courts':g.venue,street:VENUE_ST[g.venue]||g.venue+' QLD'};}
+function venueOf(g){if(g.place&&g.place.custom)return {name:g.place.name,street:g.place.street};if(g.venueOpen)return {name:g.venue+' area',street:'Venue agreed in chat'};const v=VENUES.find(x=>x.area===g.venue);return {name:g.booked?g.booked.ven:v?v.name:g.venue==='Mermaid Beach'?'Mermaid Courts':g.venue,street:VENUE_ST[g.venue]||g.venue+' QLD'};}
 const SLOTS=['6:00am','7:00am','8:00am','9:00am','10:00am','4:00pm','5:00pm','6:00pm','7:00pm','8:00pm'];
 const slotTaken=(v,day,slot,court)=>{const i=SLOTS.indexOf(slot);return ((v.id.charCodeAt(1)*7+day*13+i*7+court*11+i*i)%5)<2;};
 const bookings=[];
@@ -5129,7 +5226,7 @@ const PLACE_STR=p=>`${p[0]} ${p[1]}${p[2]?' '+p[2]:''}`;
 /* Rank: whole name starts with the query, then any word in it, then anywhere. */
 function searchPlaces(q,n=8){q=q.trim().toLowerCase();if(!q)return [];const sc=p=>{const nm=p[0].toLowerCase(),all=(PLACE_STR(p)).toLowerCase();return nm.startsWith(q)?0:nm.split(' ').some(w=>w.startsWith(q))?1:all.includes(q)?2:9;};
   return AU_PLACES.map(p=>[sc(p),p]).filter(x=>x[0]<9).sort((a,b)=>a[0]-b[0]||a[1][0].length-b[1][0].length).slice(0,n).map(x=>PLACE_STR(x[1]));}
-const AREA_KM=[5,10,15,25,40];
+const AREA_KM=[5,10,15,25,50,100]; /* up to 100 km (Joseph, 5 Dec 2026) */
 const kmBetween=(a,b)=>{const t=x=>x*Math.PI/180,dl=t(b[0]-a[0]),dn=t(b[1]-a[1]),h=Math.sin(dl/2)**2+Math.cos(t(a[0]))*Math.cos(t(b[0]))*Math.sin(dn/2)**2;return 12742*Math.asin(Math.sqrt(h));};
 const onGcMap=ll=>!!ll&&ll[0]<=-27.93&&ll[0]>=-28.2&&ll[1]>=153.3&&ll[1]<=153.56;
 function inArea(g,name=me.area,km=+me.radius){const c=PLACE_LL[name],v=VENUE_LL[g.venue];if(!c)return true;if(!v)return onGcMap(c);return kmBetween(c,v)<=km;}
@@ -5943,11 +6040,12 @@ const VIEWS={
       <div class="gbanner hero-bleed">${ico(g.sport)}${picCar(g)}</div>
       <div class="gsum">
         <h1 class="gtitle">${esc(g.name)}</h1>
-        <div class="meta-row"><svg class="i" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>${mem(g.members)}</span>${g.member?'<span class="tag in">'+TICK+'Member</span>':''}</div>
+        <div class="meta-row"><svg class="i" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>${mem(g.members)}</span></div>
         <div class="meta-row">${g.privacy==='Private'?`<svg class="i" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span>Private, invite only</span>`:`<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>Open to join</span>`}</div>
         <div class="meta-row">${ico(g.sport)}<span>${gSports(g).map(label).join(', ')}</span></div>
         <div class="meta-row"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>Next game ${g.next}</span></div>
         ${g.organiser?`<div class="meta-row"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span>${g.organiser==='You'?'You organise this group':'Organised by '+(HOSTS[g.organiser]?`<button class="link" data-view="host" data-host="${esc(g.organiser)}">${g.organiser}</button>`:g.organiser)}</span></div>`:''}
+        ${g.member?`<button type="button" class="memline" data-pane-go="gp-mem" aria-label="You're a member of ${esc(g.name)}. See members"><span class="avatar sm memav">${ini('You')}${face('You')}<span class="memtick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg></span></span><span class="memtxt"><span>You're a member of</span><b>${esc(g.name)}</b></span></button>`:''}
       </div>
       ${g.member?'':g.requested?`<button class="btn btn-secondary btn-block" style="margin-top:4px" disabled>Request sent to ${esc(g.organiser)}</button>`:`<button class="btn btn-primary btn-block" id="joinGroup" style="margin-top:4px">${g.invited?'Accept invite':g.privacy==='Private'?'Ask to join':'Join group'}</button>`}
       <div class="ttabs" role="tablist" aria-label="Group sections"><button role="tab" data-pane="gp-games" aria-selected="true" aria-controls="gp-games">Games</button><button role="tab" data-pane="gp-past" aria-selected="false" aria-controls="gp-past">Past</button><button role="tab" data-pane="gp-mem" aria-selected="false" aria-controls="gp-mem">Members</button><button role="tab" data-pane="gp-about" aria-selected="false" aria-controls="gp-about">About</button></div>
@@ -6041,7 +6139,7 @@ const VIEWS={
           <div class="mcal fexp hidden" id="dateCal" role="group" aria-labelledby="calLbl"></div>
           ${frow('clock','Starts',`<input name="time" type="time" value="18:00">`)}
           ${frow('timer','How long',`<select name="dur">${opts([['60','1 hour'],['90','1.5 hours'],['120','2 hours'],['180','3 hours']],v.edit&&v.edit.dur?String(v.edit.dur):'90')}</select>`)}
-          ${frow('pin','Venue',`<select name="venue">${opts(VENUES.map(x=>[x.area,x.name+', '+x.area]).concat([['Other','Somewhere else']]),(v.edit?v.edit.venue:'Burleigh Heads'))}</select>`)}
+          ${venueRowHTML(v.edit?v.edit.venue:'Burleigh Heads','venue')}
         </div>
         <p class="fnote"><span id="sportNote">${label(grp0.sport||'tennis')} game. Format and level options follow it.</span> · <button type="button" class="link" data-view="book">No court yet?</button></p>
         <div class="fgroup">
@@ -6281,7 +6379,7 @@ const VIEWS={
         if(!isEdit&&ptGroup==='__new'){ptGroup=clean(document.getElementById('ptNGName').value);
           groups.push({name:ptGroup,sport:f.get('sport'),members:1,next:'No games yet',member:true,role:'Organiser',privacy:'Private',about:'New group.',organiser:'You'});}
         const grp=groups.find(x=>x.name===ptGroup)||{};
-        const base={sport:(f.get('sport')||grp.sport),photos:cover.use==='photo'&&cover.photos&&cover.photos.length?cover.photos:null,photo:cover.use==='photo'?cover.photo:null,img:cover.use==='photo'?cover.img:null,ill:cover.use==='ill'?cover.ill:null,hosts:hosts.length?hosts:undefined,title,day:di%7,week:Math.floor(di/7),time:t,venue:f.get('venue'),level:f.get('level'),vibe:f.get('vibe')||'social',cap:Math.max(2,+f.get('cap')||4),group:grp.name,desc:clean(f.get('desc')),notes:(f.get('notes')||'').split('\n').map(clean).filter(Boolean),dur:+f.get('dur'),format:f.get('format'),cutoff:+f.get('cutoff'),minp:+f.get('minp')};
+        const base={sport:(f.get('sport')||grp.sport),photos:cover.use==='photo'&&cover.photos&&cover.photos.length?cover.photos:null,photo:cover.use==='photo'?cover.photo:null,img:cover.use==='photo'?cover.img:null,ill:cover.use==='ill'?cover.ill:null,hosts:hosts.length?hosts:undefined,title,day:di%7,week:Math.floor(di/7),time:t,venue:f.get('venue'),place:(()=>{try{return JSON.parse(f.get('venuePlace')||'null');}catch(_){return null;}})(),level:f.get('level'),vibe:f.get('vibe')||'social',cap:Math.max(2,+f.get('cap')||4),group:grp.name,desc:clean(f.get('desc')),notes:(f.get('notes')||'').split('\n').map(clean).filter(Boolean),dur:+f.get('dur'),format:f.get('format'),cutoff:+f.get('cutoff'),minp:+f.get('minp')};
         if(isEdit){Object.assign(v.edit,base);
           const pp=PAY[v.edit.id]||{mode:'free'},was=pp.mode==='split'?'fixed':pp.mode,wasAmt=pp.mode==='split'?dueOf(v.edit):pp.amt||0,amt=Math.max(0,+f.get('amt')||0);
           if(cost!==was||Math.abs(amt-wasAmt)>0.001)PAY[v.edit.id]=cost==='free'?{mode:'free'}:{mode:cost,amt,paid:(pp.paid||[]).filter(x=>x==='You'),pending:[],ref:cost==='fixed'?{as:f.get('refAs'),hrs:+f.get('refHrs'),late:f.get('refLate')}:undefined};
@@ -6317,7 +6415,7 @@ const VIEWS={
             <button type="button" class="plus" data-ng="stock">Add free stock</button>
           </div>
           <small class="hint" id="ngHint"></small></div>
-        <label class="field"><span>Home venue</span><select name="venue">${opts(VENUES.map(x=>[x.area,x.name+', '+x.area]).concat([['Other','Somewhere else']]))}</select></label>
+        <div class="field"><span>Home venue</span><div class="fgroup">${venueRowHTML('','venue')}</div></div>
         <label class="field"><span>Level range</span><select name="level">${opts(levelOpts())}</select></label>
         <div class="field"><span>Who can find it</span><div class="radios"><label><input type="radio" name="privacy" value="Private" checked>Private, invite only</label><label><input type="radio" name="privacy" value="Discoverable">Public</label></div></div>
         <p class="hint" style="margin:-8px 0 16px">Next step: share one invite link to your WhatsApp group. People join with their name, no app needed.</p>
@@ -6554,7 +6652,8 @@ const VIEWS={
         const paintMap=()=>{const ll=PLACE_LL[t.name],on=onGcMap(ll);map.classList.toggle('off',!on);
           if(on){const [px,py]=mapXY(ll),cl=(v,m)=>Math.max(-m,Math.min(m,v));
             const ox=cl((50-px)/100*MAP_W,(MAP_W-(map.clientWidth||342))/2),oy=cl((50-py)/100*MAP_H,(MAP_H-(map.clientHeight||206))/2);
-            img.style.transform=`translate(-50%,-50%) translate(${ox.toFixed(0)}px,${oy.toFixed(0)}px)`;}};
+            img.style.transform=`translate(-50%,-50%) translate(${ox.toFixed(0)}px,${oy.toFixed(0)}px)`;
+            map.querySelectorAll('.armapimg,.arring,.ardot').forEach(n=>n.style.translate='');}};
         const paint=()=>{const i=+rng.value;t.km=AREA_KM[i-1];
           ring.style.setProperty('--ar',(86+(190-86)*((i-1)/(AREA_KM.length-1))).toFixed(0)+'px');
           rng.setAttribute('aria-valuetext',t.km+' kilometres');
@@ -6655,7 +6754,7 @@ const VIEWS={
         <label class="field"><span>Gender (optional)</span><select name="gender" aria-describedby="genderHint">${opts([['','Choose'],['woman','Woman'],['man','Man'],['nonbinary','Non-binary'],['none','Prefer not to say']],me.gender||'')}</select></label>
         <p class="hint" id="genderHint" style="margin:-4px 0 12px">Only used to suggest women's, men's or mixed games. Never shown on your profile.</p>
         <label class="field"><span>Short bio <em class="count" id="bioCount">${me.bio.length}/140</em></span><textarea name="bio" maxlength="140">${esc(me.bio)}</textarea></label>
-        <label class="field"><span>How far will you travel?</span><select name="radius">${opts([['5','Up to 5 km'],['10','Up to 10 km'],['15','Up to 15 km'],['25','Up to 25 km'],['40','Anywhere on the coast']],me.radius)}</select></label>
+        <label class="field"><span>How far will you travel?</span><select name="radius">${opts([['5','Up to 5 km'],['10','Up to 10 km'],['15','Up to 15 km'],['25','Up to 25 km'],['50','Up to 50 km'],['100','Up to 100 km']],me.radius)}</select></label>
       </form>
 
       <h2 class="sec">How you like to play</h2>
@@ -6966,15 +7065,16 @@ const VIEWS={
       egA.classList.toggle('plus',!photos.length);egR.classList.toggle('plus',!photos.length);
     };
     return {title:'Edit group',html:`
-      <div class="coverpick" id="egCover" style="margin-top:0"></div>
-      <p class="hint" id="egCount" style="margin:8px 0 0"></p>
-      <div class="pickstrip" id="egStrip" style="margin-top:8px"></div>
-      <div class="cvbtns" style="margin-bottom:18px">
-        <button type="button" id="egAdd">Add photo</button>
-        <button type="button" id="egRepos">Add free stock</button>
-      </div>
       <form id="egForm">
         <label class="field req"><span>Group name</span><input name="name" value="${esc(g.name||'')}" maxlength="40" required></label><p class="reqnote"><b>*</b> Required</p>
+        <div class="field"><span>Cover</span>
+        <div class="coverpick" id="egCover" style="margin-top:0"></div>
+        <p class="hint" id="egCount" style="margin:8px 0 0"></p>
+        <div class="pickstrip" id="egStrip" style="margin-top:8px"></div>
+        <div class="cvbtns" style="margin-bottom:6px">
+          <button type="button" id="egAdd">Add photo</button>
+          <button type="button" id="egRepos">Add free stock</button>
+        </div></div>
         <label class="field"><span>About</span><textarea name="about" rows="3" maxlength="300">${esc(g.about||'')}</textarea></label>
       </form>
       ${runsGroup(g)?`<div class="list" style="margin-top:8px"><button type="button" class="row" data-view="commpick" data-groupname="${esc(g.name)}"><div class="sicon">${STACK_I}</div><div class="main"><b>Community</b><span>${g.community?esc((COMMUNITIES.find(x=>x.id===g.community)||{}).name||'None'):'Not in a community'}</span></div><svg class="i sm rowchev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div>`:''}
@@ -8566,7 +8666,7 @@ function obRender(){
      slider for the distance. The map asset only spans about 17km, so the ring is a
      proportional device rather than a surveyed overlay; the label carries the real
      number. A map SDK in the real build draws it to scale. */
-  if(key==='area'){const AR=[2,5,10,20,50],ai=Math.max(0,AR.indexOf(ob.radius)),where=ob.areas[0]||'your area';
+  if(key==='area'){const AR=[2,5,10,20,50,100],ai=Math.max(0,AR.indexOf(ob.radius)),where=ob.areas[0]||'your area';
   h=`<h1 id="onbTitle">Set your play area</h1><p class="lead">Pick your suburb, then how far you will travel. Your exact location is never shown to anyone.</p>
     ${ob.areas.length?`<div class="arpick"><span class="arpin">${obIcon(OBI.pin)}</span><b>${esc(ob.areas[0])}</b><button type="button" class="arch" data-ob="archange">Change</button></div>`:`
     <button class="btn btn-secondary btn-block" data-ob="locate" style="margin-bottom:10px">${obIcon(OBI.pin)}Use my location</button>
@@ -8578,6 +8678,7 @@ function obRender(){
       <span class="arring" id="arRing" aria-hidden="true"></span>
       <span class="ardot" aria-hidden="true"></span>
       <span class="arfade" aria-hidden="true"></span>
+      ${ob.areas.length?'<span class="arhint" aria-hidden="true">Drag to move</span>':''}
     </div>
     <p class="arlabel" id="arLabel" role="status">Within <b>${ob.radius} km</b> of ${esc(ob.areas[0]||'your area')}</p>
     <div class="lvslider arslider">
@@ -8598,6 +8699,8 @@ function obRender(){
     <p class="hint" style="margin:12px 0 0">${ALERT_FINE}</p>
     <div class="onb-foot"><button class="onb-skip" data-ob="next">Not now</button>${next('Turn on notifications',false,'notifyOk')}</div>`;
   if(key==='group') h=`<h1 id="onbTitle">Set up your group</h1><p class="lead">A group is your regular crowd. Games, members and one chat live inside it.</p>
+    <label class="field req"><span>Group name</span><input id="obGrp" placeholder="e.g. Burleigh Saturday Doubles" value="${esc(ob.grp)}" aria-required="true"></label><p class="reqnote"><b>*</b> Required</p>
+    <label class="field"><span>Sport</span><select id="obGrpSport">${(ob.sports.length?ob.sports:['tennis']).map(k=>`<option value="${k}">${label(k)}</option>`).join('')}</select></label>
     <div class="field obpic"><span id="obPicLbl">Group photo</span>
       <div class="coverpick${obPics().length?'':' empty'}" id="obPicBox" aria-labelledby="obPicLbl">${obPics().length?picCar({photos:obPics()}):`<span class="cpe">${CAM}<span>No image yet</span></span>`}</div>
       <small class="cvcount" id="obPicCount">${obPics().length>1?`${obPics().length} images \u00b7 the first is the cover`:obPics().length?'1 image':''}</small>
@@ -8606,11 +8709,9 @@ function obRender(){
       <div class="cvbtns"><button type="button" class="plus" id="obPicUp">Add photo</button><button type="button" class="plus" id="obPicStock">Add free stock</button></div>
       <input type="file" id="obPicFile" accept="image/*" multiple style="display:none" tabindex="-1" aria-hidden="true">
       <small class="hint">A photo helps people spot your group in a list. You can change it any time.</small></div>
-    <label class="field req"><span>Group name</span><input id="obGrp" placeholder="e.g. Burleigh Saturday Doubles" value="${esc(ob.grp)}" aria-required="true"></label><p class="reqnote"><b>*</b> Required</p>
-    <label class="field"><span>Sport</span><select id="obGrpSport">${(ob.sports.length?ob.sports:['tennis']).map(k=>`<option value="${k}">${label(k)}</option>`).join('')}</select></label>
     <h2 class="flabel">Who can find it</h2>
     <div class="obradios" role="radiogroup" aria-label="Who can find it">${[['Private','Private','Invite only. It stays off search and nobody can request to join.'],['Discoverable','Anyone nearby can find it','It shows in search for players in your area. You still approve every member.']].map(([v,t,d])=>{const on=v==='Discoverable'?ob.priv==='Discoverable':ob.priv!=='Discoverable';return `<button type="button" class="obradio" role="radio" data-ob="priv" data-v="${v}" aria-checked="${on}"><span class="rmark" aria-hidden="true"></span><span class="rtxt"><b>${t}</b><span>${d}</span></span></button>`;}).join('')}</div>
-    <p class="hint" style="margin:0">You can add rules, co-organisers and a photo later.</p>
+    <p class="hint" style="margin:0">You can add rules and co-organisers later.</p>
     <div class="onb-foot">${next('Create group',!ob.grp.trim())}</div>`;
   if(key==='invite') h=`<h1 id="onbTitle">Bring your players across</h1><p class="lead">Drop the link in your WhatsApp group. Players can reply In without making an account.</p>
     <div class="lpv" style="margin-bottom:16px"><div class="th">${ob.grpImg?`<img src="${esc(ob.grpImg)}" alt="">`:ico(document.getElementById('obGrpSport')?document.getElementById('obGrpSport').value:(ob.sports[0]||'tennis'))}</div><div class="main"><b>${esc(ob.grp||'Your group')}</b><span>${LINK_HOST}/j/${(ob.grp||'group').toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,18)}</span></div></div>
@@ -8645,7 +8746,7 @@ function obRender(){
   /* Play area slider: the ring, the label and the stored radius move together. */
   const ar=el.querySelector('#arRange');
   if(ar){
-    const AR=[2,5,10,20,50], ring=el.querySelector('#arRing'), lab=el.querySelector('#arLabel');
+    const AR=[2,5,10,20,50,100], ring=el.querySelector('#arRing'), lab=el.querySelector('#arLabel');
     const paintAr=()=>{const i=+ar.value, km=AR[i-1];
       ob.radius=km;
       /* 86px at the smallest, 190px at the largest, eased so the steps feel even. */
