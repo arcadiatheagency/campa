@@ -1298,10 +1298,10 @@ h1.hasic{display:flex;align-items:center;gap:12px}
 .arfade{position:absolute;inset:0;pointer-events:none;
   background:radial-gradient(circle at 50% 50%,transparent 46%,rgba(255,255,255,.55) 100%)}
 .arring{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;
-  width:var(--ar,150px);height:var(--ar,150px);background:rgba(47,111,237,.12);
-  border:2px solid rgba(47,111,237,.55);transition:width .18s ease,height .18s ease;z-index:2}
+  width:var(--ar,150px);height:var(--ar,150px);background:rgba(40,125,107,.14);
+  border:2px solid var(--green-500);transition:width .18s ease,height .18s ease;z-index:2}
 .ardot{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:10px;height:10px;
-  border-radius:50%;background:var(--map-me);border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.3);z-index:3}
+  border-radius:50%;background:var(--green-500);border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.3);z-index:3}
 /* A location pin stands on the centre point, its tip on the dot (Joseph, 5 Dec 2026). */
 .ardot::after{content:'';position:absolute;left:50%;bottom:50%;width:30px;height:40px;transform:translateX(-50%);
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 40'%3E%3Cpath d='M15 39C15 39 2 23.5 2 14.5A13 13 0 0 1 28 14.5C28 23.5 15 39 15 39Z' fill='%23287D6B' stroke='%23fff' stroke-width='2'/%3E%3Ccircle cx='15' cy='14.5' r='5' fill='%23fff'/%3E%3C/svg%3E") center/contain no-repeat;
