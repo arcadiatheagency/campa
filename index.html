@@ -1188,6 +1188,10 @@ nav.tabs button[data-tab="home"][aria-current="page"] .ico svg path[d^="M5 9"]{f
 .tourring{position:absolute;border:2px solid rgba(255,255,255,.9);border-radius:var(--radius-2xl);
   pointer-events:none;box-shadow:0 0 0 9999px rgba(8,26,22,.62);transition:all .22s ease}
 .tourring.off{display:none}
+.tourring.pulse{border-color:var(--green-300)}
+.tourring.pulse::after{content:'';position:absolute;inset:-3px;border:3px solid var(--green-300);border-radius:inherit;animation:tourPulse 1.4s ease-out infinite;pointer-events:none}
+@keyframes tourPulse{0%{opacity:1;transform:scale(1)}70%{opacity:0;transform:scale(1.12)}100%{opacity:0;transform:scale(1.12)}}
+@media (prefers-reduced-motion:reduce){.tourring.pulse::after{animation:none;opacity:1}}
 /* The target rides above the dim under its own power, so it stays visible and tappable
    even where the measured hole does not land. */
 .tour-lift{position:relative;z-index:1210}
@@ -2682,6 +2686,10 @@ h3,.dtitle,.dhero h1,.onb h1,.intro-panel h1,.intro-brand,
 .rsvp-bar.pending .ptxt{flex:1;min-width:0}
 /* "Hosting & playing" (Joseph, 5 Dec 2026) is longer than "Playing": one line at 16px,
    like Payment pending, so the bar keeps the same height. */
+.pfnudge{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;text-align:left;font:inherit;padding:12px 16px;border:0;border-top:1px solid var(--border-secondary);background:var(--bg-brand-soft);cursor:pointer}
+.pfnudge span{font-weight:600;color:var(--fg-brand);font-size:var(--text-sm)}
+.pfnudge small{font-size:var(--text-xs);color:var(--text-secondary)}
+.field em.opt{font-style:normal;font-weight:400;color:var(--text-tertiary);font-size:var(--text-xs);margin-left:6px}
 .rsvp-bar .ptxt b.hp{font-size:var(--text-md);white-space:nowrap}
 /* 16px, not the confirmed state's 18px, and nowrap. "Playing" is one short word and
    fits at 18; "Payment pending" is two long ones and wrapped to a second line, which
@@ -3100,7 +3108,7 @@ nav.tabs.mini{padding:4px 6px calc(4px + env(safe-area-inset-bottom,0px))!import
   <!-- SETTINGS -->
   <section class="screen hidden" id="tab-settings" aria-label="Settings">
     <h1 class="page">Settings</h1>
-    <div class="list setprofile" style="margin-bottom:16px"><button class="row" data-view="profile"><div class="avatar">JS</div><div class="main"><b id="setName">Joseph S.</b><span id="setSub">Gold Coast · Tennis 3.5, Padel 3.0</span></div><svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button></div>
+    <div class="list setprofile" style="margin-bottom:16px"><button class="row" data-view="profile"><div class="avatar">JS</div><div class="main"><b id="setName">Joseph S.</b><span id="setSub">Gold Coast · Tennis 3.5, Padel 3.0</span></div><svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button><button type="button" class="pfnudge hidden" id="pfNudge" data-view="profile"><span>Finish your profile</span><small id="pfNudgeSub"></small></button></div>
     <div class="set-group">
       <div class="toggle"><svg class="i srowic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span>Email and phone<small>joe@example.com · 0491 570 110</small></span><button class="btn btn-secondary btn-sm" data-act="Would let you change your contact details.">Edit</button></div>
     </div>
@@ -6479,6 +6487,8 @@ const VIEWS={
       <form id="profForm">
         <label class="field req"><span>Display name</span><input name="name" value="${esc(me.name)}" autocomplete="nickname" aria-required="true"></label><p class="reqnote"><b>*</b> Required</p>
         <label class="field"><span>Home area</span><select name="area">${opts(AREAS.map(a=>[a,a]),me.area)}</select></label>
+        <label class="field"><span>Gender (optional)</span><select name="gender" aria-describedby="genderHint">${opts([['','Choose'],['woman','Woman'],['man','Man'],['nonbinary','Non-binary'],['none','Prefer not to say']],me.gender||'')}</select></label>
+        <p class="hint" id="genderHint" style="margin:-4px 0 12px">Only used to suggest women's, men's or mixed games. Never shown on your profile.</p>
         <label class="field"><span>Short bio <em class="count" id="bioCount">${me.bio.length}/140</em></span><textarea name="bio" maxlength="140">${esc(me.bio)}</textarea></label>
         <label class="field"><span>How far will you travel?</span><select name="radius">${opts([['5','Up to 5 km'],['10','Up to 10 km'],['15','Up to 15 km'],['25','Up to 25 km'],['40','Anywhere on the coast']],me.radius)}</select></label>
       </form>
@@ -6502,7 +6512,7 @@ const VIEWS={
       <div style="height:20px"></div></div>`,
       after(){
         const f=document.getElementById('profForm');
-        f.oninput=()=>{const d=new FormData(f);me.name=d.get('name').trim()||me.name;me.area=d.get('area');me.bio=d.get('bio');me.radius=d.get('radius');document.getElementById('bioCount').textContent=me.bio.length+'/140';syncMe();};
+        f.oninput=()=>{const d=new FormData(f);me.name=d.get('name').trim()||me.name;me.area=d.get('area');me.bio=d.get('bio');me.radius=d.get('radius');me.gender=d.get('gender');document.getElementById('bioCount').textContent=me.bio.length+'/140';syncMe();};
         f.onsubmit=e=>e.preventDefault();
         document.querySelectorAll('[data-style]').forEach(b=>b.onclick=()=>{me.style=b.dataset.style;document.querySelectorAll('[data-style]').forEach(x=>x.setAttribute('aria-pressed',x===b));});
         document.querySelectorAll('[data-goal]').forEach(b=>b.onclick=()=>{const g=b.dataset.goal,on=!me.goals.includes(g);me.goals=on?[...me.goals,g]:me.goals.filter(x=>x!==g);b.setAttribute('aria-pressed',on);});
@@ -6864,6 +6874,10 @@ function syncMe(){
   const lv=Object.entries(me.levels).map(([k,v])=>`${label(k)} ${lvlName(v)}`).slice(0,2).join(', ');
   document.getElementById('setName').textContent=me.name;
   document.getElementById('setSub').textContent=`${me.area}${lv?' · '+lv:''}`;
+  /* Optional profile questions live in Edit profile, not sign-up, so sign-up stays short.
+     One gentle nudge here until they have been answered (Joseph, 5 Dec 2026). */
+  {const miss=[!me.gender?'gender':'',!me.avail.length?'when you can play':''].filter(Boolean);
+   const nd=document.getElementById('pfNudge');if(nd){nd.classList.toggle('hidden',!miss.length);document.getElementById('pfNudgeSub').textContent=miss.length?'Optional: add '+miss.join(' and ')+' to get better game suggestions.':'';}}
   document.getElementById('locName').textContent=me.area;
 }
 let sheetKey=null, sheetScope=null, sheetOpener=null;
@@ -8985,6 +8999,8 @@ function tourPlace(){
   panels[2].style.cssText=`left:0;top:${y}px;width:${x}px;height:${hh}px`;
   panels[3].style.cssText=`left:${x+w}px;top:${y}px;width:${Math.max(0,W-x-w)}px;height:${hh}px`;
   ring.classList.remove('off');
+  /* Steps that need a tap get a pulsing green outline (Joseph, 5 Dec 2026). */
+  ring.classList.toggle('pulse',!!st.tap);
   /* Match the target's own shape, so a round button gets a round spotlight rather
      than a white square cut out of the header. */
   const br=parseFloat(getComputedStyle(el).borderRadius)||0;
