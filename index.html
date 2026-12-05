@@ -3612,11 +3612,11 @@ const games=[
   {id:8,img:'g8',series:true,desc:'Midweek hit under lights. Rallies, serves and a few tiebreak sets.',sport:'tennis',title:'Wed night hit',vibe:'social',day:2,time:'6:30pm',venue:'Burleigh Heads',level:'3.5 to 4.5',cap:4,group:'Burleigh Doubles Crew',in:['Sam','Priya','Liam'],maybe:[],wait:[],mine:null},
   {id:15,img:'g15',series:true,desc:'Early hit before the heat. Mixed doubles, partners swap each set.',sport:'tennis',title:'Sunrise mixed doubles',vibe:'social',day:5,time:'6:30am',venue:'Mermaid Beach',level:'3.0 to 4.0',cap:8,group:'Mermaid Beach Tennis',in:['Priya','Zoe','Alex','Grace','Jo'],maybe:['Ava'],wait:[],mine:null},
   {id:16,series:true,desc:'Casual hit-and-giggle doubles. All welcome, balls provided.',sport:'tennis',title:'Thursday tennis',vibe:'social',day:3,time:'5:30pm',venue:'Mermaid Beach',level:'2.5 to 3.5',cap:8,group:'Mermaid Beach Tennis',in:['Ava','Grace','Zoe'],maybe:[],wait:[],mine:null},
-  /* Venue-run (Joseph, 5 Dec 2026): Robina Padel Hub, a fictional venue, runs its own
+  /* Venue-run (Joseph, 5 Dec 2026): Sample Padel Club, a fictional venue, runs its own
      community, groups and games, to show how a venue would use the app. */
-  {id:41,img:'s11',series:true,desc:'Run by the venue. Mixed levels, new partner every round, rackets to borrow at the desk.',sport:'padel',title:'Friday night padel mixer',vibe:'social',day:4,time:'6:30pm',venue:'Robina',level:'All levels',cap:16,group:'Padel Hub Social',in:['Ella','Noah','Grace','Liam','Zoe','Ava','Jo','Lou','Kai','Ben','Mia'],maybe:[],wait:[],mine:null},
-  {id:42,img:'s12',series:true,desc:'Never played? One hour with a coach, then a friendly match. Racket and balls included.',sport:'padel',title:'Beginner padel clinic',vibe:'social',day:5,time:'9:00am',venue:'Robina',level:'2.0 to 3.0',cap:8,group:'Padel Hub Beginners',in:['Grace','Lou','Zoe'],maybe:[],wait:[],mine:null},
-  {id:43,img:'g10',desc:'Four teams, three rounds, prizes from the café. Sign up as a pair or on your own.',sport:'padel',title:'Sunday Americano cup',vibe:'competitive',day:6,time:'2:00pm',venue:'Robina',level:'3.0 to 4.0',cap:16,group:'Padel Hub Social',in:['Tom','Mia','Noah','Sam','Ella','Ava','Ben','Kai','Liam'],maybe:[],wait:[],mine:null},
+  {id:41,img:'s11',series:true,desc:'Run by the venue. Mixed levels, new partner every round, rackets to borrow at the desk.',sport:'padel',title:'Friday night padel mixer',vibe:'social',day:4,time:'6:30pm',venue:'Robina',level:'All levels',cap:16,group:'Sample Padel Social',in:['Ella','Noah','Grace','Liam','Zoe','Ava','Jo','Lou','Kai','Ben','Mia'],maybe:[],wait:[],mine:null},
+  {id:42,img:'s12',series:true,desc:'Never played? One hour with a coach, then a friendly match. Racket and balls included.',sport:'padel',title:'Beginner padel clinic',vibe:'social',day:5,time:'9:00am',venue:'Robina',level:'2.0 to 3.0',cap:8,group:'Sample Padel Beginners',in:['Grace','Lou','Zoe'],maybe:[],wait:[],mine:null},
+  {id:43,img:'g10',desc:'Four teams, three rounds, prizes from the café. Sign up as a pair or on your own.',sport:'padel',title:'Sunday Americano cup',vibe:'competitive',day:6,time:'2:00pm',venue:'Robina',level:'3.0 to 4.0',cap:16,group:'Sample Padel Social',in:['Tom','Mia','Noah','Sam','Ella','Ava','Ben','Kai','Liam'],maybe:[],wait:[],mine:null},
   {id:17,series:true,desc:'Americano format, new partner every round. Paddles to borrow.',sport:'padel',title:'Padel Americano night',vibe:'social',day:4,time:'7:00pm',venue:'Robina',level:'2.5 to 3.5',cap:8,group:'Robina Thursday Padel',in:['Tom','Mia','Kai','Ella','Noah'],maybe:[],wait:[],mine:null},
   {id:18,series:true,desc:'Beginner-friendly round robin. We teach the kitchen rule.',sport:'pickleball',title:'Pickleball for beginners',vibe:'social',day:1,time:'9:30am',venue:'Southport',level:'2.0 to 3.0',cap:12,group:'Southport Picklers',in:['Priya','Ben','Grace','Lou'],maybe:[],wait:[],mine:null},
   {id:19,series:true,desc:'Doubles rotation on four courts. Shuttles provided.',sport:'badminton',title:'Sunday badminton',vibe:'social',day:6,time:'2:00pm',venue:'Nerang',level:'2.5 to 3.5',cap:16,group:'Nerang Social Badminton',in:['Kai','Ella','Liam','Mia','Zoe','Jo'],maybe:[],wait:[],mine:null,img:'g7'},
@@ -3643,7 +3643,7 @@ const games=[
 const COMMUNITIES=[
   {id:'gcrs',name:'Gold Coast Racquet Social',owner:'Sam',about:'Tennis and padel groups run by Sam across the coast. Join one, and the others are a tap away.'},
   {id:'sgcp',name:'Southern Coast Pickleball',owner:'Nina',about:'Two pickleball groups at the south end, weekday mornings and weekend round robins.'},
-  {id:'rph',name:'Robina Padel Hub',owner:'Robina Padel Hub',venue:true,about:'Run by the venue. Social mixers, beginner clinics and a Sunday cup on our four covered courts. Book a court or join a session.'}
+  {id:'spc',name:'Sample Padel Club',owner:'Sample Padel Club',venue:true,about:'Run by the venue. Social mixers, beginner clinics and a Sunday cup on our four covered courts. Book a court or join a session.'}
 ];
 /* Hosts run communities: a community only holds groups its owner organises, a group sits
    in at most one, and members keep their own groups (Joseph, 4 to 5 Dec 2026). */
@@ -3667,8 +3667,8 @@ const groups=[
   {name:'Burleigh Sunrise Tennis',community:'gcrs',img:'g8',sport:'tennis',members:23,next:'Tue 5:45am',member:false,privacy:'Discoverable',about:'Early hits before work, Tuesday and Thursday. Done by 7am so you make the office.',organiser:'Sam'},
   {name:'Coolangatta Morning Hit',img:'g1',sport:'tennis',members:18,next:'Mon 6:00am',member:false,privacy:'Private',about:'Relaxed singles and doubles down the south end. Good for anyone getting back into it.',organiser:'Jess'},
   {name:'Varsity Lakes Padel',img:'g10',sport:'padel',members:16,next:'Tue 7:00pm',member:false,privacy:'Discoverable',about:'Two courts booked every Tuesday and Sunday. Mostly improvers, happy to teach the walls.',organiser:'Theo'},
-  {name:'Padel Hub Social',community:'rph',img:'s11',sport:'padel',members:86,next:'Fri 6:30pm',member:false,privacy:'Discoverable',about:'The venue\'s own social group. Friday mixers and a Sunday Americano cup on four covered courts.',organiser:'Robina Padel Hub'},
-  {name:'Padel Hub Beginners',community:'rph',img:'s12',sport:'padel',members:41,next:'Sat 9:00am',member:false,privacy:'Discoverable',about:'Coached clinics for new players. Rackets and balls included, no partner needed.',organiser:'Robina Padel Hub'},
+  {name:'Sample Padel Social',community:'spc',img:'s11',sport:'padel',members:86,next:'Fri 6:30pm',member:false,privacy:'Discoverable',about:'The venue\'s own social group. Friday mixers and a Sunday Americano cup on four covered courts.',organiser:'Sample Padel Club'},
+  {name:'Sample Padel Beginners',community:'spc',img:'s12',sport:'padel',members:41,next:'Sat 9:00am',member:false,privacy:'Discoverable',about:'Coached clinics for new players. Rackets and balls included, no partner needed.',organiser:'Sample Padel Club'},
   {name:'Nobby Beach Pickleball',community:'sgcp',img:'g3',sport:'pickleball',members:27,next:'Wed 9:30am',member:false,privacy:'Discoverable',about:'Midweek morning social pickleball. Spare paddles in the bag, first session is free.',organiser:'Nina'},
   {name:'Palm Beach Pickleball Social',community:'sgcp',img:'g9',sport:'pickleball',members:19,next:'Sat 8:00am',member:false,privacy:'Discoverable',about:'Weekend round robin at the Palm Beach courts. Beginners play on court three.',organiser:'Nina'},
   {name:'Currumbin Valley Badminton',img:'g7',sport:'badminton',members:12,next:'Thu 7:30pm',member:false,privacy:'Discoverable',about:'Small Thursday night crew in the hall. Shuttles provided, bring your own racket.',organiser:'Fern'},
@@ -3838,7 +3838,7 @@ function profilePreview(){
 }
 const VENUES=[
   {id:'v1',name:'Coastline Tennis Centre',area:'Burleigh Heads',sports:['tennis','pickleball'],courts:6,rate:{tennis:28,pickleball:24},km:2.1,lights:true},
-  {id:'v2',name:'Robina Padel Hub',area:'Robina',sports:['padel'],courts:4,rate:{padel:56},km:6.8,lights:true},
+  {id:'v2',name:'Sample Padel Club',area:'Robina',sports:['padel'],courts:4,rate:{padel:56},km:6.8,lights:true},
   {id:'v3',name:'Southport Pickle Courts',area:'Southport',sports:['pickleball','tennis'],courts:8,rate:{pickleball:22,tennis:26},km:9.4,lights:true},
   {id:'v4',name:'Nerang Indoor Sports Hall',area:'Nerang',sports:['badminton','basketball','volleyball'],courts:5,rate:{badminton:20,basketball:60,volleyball:48},km:11.2,lights:true},
   {id:'v5',name:'Palm Beach Parklands',area:'Palm Beach',sports:['basketball','tennis'],courts:3,rate:{basketball:0,tennis:22},km:4.3,lights:false},
@@ -4342,7 +4342,7 @@ const HOSTS={
   Mia:{area:'Broadbeach',since:'2022',hosted:64,regulars:32,fill:97,bio:'Beach volleyball every Sunday morning. Beginners welcome, bring sunscreen.'},
   Kai:{area:'Nerang',since:'2024',hosted:27,regulars:18,fill:85,bio:'Indoor social badminton. Rackets and shuttles provided, all levels.'},
   Priya:{area:'Mermaid Beach',since:'2025',hosted:12,regulars:11,fill:92,bio:'Early Saturday tennis hits before the heat. Levels 3.0 to 4.0.'},
-  'Robina Padel Hub':{venue:true,logo:'img/logo/robina-padel-hub.svg',area:'Robina',since:'2024',hosted:210,regulars:140,fill:93,bio:'Four covered padel courts in Robina. We run social mixers, beginner clinics and a Sunday cup. Fictional venue for this prototype.'}
+  'Sample Padel Club':{venue:true,logo:'img/logo/sample-padel-club.svg',area:'Robina',since:'2024',hosted:210,regulars:140,fill:93,bio:'Four covered padel courts in Robina. We run social mixers, beginner clinics and a Sunday cup. A placeholder venue for this prototype, not a real business.'}
 };
 const following=new Set(['Tom','Mia']); /* two already followed, so the Following list has something in it */
 const FOLLOWERS=['Jo','Priya','Lou','Ava','Ella','Noah','Grace','Liam','Ben'];
