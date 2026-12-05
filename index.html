@@ -1195,6 +1195,9 @@ nav.tabs button[data-tab="home"][aria-current="page"] .ico svg path[d^="M5 9"]{f
 /* The target rides above the dim under its own power, so it stays visible and tappable
    even where the measured hole does not land. */
 .tour-lift{position:relative;z-index:1210}
+/* Every step moves on with Next, so the highlighted thing is for looking at, not tapping.
+   A tap on it used to open the screen underneath and leave the spotlight behind. */
+.tour-lift,.tour-lift *{pointer-events:none!important}
 .tourcard{position:absolute;left:16px;right:16px;background:var(--bg-primary);
   border-radius:var(--radius-3xl);padding:20px;box-shadow:0 12px 40px rgba(8,26,22,.3);
   pointer-events:auto;max-width:400px;margin:0 auto}
@@ -8899,16 +8902,16 @@ const TOUR_STEPS=[
    before(){stack=[];goTab('home');}},
   {sel:'#alertHost .hoststrip', t:'Hosting lives in Alerts',
    b:'If you run games, this is your way in: your groups, the games you host, and anything waiting on you. A reminder also sits at the top of Home.',
-   tap:'Tap Hosting to open it',
+   cta:'Next',
    before(){stack=[];goTab('notifications');const sc=document.getElementById('tab-notifications');if(sc)sc.scrollTop=0;}},
   {t:'This is your hosting hub',
    b:'Post a game, see who is in, and clear your to-do list. Nothing here is visible to players.',
-   cta:'Got it',
-   /* If Continue was used instead of tapping Hosting, open the hub anyway so the next step has a Back button to point at. */
+   cta:'Next',
+   /* The tour opens the hub itself: no step asks for a tap any more (Joseph, 5 Dec 2026). */
    before(){const top=stack[stack.length-1];if(!top||top.type!=='hosting')push({type:'hosting'});}},
   {sel:'#subBack', t:'Back takes you out',
    b:'The bottom tabs are hidden while you are inside a screen. Back returns you to where you were.',
-   tap:'Tap Back to carry on',
+   cta:'Next',
    before(){const top=stack[stack.length-1];if(!top||top.type!=='hosting')push({type:'hosting'});}},
   /* End on Home, pointed at Discover, so the next thing they do is find a game rather
      than sit in Settings (Joseph, 5 Dec 2026). */
