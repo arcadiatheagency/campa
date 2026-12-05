@@ -222,7 +222,7 @@ h2.sec .more{margin-left:auto;font-family:var(--body);font-size:var(--text-sm);p
 .dbanner{aspect-ratio:364/154;border-radius:var(--radius-3xl);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
 .dbanner svg{width:72px;height:72px;stroke-width:1.5}
 .dbanner .tag{position:absolute;right:12px;top:12px;background:rgba(255,255,255,.8);-webkit-backdrop-filter:blur(12px) saturate(180%);backdrop-filter:blur(12px) saturate(180%);height:28px;padding:0 12px;box-shadow:0 1px 4px rgba(0,0,0,.12)}
-.dtitle{font-family:var(--display);font-size:var(--display-xs);margin:16px 0 8px;line-height:1.2}
+.dtitle{font-family:var(--display);font-size:var(--text-title);margin:16px 0 8px;line-height:1.2}
 /* Same metrics as .tag, because these now sit beside a Going tag and a two pixel
    difference in height between neighbours reads as a mistake. */
 .badge-s{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 8px;font-size:var(--text-xs);font-weight:700;border-radius:var(--radius-sm);border:1px solid transparent;white-space:nowrap}
@@ -240,11 +240,14 @@ h2.sec .more{margin-left:auto;font-family:var(--body);font-size:var(--text-sm);p
    red edge waits for :user-invalid, which only matches once the field has been
    interacted with and left empty. Marking an untouched form in red reads as telling
    someone off for not having started. */
-.field.req > span::after{content:" *";color:var(--alert);font-weight:700}
+.field.req > span:first-child::after{content:" *";color:var(--alert);font-weight:700}
 .field.req input:user-invalid,.field.req select:user-invalid,.field.req textarea:user-invalid{
   border-color:var(--alert);box-shadow:inset 0 0 0 1px var(--alert)}
 .reqnote{display:flex;align-items:center;gap:6px;margin:4px 0 14px;font-size:var(--text-xs);color:var(--text-tertiary)}
 .reqnote b{color:var(--alert);font-weight:700}
+.freq{color:var(--alert);font-weight:700;margin-left:2px}
+.fgroup.ftitle.req{position:relative}.ftreq{position:absolute;top:12px;right:14px;color:var(--alert);font-weight:700;font-size:var(--text-md);line-height:1;pointer-events:none}
+.fgroup.ftitle.req input[name=title]{padding-right:32px}
 .field>span{display:block;font-size:var(--text-sm);font-weight:700;margin-bottom:8px;color:var(--text-primary)}
 /* A field label that heads a group of choices rather than one input. */
 .flabel{display:block;font-family:var(--body);font-size:var(--text-sm);font-weight:700;margin:16px 0 8px;color:var(--text-primary);letter-spacing:0;text-transform:none}
@@ -373,7 +376,7 @@ h2.sec .more{margin-left:auto;font-family:var(--body);font-size:var(--text-sm);p
 .md.today{outline:1.5px solid var(--green-400);outline-offset:-1.5px}
 .md[aria-pressed="true"]{background:var(--bg-brand-solid);color:var(--text-on-brand)}
 .md[aria-pressed="true"] i span{background:var(--bg-primary)}
-.dayhead{font-size:var(--text-xs);font-weight:600;color:var(--text-tertiary);margin:var(--space-group) 0 var(--space-label)}
+.dayhead{font-size:var(--text-xs);font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text-tertiary);margin:var(--space-group) 0 var(--space-label)}
 .feed{display:flex;align-items:center;gap:12px;background:var(--grey-50);border:0;border-radius:var(--radius-3xl);padding:12px 16px;margin-top:16px;width:100%;text-align:left;cursor:pointer;font:inherit;color:inherit}
 .feed b{display:block;font-size:var(--text-sm)}
 .feed span{font-size:var(--text-xs);color:var(--text-tertiary)}
@@ -407,7 +410,7 @@ h2.sec .more{margin-left:auto;font-family:var(--body);font-size:var(--text-sm);p
 .row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--border-secondary);background:none;border-left:0;border-right:0;border-top:0;width:100%;text-align:left;cursor:pointer}
 .row:last-child{border-bottom:0}
 .row .main{flex:1;min-width:0}
-.row .main b{display:block;font-size:var(--text-md);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .main b{display:block;font-size:var(--text-md);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .row .main span{display:block;font-size:var(--text-sm);color:var(--text-tertiary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .row .end{text-align:right;font-size:var(--text-sm);white-space:nowrap}
 .row .end strong{display:block;color:var(--green-500);font-size:var(--text-md)}
@@ -471,11 +474,11 @@ h2.sec .more{margin-left:auto;font-family:var(--body);font-size:var(--text-sm);p
 @keyframes fxCountDown{from{transform:translateY(-60%);opacity:0}to{transform:none;opacity:1}}
 @keyframes fxArrive{0%{transform:translateX(-12px);opacity:0;background:var(--green-50)}60%{transform:none;opacity:1;background:var(--green-50)}}
 @media (prefers-reduced-motion:reduce){.rsvp-bar .btn:active{transform:none}}
-.rbar{display:flex;align-items:center;gap:12px}.rinfo{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:4px}.rinfo b{font-family:var(--display);font-size:var(--text-xl);line-height:1.1;color:var(--text-strong,var(--text-primary))}.rinfo span:not(.tag){font-size:var(--text-sm);color:var(--text-tertiary)}.ract .btn{height:var(--btn-lg);padding:0 24px}.rsub{font-size:var(--text-xs);color:var(--text-tertiary);margin-top:8px}.rsub .link{font-size:var(--text-sm)}
+.rbar{display:flex;align-items:center;gap:12px;min-height:48px} /* every state the same height, so the bar never nudges up when it changes (Joseph, 5 Dec 2026) */.rinfo{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:4px}.rinfo b{font-family:var(--display);font-size:var(--text-xl);line-height:1.1;color:var(--text-strong,var(--text-primary))}.rinfo span:not(.tag){font-size:var(--text-sm);color:var(--text-tertiary)}.ract .btn{height:var(--btn-lg);padding:0 24px}.rsub{font-size:var(--text-xs);color:var(--text-tertiary);margin-top:8px}.rsub .link{font-size:var(--text-sm)}
 .row2{display:flex;gap:8px}.row2 .btn,.row2 .btn-block+.btn-block{margin-top:12px;flex:1 1 0;min-width:0}
 
 /* messages */
-.lane{font-size:var(--text-xs);font-weight:600;color:var(--text-tertiary);margin:var(--space-group) 0 var(--space-label)}
+.lane{font-size:var(--text-xs);font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text-tertiary);margin:var(--space-group) 0 var(--space-label)}
 .unread{min-width:20px;height:20px;border-radius:var(--radius-xl);background:var(--fg-brand-secondary);color:var(--text-on-brand);font-size:var(--text-xs);font-weight:700;display:inline-flex;align-items:center;justify-content:center;padding:0 8px}
 
 /* settings */
@@ -515,7 +518,7 @@ nav.tabs .ico{position:relative}
 .pstats div{background:var(--bg-secondary);border:1px solid var(--border-secondary);border-radius:var(--radius-3xl);padding:12px;text-align:center}
 .pstats b{display:block;font-family:var(--display);font-size:var(--text-lg);color:var(--fg-brand)}
 .pstats span{display:block;font-size:var(--text-xs);line-height:var(--lh-xs,18px);color:var(--text-tertiary);margin-top:2px}
-.lvlbadge{font-family:var(--display);font-weight:700;background:var(--bg-brand-solid);color:var(--text-on-brand);border-radius:var(--radius-full);padding:4px 12px;font-size:var(--text-sm)}
+.lvlbadge{font-family:var(--body);font-weight:600;background:var(--bg-brand-solid);color:var(--text-on-brand);border-radius:var(--radius-full);padding:4px 12px;font-size:var(--text-sm)}
 .pick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .pick.two{grid-template-columns:repeat(2,1fr)}
 .pick button,.chip[aria-pressed]{border:1.5px solid var(--border-control);background:var(--bg-primary);border-radius:var(--radius-full);padding:12px 0;font-weight:700;cursor:pointer;color:var(--text-strong)}
@@ -725,7 +728,8 @@ img.face{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;borde
    carries the distinction from the rows below, not a nested border. */
 .hoststrip.setstrip{margin:0;padding:12px 0;background:transparent;border:0;border-radius:0}
 /* Settings lead cards (Hosting, profile): the Home outline, so they stand out from the plain settings sections. 15px side padding keeps content aligned with the borderless cards. */
-#tab-settings #setHosting,#tab-settings #setHosting + .list{border:1px solid var(--border-secondary);padding-left:15px;padding-right:15px}
+/* Hosting card removed from Settings (Joseph, 5 Dec 2026): host to-dos live in Alerts, the hub opens from Home. */
+#tab-settings .setprofile{border:1px solid var(--border-secondary);padding-left:15px;padding-right:15px}
 #tab-settings .row[data-view="profile"]{background:transparent;border:0;border-radius:0}
 .bookcta .sicon,.feed .sicon{width:40px;height:40px;border-radius:var(--radius-xl);background:var(--bg-brand-solid);color:var(--text-on-brand)}
 .soon{font-size:var(--text-xs);font-weight:800;background:var(--bg-primary);color:var(--fg-brand);border:1px solid var(--green-200);border-radius:var(--radius-full);padding:4px 8px;white-space:nowrap}
@@ -841,7 +845,7 @@ img.face{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;borde
 .fgroup.invalid input,.fgroup.invalid select,.fgroup.invalid textarea{border-color:var(--danger)}
 /* A .fgroup draws its own border round the whole block, so the colour goes there too. */
 .fgroup.invalid{border-color:var(--danger)}
-.fgroup.invalid .ferr{margin:0 16px 12px}
+.fgroup .ferr{display:block;color:var(--danger);font-size:var(--text-sm);line-height:var(--lh-sm);font-weight:600;margin:0;padding:10px 16px 12px;border-top:1px solid var(--border-secondary)}
 .field.invalid input:focus,.fgroup.invalid input:focus{box-shadow:0 0 0 4px rgba(194,65,45,.15)}
 .field .ferr{display:block;color:var(--danger);font-size:var(--text-sm);margin-top:8px;font-weight:600}
 /* Reads as part of the sentence, not as a control: no border, no background, and it
@@ -1091,7 +1095,8 @@ nav.tabs button[data-tab="home"][aria-current="page"] .ico svg path[d^="M5 9"]{f
 /* Remaining pickers use the selected style */
 .radios label:has(input:checked),.costpick button[aria-checked="true"]{background:var(--sel-bg)!important;border:1.5px solid var(--sel-border)!important;color:var(--sel-text)!important}
 .costpick button[aria-checked="true"] *{color:var(--sel-text)!important}
-.lvlpick button[aria-checked="true"] .lvnum{background:var(--sel-bg);color:var(--sel-text);box-shadow:inset 0 0 0 1.5px var(--sel-border)}
+/* Selected level number filled in the same dark green as a selected segment (Joseph, 5 Dec 2026). */
+.lvlpick button[aria-checked="true"] .lvnum{background:var(--bg-brand-solid);color:var(--text-on-brand);box-shadow:none}
 .ucount{flex:0 0 auto;min-width:22px;height:22px;padding:0 7px;border-radius:var(--radius-full);background:var(--action);color:var(--text-on-brand);font-size:var(--text-xs);font-weight:800;display:inline-flex;align-items:center;justify-content:center;line-height:1}
 .rowchev{flex:0 0 auto;color:var(--text-quaternary);margin-left:4px}
 .banner .on .tag.in{background:rgba(255,255,255,.8);-webkit-backdrop-filter:blur(12px) saturate(180%);backdrop-filter:blur(12px) saturate(180%);border-color:transparent;color:var(--green-700)}
@@ -1147,6 +1152,11 @@ nav.tabs button[data-tab="home"][aria-current="page"] .ico svg path[d^="M5 9"]{f
 .onb-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .onb-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:88px;border-radius:var(--radius-xl);border:1px solid var(--border-control);background:var(--bg-primary);font:inherit;font-size:var(--text-sm);font-weight:600;color:var(--text-primary);cursor:pointer;text-align:center;padding:8px}
 .onb-tile .i{width:28px;height:28px}
+/* Sport picker as pills, like the map filters (Joseph, 5 Dec 2026): all sports on one screen. Picked = dark green, white text. */
+.onb-pills{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}
+.onb-pill{flex:0 0 auto}
+.onb-pill[aria-pressed="true"]{background:var(--bg-brand-solid)!important;border-color:var(--bg-brand-solid)!important;color:var(--text-on-brand)!important;box-shadow:none!important}
+.onb-pill[aria-pressed="true"] .i{stroke:var(--text-on-brand)!important}
 .onb-tile[aria-pressed="true"]{background:var(--sel-bg);border-color:var(--sel-border);box-shadow:inset 0 0 0 1px var(--sel-border);color:var(--sel-text)}
 /* System permission dialog, drawn the way the phone draws it so the prototype shows
    the real moment of truth rather than implying our button grants the permission. */
@@ -1338,7 +1348,7 @@ h1.hasic{display:flex;align-items:center;gap:12px}
    own bars take their share, and pushed the greeting under the button. The picture now
    takes only the height left after the heading, the line under it and the button, and
    never less than 140px, so the words are always on screen. */
-.onb.center .donehero{aspect-ratio:auto;flex:80 1 0;min-height:140px;margin-bottom:28px}
+.onb.center .donehero{aspect-ratio:auto;flex:80 1 0;min-height:140px;margin-bottom:52px}
 /* The picture is about 15% shorter than filling all the spare height: the line under
    the title takes that share as space below it, so the words never sit tight on the button (Joseph, 4 Dec). */
 .onb.center .onb-body > .lead{flex:20 1 0}
@@ -1352,6 +1362,10 @@ h1.hasic{display:flex;align-items:center;gap:12px}
 .hoststrip{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 16px;margin:4px 0 16px;border-radius:var(--radius-xl);background:var(--grey-50);border:1px solid var(--border-secondary);font:inherit;color:inherit;cursor:pointer;margin-top:16px}
 .hoststrip .hic{flex:0 0 auto;width:40px;height:40px;border-radius:var(--radius-xl);background:var(--bg-brand-solid);color:var(--text-on-brand);display:flex;align-items:center;justify-content:center}
 .hoststrip b{display:block;font-size:var(--text-sm)}.hoststrip span{font-size:var(--text-xs);color:var(--text-secondary)}
+.hswrap{position:relative}
+.hoststrip .att.attgap{visibility:hidden}
+.attbtn{position:absolute;top:50%;right:44px;transform:translateY(-50%);border:0;cursor:pointer;min-height:28px;background:var(--apricot-300);color:var(--apricot-900);font:800 var(--text-xs)/1 var(--body);border-radius:var(--radius-full);padding:2px 10px;white-space:nowrap}
+.attbtn::after{content:'';position:absolute;inset:-10px -6px}
 .hoststrip .att{margin-left:auto;background:var(--apricot-300);color:var(--apricot-900);font-size:var(--text-xs);font-weight:800;border-radius:var(--radius-full);padding:2px 8px;white-space:nowrap}
 .hq{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 8px}
 .hq button{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 4px;border-radius:var(--radius-xl);border:1px solid var(--border-secondary);background:var(--bg-primary);font:inherit;font-size:var(--text-xs);font-weight:600;color:var(--text-primary);cursor:pointer;min-height:76px}
@@ -1619,12 +1633,14 @@ svg.i.sm,.banner .acts svg{stroke-width:2.25}
 /* Weather pill: plain grey text and icon, green info icon says it opens more. */
 .dbanner .wxtag{color:var(--text-secondary)}
 .dbanner .wxtag .infoi{width:15px;height:15px;color:var(--action);margin-left:2px}
-.dbanner .wxtag.wet{color:var(--alert)}
+.dbanner .wxtag.wet{color:var(--text-primary)}
+.wxwarn{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;background:var(--alert);color:#fff;font:700 11px/1 var(--body);margin-right:2px;flex:0 0 auto}
 .tagrow:empty{display:none}
 .list + .hint,.set-group + .hint{margin-top:8px!important}
 #tab-notifications #nNote{margin-top:12px}
 h2.sec + .hint{margin-top:0!important}
 .ctbox{border-radius:var(--radius-2xl,20px)!important}
+.ctbox h3{font-family:var(--body);font-size:var(--text-md);font-weight:700;line-height:22px}
 .nextstrip{padding:12px 16px!important}
 /* Selectable dates and chips reserve their 1px selected border so tapping never shifts the layout */
 .wd,.md,.daystrip button{border:1px solid transparent}
@@ -1685,10 +1701,12 @@ h2.sec + .hint{margin-top:0!important}
 .ftitle input{font-weight:700;font-size:var(--text-md);border-bottom:1px solid var(--border-secondary)}
 .ftitle textarea{min-height:72px}
 .ftitle textarea:only-child{min-height:88px}
-.ftitle input:focus,.ftitle textarea:focus{outline:2px solid var(--action);outline-offset:-2px}
+.ftitle input:focus,.ftitle textarea:focus{outline:none;background:var(--bg-primary)}
+.fgroup.ftitle:focus-within{border-color:var(--action);box-shadow:0 0 0 4px rgba(61,125,107,.16)}
+.fgroup.ftitle.invalid:focus-within{border-color:var(--danger);box-shadow:0 0 0 4px rgba(194,65,45,.15)}
 #gameForm .coverpick + input + .hint{margin-bottom:16px}
 /* Your games on Home */
-.wkhead{font-size:var(--text-xs);font-weight:600;color:var(--text-tertiary);margin:var(--space-group) 0 var(--space-label)}
+.wkhead{font-size:var(--text-xs);font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text-tertiary);margin:var(--space-group) 0 var(--space-label)}
 #myGames{margin-top:0}
 /* ---- Proximity ----
    A section label owns what follows it: --space-label below, --space-group above.
@@ -1810,7 +1828,7 @@ nav.tabs.mini button .badge{transform:scale(.85)}
 /* Neutral by default: initials avatars and game vibe tags are light grey, so colour is
    kept for status (green booked, apricot pending) and photos carry the personality. */
 .avatar:not(.mall),.stack span{background:var(--grey-100);color:var(--text-secondary)}
-.by .vibe.v-social,.by .vibe.v-comp{background:var(--grey-100);color:var(--text-secondary)}
+.by .vibe.v-social,.by .vibe.v-comp,.by .vibe.v-mixed{background:var(--grey-100);color:var(--text-secondary)}
 .avatar.mall{background:var(--sel-bg);color:var(--action);font-weight:700}
 .sbnote{display:flex;flex-direction:column;gap:2px;background:var(--sel-bg);border-radius:var(--radius-xl);padding:12px 16px;margin:4px 0 12px;font-size:var(--text-sm)}.sbnote span{color:var(--text-secondary)}
 .sbopt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;font:inherit;background:var(--bg-primary);border:1px solid var(--border-primary);border-radius:var(--radius-xl);padding:12px 16px;margin:0 0 8px;cursor:pointer;color:var(--text-primary)}
@@ -2364,6 +2382,7 @@ h3{font-family:var(--display);font-size:var(--text-md);font-weight:700;line-heig
   padding:4px 8px;border-radius:var(--radius-sm);margin-right:8px;vertical-align:1px}
 .v-social{background:var(--bg-brand-secondary);color:var(--fg-brand)}
 .v-comp{background:var(--apricot-100,#FBE6D2);color:var(--apricot-700,#8A4A12)}
+.v-mixed{background:var(--grey-100);color:var(--text-secondary)}
 /* .frow is a two-column label/control row, so a third child lands beside the
    control in a narrow column. Let the row wrap and give the hint its own line. */
 .frow:has(.vibeseg){flex-wrap:wrap;padding-top:12px;padding-bottom:12px}
@@ -2549,7 +2568,7 @@ h3,.dtitle,.dhero h1,.onb h1,.intro-panel h1,.intro-brand,
    titles are already in the display face. These were the only list names left in Inter. */
 #groupList .row .main b,#groupDisc .row .main b,.gcard .gtxt b,
 #calList .row .main b,.calcard .row .main b{
-  font-family:var(--display);font-variation-settings:'wdth' var(--wdth-title);letter-spacing:-.004em}
+  font-weight:700;font-family:var(--display);font-variation-settings:'wdth' var(--wdth-title);letter-spacing:-.004em}
 /* Avatar initials are Inter everywhere in the app, 14px in a normal avatar and 16px in
    a large one. The 1 on 1 card's avatar was inheriting the display face at 18px, which
    was inherited rather than chosen. */
@@ -2612,6 +2631,7 @@ h3,.dtitle,.dhero h1,.onb h1,.intro-panel h1,.intro-brand,
    a keyframe that starts at opacity 0 makes the whole bar flash, which was the jolt. */
 .rsvp-bar{transition:background-color .34s cubic-bezier(.32,.72,0,1),border-top-color .34s cubic-bezier(.32,.72,0,1)}
 /* Held opaque for the length of a content swap, whatever colour the bar is. */
+.rsvp-bar.whiten,.rsvp-bar.whiten.dropping,.rsvp-bar.whiten.confirmed{background:#fff!important;border-top-color:var(--border-secondary)!important}
 .rsvp-bar.swapping{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
   background:var(--bg-primary)}
 .rsvp-bar.dropping{background:var(--red-50)!important;
@@ -2703,7 +2723,10 @@ nav.tabs.mini{padding:4px 6px calc(4px + env(safe-area-inset-bottom,0px))!import
 .rsvp-bar{padding:16px 32px calc(16px + env(safe-area-inset-bottom,0px));box-shadow:none}
 /* the confirmed bar keeps its tint, but a full outline makes no sense once the
    bar is edge to edge, so only the top edge survives */
-.rsvp-bar.confirmed{border:0;border-top:1.5px solid var(--green-500)}
+/* One line thickness in every state (1px), only the colour changes, so the bar never shifts by half a pixel when it changes state (Joseph, 5 Dec 2026). */
+.rsvp-bar.confirmed{border:0;border-top:1px solid var(--green-500)}
+.rsvp-bar.pending{border:0;border-top:1px solid var(--apricot-600)}
+.rsvp-bar.dropping{border:0!important;border-top:1px solid var(--red-600)!important}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
   nav.tabs{background:#fff!important}.rsvp-bar{background:rgba(255,255,255,.98)}}
 
@@ -2756,10 +2779,145 @@ nav.tabs.mini{padding:4px 6px calc(4px + env(safe-area-inset-bottom,0px))!import
 .comm.open .commchev{transform:rotate(180deg)}
 .commbody{display:grid;grid-template-rows:0fr;transition:grid-template-rows .32s cubic-bezier(.22,1,.36,1)}
 .comm.open .commbody{grid-template-rows:1fr}
-.commin{overflow:hidden;min-height:0;margin-left:22px;border-left:2px solid var(--border-secondary);padding-left:12px}
+.commin{overflow:hidden;min-height:0;margin-left:22px;padding-left:14px}
+/* The hairline runs down beside each group and stops at the middle of the last one, so the
+   community reads as one contained block (Joseph, 5 Dec 2026). Drawn per row so it always
+   ends on the last row's centre, whatever that row's height. */
+.commin > .row{position:relative;overflow:visible}
+.commin > .row::before{content:'';position:absolute;left:-14px;top:0;bottom:-1px;width:2px;background:var(--border-secondary);pointer-events:none}
+/* Ends as far below the last group's picture as it starts above the first (22px each), Joseph 5 Dec. */
+.commin > .row.lastg::before{bottom:0;border-radius:0 0 2px 2px}
 .commin .row:last-child{border-bottom:0}
 .comm:not(.open) .commin{visibility:hidden;transition:visibility 0s linear .32s}
 @media (prefers-reduced-motion:reduce){.commbody,.commchev{transition:none}}
+/* Game page, Airbnb-style (Joseph, 4 Dec 2026). Sections split by hairlines with 18px
+   headings (the app-wide section heading size); every fact is an icon, a dark title line and one grey line. */
+#detail .dtitle{font-size:var(--text-title);line-height:1.2;margin:20px 0 6px}
+#detail .dsum{font-size:var(--text-sm);line-height:var(--lh-sm);color:var(--text-tertiary);margin:0}
+#detail .dsum2{font-size:var(--text-sm);line-height:var(--lh-sm);color:var(--text-tertiary);margin:2px 0 0}
+#detail .gprog:empty,#detail .gprog:not(:has(*)){display:none}
+#detail .gprog{margin:12px 0 0!important}
+/* Sticky save bar for long forms (Joseph, 5 Dec 2026): the main action stays in reach
+   while you scroll, then settles in place at the end. A destructive action such as
+   "Remove Tennis" stays in the flow below it, never pinned. A hairline shows only while
+   it floats over content. */
+.vfoot{position:sticky;bottom:-24px;z-index:4;background:var(--bg-primary);margin:16px -16px 0;padding:12px 16px calc(24px + env(safe-area-inset-bottom,0px))}
+.vfoot > .btn-block{margin:0}
+.vfoot.stuck{box-shadow:0 -1px 0 var(--grey-100),0 -8px 16px -8px rgba(2,30,24,.10)}
+.vfoot:not(:last-of-type) + .vsent + *{margin-top:0}
+.vsent{display:block;height:0}
+
+/* Community options and edit mode (Apple-style), 5 Dec 2026. */
+.comm{position:relative}
+.comm.mine .commhead{padding-right:84px}
+.comm.mine .commchev{position:absolute;right:4px}
+.commkebab{position:absolute;top:14px;right:36px;width:44px;height:44px;border:0;border-radius:50%;background:none;display:grid;place-items:center;cursor:pointer;color:var(--text-secondary)}
+.commkebab .i{fill:currentColor;stroke:none}
+.commkebab:hover{background:var(--bg-secondary)}
+.commdone{position:absolute;top:18px;right:0;min-height:36px;padding:0 14px;border:0;border-radius:var(--radius-full);background:var(--bg-brand-solid);color:var(--text-on-brand);font:600 var(--text-sm)/1 var(--body);cursor:pointer}
+.comm.editing .commhead{pointer-events:none}
+.comm.editing .commchev{display:none}
+.comm.editing .commin{padding-top:2px}
+.comm.editing .commin > .row::before,.comm.editing .erow::before{display:none}
+.ehint{margin:4px 0 10px;font-size:var(--text-sm);line-height:var(--lh-sm);color:var(--text-tertiary)}
+.ehint .eminus-mini{margin:0 2px;vertical-align:-3px}
+.erow{position:relative;display:flex;align-items:center;gap:10px;margin:0 0 10px;padding:4px 10px 4px 8px;border:1.5px dashed var(--grey-300,#B9C2BF);border-radius:var(--radius-xl);overflow:hidden;animation:ewiggle .5s ease-out}
+.erow .erowin{flex:1;min-width:0;border:0;padding:10px 0;cursor:default}
+.erow .erowin .rowchev,.erow .erowin .ucount{display:none}
+.eminus{flex:0 0 auto;width:44px;height:44px;margin:-4px -6px -4px -8px;border:0;background:none;display:grid;place-items:center;cursor:pointer}
+.eminus span,.eminus-mini{width:22px;height:22px;border-radius:50%;background:var(--alert);position:relative;display:inline-block;transition:transform .25s cubic-bezier(.3,1.4,.5,1)}
+.eminus span::after,.eminus-mini::after{content:'';position:absolute;left:5px;right:5px;top:50%;height:2px;margin-top:-1px;background:#fff;border-radius:1px}
+.eminus-mini{width:16px;height:16px;vertical-align:middle}.eminus-mini::after{left:4px;right:4px}
+.erow.armed .eminus span{transform:rotate(-90deg)}
+.etake{flex:0 0 auto;max-width:0;padding:0;margin:0;opacity:0;overflow:hidden;white-space:nowrap;border:0;border-radius:var(--radius-full);background:var(--alert);color:#fff;font:600 var(--text-sm)/1 var(--body);min-height:40px;cursor:pointer;transition:max-width .28s cubic-bezier(.22,1,.36,1),opacity .2s,padding .28s}
+.erow.armed .etake{max-width:120px;padding:0 14px;opacity:1}
+.erow.armed{border-color:var(--alert)}
+.eadd{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;margin:0 0 8px;padding:0 10px 0 8px;border:1.5px dashed var(--green-300,#7FB3A6);border-radius:var(--radius-xl);background:none;color:var(--text-brand);font:600 var(--text-md)/1 var(--body);cursor:pointer;text-align:left}
+.eplus{width:22px;height:22px;border-radius:50%;background:var(--fg-brand);position:relative;margin-left:3px}
+.eplus::before,.eplus::after{content:'';position:absolute;left:5px;right:5px;top:50%;height:2px;margin-top:-1px;background:#fff;border-radius:1px}.eplus::after{transform:rotate(90deg)}
+@keyframes ewiggle{0%{transform:translateX(-6px);opacity:.4}100%{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.erow{animation:none}.etake,.eminus span{transition:none}}
+/* New game: "+ New group" in the group list, created on post (Joseph, 5 Dec 2026). */
+.ptnew{padding:12px 16px 4px;border-bottom:1px solid var(--border-secondary)}
+.ptnew .field{margin:0 0 8px}
+.irowbtn{width:100%;border:0;background:none;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.tundo{margin-left:auto;padding:6px 10px;border:0;border-radius:var(--radius-full);background:rgba(255,255,255,.16);color:inherit;font:600 var(--text-sm)/1 var(--body);cursor:pointer;pointer-events:auto;min-height:32px}
+#toast:has(.tundo){pointer-events:auto}
+.cgrow{display:flex;align-items:center;gap:4px;border-bottom:1px solid var(--border-secondary)}.cgrow:last-child{border-bottom:0}
+.cgrow > .row{flex:1;min-width:0;border-bottom:0}
+.cgrow .takeout{flex:0 0 auto;color:var(--text-secondary);min-height:44px}
+.dropout{position:fixed;left:16px;right:16px;z-index:59;padding:14px 16px;border-radius:var(--radius-xl);border:2px dashed var(--fg-brand);background:var(--bg-brand-soft);color:var(--text-brand);font:600 var(--text-sm)/1.3 var(--body);text-align:center}
+.dropout.dropok{background:var(--bg-brand-solid);color:var(--text-on-brand);border-style:solid;box-shadow:none}
+.commin > .row.lastg{border-bottom:0}
+.cplist .radio b{display:block;font-weight:600}.cplist .radio small{display:block;color:var(--text-tertiary);font-size:var(--text-sm)}
+#ncForm .ferr{color:var(--danger);font-size:var(--text-sm);font-weight:600;margin:-4px 0 12px}
+.cklist{margin:0}
+.commlink{display:flex;align-items:center;gap:4px;width:100%;min-height:44px;margin:0 0 6px;padding:0;border:0;background:none;font:600 var(--text-sm)/var(--lh-sm) var(--body);color:var(--text-brand);cursor:pointer;text-align:left}
+.commlink .i{stroke:currentColor}
+/* Host prompt: one-off card for anyone running two or more groups outside a community. */
+.commprompt{display:flex;gap:14px;align-items:flex-start;padding:16px;margin:0 0 16px;border-radius:var(--radius-3xl);background:var(--bg-brand-soft);border:1px solid var(--green-100)}
+.commprompt .cpico{flex:0 0 auto;width:40px;height:40px;border-radius:var(--radius-xl);background:var(--bg-primary);display:grid;place-items:center}
+.commprompt .cpico .i{stroke:var(--fg-brand)}
+.commprompt b{display:block;font-size:var(--text-md);line-height:22px;color:var(--text-primary)}
+.commprompt p{margin:2px 0 12px;font-size:var(--text-sm);line-height:var(--lh-sm);color:var(--text-secondary)}
+.commprompt .cpbtns{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.commprompt .cpbtns .btn{white-space:nowrap}
+/* Discover: communities above groups. */
+#commDisc .lbl{margin-top:8px}
+#commDisc .list{margin-bottom:8px}
+/* New community: groups you run, ticked to include. */
+.ckrow{display:flex;gap:14px;align-items:center;width:100%;padding:12px 0;border-bottom:1px solid var(--border-secondary);cursor:pointer}
+.ckrow:last-child{border-bottom:0}
+.ckrow .main{flex:1;min-width:0}.ckrow .main b{display:block;font-size:var(--text-md);font-weight:600;line-height:22px;color:var(--text-primary)}
+.ckrow .main span{display:block;font-size:var(--text-sm);line-height:var(--lh-sm);color:var(--text-tertiary)}
+.ckrow input{width:22px;height:22px;flex:0 0 auto;accent-color:var(--fg-brand)}
+.ckrow .gthumb{flex:0 0 auto}
+.commhero{display:flex;gap:16px;align-items:center;margin:4px 0 0}
+.commhero .commstack{transform:scale(1.25);transform-origin:left center;margin-right:14px}
+/* Drag one of your groups onto another to start a community (a shortcut; the + menu and
+   group settings do the same without dragging). */
+.row.dragsrc{opacity:.35}
+.row.dropok{box-shadow:inset 0 0 0 2px var(--fg-brand);border-radius:var(--radius-xl)}
+.dragghost{position:fixed;z-index:60;pointer-events:none;width:min(320px,80vw);padding:10px 14px;border-radius:var(--radius-xl);background:var(--bg-primary);box-shadow:0 12px 32px rgba(2,30,24,.22);display:flex;gap:10px;align-items:center;font:600 var(--text-sm)/1.3 var(--body);color:var(--text-primary);transform:translate(-50%,-120%)}
+.dragghost .gthumb{width:36px;height:36px}
+/* Group page title: same 26px title as game and venue pages (type consistency, 5 Dec 2026) */
+.gsum > .gtitle{font-family:var(--display);font-size:var(--text-title);line-height:1.2;margin:20px 0 12px;color:var(--text-primary)}
+#detail .drule{height:1px;background:var(--border-secondary);margin:24px 0}
+#detail .dsec{font-family:var(--display);font-variation-settings:'wdth' var(--wdth-title);font-size:var(--text-lg);line-height:var(--lh-lg);margin:0 0 16px;color:var(--text-primary)}
+#detail .irow{display:flex;gap:16px;align-items:flex-start;width:100%;margin:0 0 20px;padding:0;border:0;background:none;font:inherit;color:inherit;text-align:left}
+#detail .irow:last-of-type{margin-bottom:0}
+#detail button.irow{cursor:pointer}
+#detail .irow .di{width:24px;height:24px;flex:0 0 auto;margin-top:0;stroke:var(--text-primary);stroke-width:1.6}
+#detail .irow .it,#detail .whorow .it{flex:1;min-width:0}
+#detail .irow .it b,#detail .whorow .it b{display:block;font-size:var(--text-md);line-height:22px;font-weight:600;color:var(--text-primary)}
+#detail .irow .it span,#detail .whorow .it span{display:block;font-size:var(--text-sm);line-height:var(--lh-sm);color:var(--text-tertiary);margin-top:2px}
+#detail .irow .infobtn{flex:0 0 auto;margin-top:-6px}
+#detail .irow .paidmark{display:inline-flex;margin:0 0 0 8px;vertical-align:1px;white-space:nowrap}
+#detail .dbody{font-size:var(--text-md);line-height:var(--lh-md);color:var(--text-secondary);margin:0}
+#detail .dbody.dtop{margin:12px 0 0}
+/* Progress to full, back by request: it shows at a glance how close the game is. */
+#detail .dbar{margin:16px 0 0}
+#detail .dbar + .alertnudge,#detail .dbar + .urgent-card{margin-top:20px!important}
+#detail .dbar .bar{height:8px;border-radius:4px;background:var(--bg-tertiary)}
+#detail .dbar .bar-label{display:flex;justify-content:space-between;margin:8px 0 0;font-size:var(--text-sm);line-height:var(--lh-sm);color:var(--text-tertiary)}
+#detail .orgline{border:0;background:none;padding:0;margin:0;border-radius:0;gap:16px}
+#detail .orgline > .avatar.sm{width:48px;height:48px;font-size:var(--text-md)}
+#detail .orgline .orgtext{font-size:var(--text-md)}
+#detail .whorow{display:flex;gap:16px;align-items:center;margin:0 0 16px}
+#detail .avstack.lg{display:flex;flex:0 0 auto}
+#detail .avstack.lg .avatar{width:36px;height:36px;margin-left:-10px;border:2px solid var(--bg-primary);font-size:var(--text-xs)}
+#detail .avstack.lg .avatar:first-child{margin-left:0}
+#detail .btn-soft{display:block;width:100%;min-height:48px;border:0;border-radius:var(--radius-lg);background:var(--bg-tertiary);font:600 var(--text-md)/1 var(--body);color:var(--text-primary);cursor:pointer}
+#detail .btn-soft:active{transform:scale(.99)}
+#detail .rules{margin:0}
+#detail .dmap{position:relative;display:block;width:100%;height:160px;border:0;padding:0;border-radius:var(--radius-2xl);overflow:hidden;cursor:pointer;background:linear-gradient(135deg,var(--green-50,#eef4f0),var(--grey-100))}
+#detail .dmap:before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(20deg,transparent 0 38px,rgba(255,255,255,.9) 38px 41px),repeating-linear-gradient(110deg,transparent 0 52px,rgba(255,255,255,.9) 52px 55px)}
+#detail .dpin{position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px;border-radius:50%;background:var(--text-primary);display:grid;place-items:center;box-shadow:0 6px 16px rgba(2,30,25,.25)}
+#detail .dpin .di{stroke:#fff;width:22px;height:22px}
+#detail .dplace{margin:14px 0 0}
+#detail .dplace b{display:block;font-size:var(--text-md);line-height:22px;font-weight:600}
+#detail .dplace span{display:block;font-size:var(--text-sm);line-height:var(--lh-sm);color:var(--text-tertiary);margin-top:2px}
+#detail .dlinks{display:flex;flex-wrap:wrap;gap:8px 20px;margin:12px 0 0}
+#detail .ulink{border:0;background:none;padding:6px 0;font:600 var(--text-sm)/var(--lh-sm) var(--body);color:var(--text-primary);text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:24px}
 </style>
 </head>
 <body>
@@ -2862,7 +3020,7 @@ nav.tabs.mini{padding:4px 6px calc(4px + env(safe-area-inset-bottom,0px))!import
       <button class="row" data-kind="group" data-group="Burleigh Doubles Crew"><div class="sicon"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg></div><div class="main"><b>New game posted</b><span>Sat social doubles, 4 spots</span></div><div class="end">3h</div></button>
     </div>
     <div id="nFollowEmpty" class="hidden"></div>
-    <p class="hint" id="nNote">Swipe left to save or delete. Choose what you get in Settings.</p>
+    <p class="hint" id="nNote">Swipe left to save or delete. Read alerts clear after 90 days; saved ones stay. Choose what you get in Settings.</p>
     <div id="nTrash" class="hidden">
       <p class="hint notice">Notifications you have read move here after 14 days, and are deleted for good 30 days after that. Swipe left on one to restore it.</p>
       <div class="list" id="trashList">
@@ -2883,8 +3041,9 @@ nav.tabs.mini{padding:4px 6px calc(4px + env(safe-area-inset-bottom,0px))!import
     <div class="cats" role="group" aria-label="Filter groups by sport" id="gSports"></div>
     </div>
     </div>
-    <div class="tpane" id="g-mine" role="tabpanel"><div class="list" id="groupList"></div></div>
+    <div class="tpane" id="g-mine" role="tabpanel"><div id="commPrompt"></div><div class="list" id="groupList"></div></div>
     <div class="tpane hidden" id="g-disc" role="tabpanel">
+    <div id="commDisc"></div>
     <p class="hint" style="margin:8px 0 4px">Discoverable groups near you</p>
     <div class="list" id="groupDisc"></div></div>
     <div class="tpane hidden" id="g-inv" role="tabpanel"><div id="invList"></div></div>
@@ -2910,8 +3069,7 @@ nav.tabs.mini{padding:4px 6px calc(4px + env(safe-area-inset-bottom,0px))!import
   <!-- SETTINGS -->
   <section class="screen hidden" id="tab-settings" aria-label="Settings">
     <h1 class="page">Settings</h1>
-    <div class="list hostentry" id="setHosting" style="margin-bottom:12px"></div>
-    <div class="list" style="margin-bottom:16px"><button class="row" data-view="profile"><div class="avatar">JS</div><div class="main"><b id="setName">Joseph S.</b><span id="setSub">Gold Coast · Tennis 3.5, Padel 3.0</span></div><svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button></div>
+    <div class="list setprofile" style="margin-bottom:16px"><button class="row" data-view="profile"><div class="avatar">JS</div><div class="main"><b id="setName">Joseph S.</b><span id="setSub">Gold Coast · Tennis 3.5, Padel 3.0</span></div><svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button></div>
     <div class="set-group">
       <div class="toggle"><svg class="i srowic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span>Email and phone<small>joe@example.com · 0491 570 110</small></span><button class="btn btn-secondary btn-sm" data-act="Would let you change your contact details.">Edit</button></div>
     </div>
@@ -3103,6 +3261,8 @@ const SPORT_ICON={
   volleyball:'<circle cx="12" cy="12" r="10"/><path d="M11.1 7.1a16.55 16.55 0 0 1 10.9 4"/><path d="M12 12a12.6 12.6 0 0 1-8.7 5"/><path d="M16.8 13.6a16.55 16.55 0 0 1-9 7.5"/><path d="M20.7 17a12.8 12.8 0 0 0-8.7-5 13.3 13.3 0 0 1 0-10"/><path d="M6.3 3.8a16.55 16.55 0 0 0 1.9 11.5"/>'
 };
 const ico=(k,cls='i')=>`<svg class="${cls} sp" viewBox="0 0 24 24">${SPORT_ICON[k]||SPORT_ICON.all}</svg>`;
+/* Empty cover: the sport's own icon in a soft circle on grey, so it reads as a space to fill (Joseph, 5 Dec 2026). */
+const cpeHTML=k=>`<span class="cpe"><span class="cpe-ic">${ico(k||'all')}</span><span>No image yet</span></span>`;
 // Free-licence photos bundled with the page (the artifact host blocks remote images). If one fails, the sport icon shows.
 const BRAND='Campa'; // provisional (chosen by Joseph 13 Nov 2026 to use first; overseas trade mark check and attorney review outstanding). Replace via this constant.
 const LINK_HOST='join'+BRAND.toLowerCase()+'.com'; // placeholder domain, not registered (campa.com, .app and .io belong to others)
@@ -3384,25 +3544,33 @@ const games=[
 /* Communities sit above groups (Joseph, 4 Dec 2026): a club or crew that runs several
    groups. A group belongs to at most one community; groups with none stand alone. */
 const COMMUNITIES=[
-  {id:'gcrs',name:'Gold Coast Racquet Social',about:'Tennis, padel and pickleball groups run by the same crew across the coast.'}
+  {id:'gcrs',name:'Gold Coast Racquet Social',owner:'Sam',about:'Tennis and padel groups run by Sam across the coast. Join one, and the others are a tap away.'},
+  {id:'sgcp',name:'Southern Coast Pickleball',owner:'Nina',about:'Two pickleball groups at the south end, weekday mornings and weekend round robins.'}
 ];
+/* Hosts run communities: a community only holds groups its owner organises, a group sits
+   in at most one, and members keep their own groups (Joseph, 4 to 5 Dec 2026). */
+const runsGroup=g=>!!g&&g.member&&(g.organiser==='You'||g.role==='Organiser'||g.role==='Owner');
+const myRun=()=>groups.filter(runsGroup);
+const commGroups=c=>groups.filter(g=>g.community===c.id);
+let commPromptOff=false,editComm=null;
 const openComm=new Set();
 const commOf=g=>COMMUNITIES.find(c=>c.id===g.community)||null;
 const groups=[
   {name:'Burleigh Doubles Crew',community:'gcrs',img:'grp-burleigh',sport:'tennis',members:14,next:'Wed 6:30pm',member:true,role:'Player',privacy:'Private',about:'Social doubles every Saturday morning and a Wednesday night hit. Levels 3.0 to 4.0, all welcome to try a session.',organiser:'Sam'},
-  {name:'Southport Picklers',community:'gcrs',img:'grp-southport',sport:'pickleball',members:22,next:'Thu 7:00pm',member:true,role:'Organiser',privacy:'Discoverable',about:'Weeknight pickleball mixers and a Sunday drill session. Paddles to borrow, beginners welcome.',organiser:'You'},
-  {name:'Robina Thursday Padel',community:'gcrs',img:'grp-robina',sport:'padel',members:11,next:'Thu 7:30pm',member:true,role:'Player',privacy:'Private',about:'Small padel crew, mostly intermediate. Thursday nights plus extra sessions when courts free up.',organiser:'Tom'},
+  {name:'Southport Picklers',img:'grp-southport',sport:'pickleball',members:22,next:'Thu 7:00pm',member:true,role:'Organiser',privacy:'Discoverable',about:'Weeknight pickleball mixers and a Sunday drill session. Paddles to borrow, beginners welcome.',organiser:'You'},
+  {name:'Robina Thursday Padel',community:'gcrs',img:'grp-robina',sport:'padel',members:11,next:'Thu 7:30pm',member:true,role:'Player',privacy:'Private',about:'Small padel crew, mostly intermediate. Thursday nights plus extra sessions when courts free up.',organiser:'Sam'},
+  {name:'Runaway Bay Pickleball',img:'s14',sport:'pickleball',members:9,next:'Mon 6:30pm',member:true,role:'Organiser',privacy:'Discoverable',about:'Monday night social pickleball at Runaway Bay. Started in 2026 for players who cannot make Southport.',organiser:'You'},
   {name:'Palmy Hoops',img:'grp-palmy',sport:'basketball',members:30,next:'Wed 6:00pm',member:true,role:'Player',privacy:'Discoverable',about:'Pick-up basketball at the Palm Beach courts. Sunday mornings and Wednesday 3x3.',organiser:'Alex'},
   {name:'Miami Friday Soccer',img:'grp-miami',sport:'football',members:24,next:'Tue 5:30pm',member:true,role:'Player',privacy:'Discoverable',about:'Casual small-sided soccer at Miami. Friday 5-a-side and a Tuesday sunset kick-about.',organiser:'Ben'},
   {name:'Broadbeach Beach Volleyball',img:'grp-broadbeach',sport:'volleyball',members:32,next:'Thu 5:30pm',member:false,privacy:'Discoverable',about:'Beach volleyball on the sand at Broadbeach. Bring sunscreen.',organiser:'Mia'},
   {name:'Nerang Social Badminton',img:'grp-nerang',sport:'badminton',members:18,next:'Wed 7:30pm',member:false,privacy:'Discoverable',about:'Indoor social badminton, rackets available.',organiser:'Kai'}
 ,
   {name:'Mermaid Beach Tennis Club',img:'grp-mermaid',sport:'tennis',members:31,next:'Sat 7:00am',member:false,privacy:'Discoverable',about:'Saturday morning social doubles and a Tuesday night comp. Four courts, levels 2.5 to 4.5.',organiser:'Mia'},
-  {name:'Burleigh Sunrise Tennis',img:'g8',sport:'tennis',members:23,next:'Tue 5:45am',member:false,privacy:'Discoverable',about:'Early hits before work, Tuesday and Thursday. Done by 7am so you make the office.',organiser:'Raf'},
+  {name:'Burleigh Sunrise Tennis',community:'gcrs',img:'g8',sport:'tennis',members:23,next:'Tue 5:45am',member:false,privacy:'Discoverable',about:'Early hits before work, Tuesday and Thursday. Done by 7am so you make the office.',organiser:'Sam'},
   {name:'Coolangatta Morning Hit',img:'g1',sport:'tennis',members:18,next:'Mon 6:00am',member:false,privacy:'Discoverable',about:'Relaxed singles and doubles down the south end. Good for anyone getting back into it.',organiser:'Jess'},
   {name:'Varsity Lakes Padel',img:'g10',sport:'padel',members:16,next:'Tue 7:00pm',member:false,privacy:'Discoverable',about:'Two courts booked every Tuesday and Sunday. Mostly improvers, happy to teach the walls.',organiser:'Theo'},
-  {name:'Nobby Beach Pickleball',img:'g3',sport:'pickleball',members:27,next:'Wed 9:30am',member:false,privacy:'Discoverable',about:'Midweek morning social pickleball. Spare paddles in the bag, first session is free.',organiser:'Nina'},
-  {name:'Palm Beach Pickleball Social',img:'g9',sport:'pickleball',members:19,next:'Sat 8:00am',member:false,privacy:'Discoverable',about:'Weekend round robin at the Palm Beach courts. Beginners play on court three.',organiser:'Oli'},
+  {name:'Nobby Beach Pickleball',community:'sgcp',img:'g3',sport:'pickleball',members:27,next:'Wed 9:30am',member:false,privacy:'Discoverable',about:'Midweek morning social pickleball. Spare paddles in the bag, first session is free.',organiser:'Nina'},
+  {name:'Palm Beach Pickleball Social',community:'sgcp',img:'g9',sport:'pickleball',members:19,next:'Sat 8:00am',member:false,privacy:'Discoverable',about:'Weekend round robin at the Palm Beach courts. Beginners play on court three.',organiser:'Nina'},
   {name:'Currumbin Valley Badminton',img:'g7',sport:'badminton',members:12,next:'Thu 7:30pm',member:false,privacy:'Discoverable',about:'Small Thursday night crew in the hall. Shuttles provided, bring your own racket.',organiser:'Fern'},
   {name:'Southport Shuttlers',img:'g14',sport:'badminton',members:14,next:'Mon 7:00pm',member:false,privacy:'Discoverable',about:'Monday and Wednesday nights, two courts. Intermediate and up, we play a lot of doubles.',organiser:'Ana'},
   {name:'Surfers Social Basketball',img:'g4',sport:'basketball',members:35,next:'Fri 6:30pm',member:false,privacy:'Discoverable',about:'Friday night run under lights. Teams picked on the night, everyone gets court time.',organiser:'Hugo'},
@@ -3550,7 +3718,9 @@ const levelOpts=()=>[['All levels','All levels'],['2.0 to 3.0','Beginner to Amat
    Before this existed organisers smuggled it into the title ("Sat social doubles"),
    where nothing could filter on it. Defaults to social: the product is for social
    sport, so that is the honest majority case, and competitive games say so. */
+/* Mixed is the neutral middle and the default for new games (Joseph, 5 Dec 2026). */
 const VIBES=[['social','Social','Relaxed. Rallies over results, partners rotate.'],
+             ['mixed','Mixed','A bit of both. Friendly, but people play properly.'],
              ['comp','Competitive','Played to win. Expect a real contest.']];
 const vibeName=v=>(VIBES.find(x=>x[0]===v)||[])[1]||'';
 const vibeDesc=v=>(VIBES.find(x=>x[0]===v)||[])[2]||'';
@@ -3569,7 +3739,7 @@ const GSORTS={next:(a,b)=>gNextKey(a)-gNextKey(b),az:(a,b)=>a.name.localeCompare
 const passFilt=g=>(!filt.spots||g.in.length<g.cap)&&(!filt.free||payOf(g).mode==='free')&&(!filt.beg||(b=>!b||b[0]<=2)(bandOf(g)))&&(!filt.one||!!g.one)&&(!filt.grp||!g.one)&&vibePass(g);
 /* Picking both chips, or neither, means no vibe preference rather than no results. */
 function vibePass(g){if(filt.vsocial===filt.vcomp)return true;
-  return vibeOf(g)===(filt.vsocial?'social':'comp');}
+  return vibeOf(g)==='mixed'||vibeOf(g)===(filt.vsocial?'social':'comp');}
 let nextId=100;
 const PAY={1:{mode:'split',amt:60},2:{mode:'fixed',amt:15},3:{mode:'venue',amt:8,pending:['Priya','Ava']},4:{mode:'free'},5:{mode:'venue',amt:6,pending:['Jo']},6:{mode:'free'},7:{mode:'fixed',amt:12},
   8:{mode:'split',amt:40},9:{mode:'fixed',amt:6},10:{mode:'split',amt:120},11:{mode:'free'},12:{mode:'free'},13:{mode:'venue',amt:5,pending:[]},14:{mode:'fixed',amt:14},15:{mode:'split',amt:64}};
@@ -3698,7 +3868,9 @@ const EIX={
 const EI={search:'<svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>',cal:'<svg class="i" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg>',users:'<svg class="i" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>'};
 /* toast(message, kind): kind 'warn' is the red version with a cross, for leaving steps such as dropping out. */
 function toast(m,kind){const t=document.getElementById('toast');t.classList.toggle('warn',kind==='warn');t.innerHTML='<span class="ticon"><svg class="i sm" viewBox="0 0 24 24">'+(kind==='warn'?'<path d="M18 6 6 18M6 6l12 12"/>':'<path d="M20 6 9 17l-5-5"/>')+'</svg></span><span></span>';t.lastChild.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2600);}
-function spotsText(g){const left=g.cap-g.in.length-(g.offered?1:0);return g.cancelled?'Cancelled':left>0?`${left} spot${left>1?'s':''} left`:`Full · ${g.wait.length} waiting`;}
+function toastUndo(m,undo){toast(m);const t=document.getElementById('toast');const b=document.createElement('button');b.type='button';b.className='tundo';b.textContent='Undo';
+  b.onclick=()=>{t.classList.remove('show');undo();};t.appendChild(b);clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),5000);}
+function spotsText(g){const left=g.cap-g.in.length-(g.offered?1:0);return g.cancelled?'Cancelled':left>0?`${left} spot${left>1?'s':''} left`:g.wait.length?`Full · ${g.wait.length} waiting`:'Full';}
 const TICK='<svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
 /* Same class as the tick so it inherits the ring's stroke and sizing rules. */
 const TIMER='<svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2h4"/><path d="M12 14v-3.5"/><circle cx="12" cy="14" r="7.5"/></svg>';
@@ -3715,7 +3887,7 @@ function myTag(g){
 function rulesList(items){return `<ul class="rules">${items.map(r=>`<li><svg class="i sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>${esc(r)}</span></li>`).join('')}</ul>`;}
 function goodToKnow(g){const grp=groups.find(x=>x.name===g.group);const gr=(grp&&grp.rules)||[];const notes=g.notes||NOTES[g.id]||[];
   if(!gr.length&&!notes.length)return '';
-  return `${gr.length?`<h2 class="sec">Game rules</h2>${rulesList(gr)}`:''}${notes.length?`<details class="grules gtk"${g.notes?' open':''}><summary>Good to know <span style="font-weight:400;color:var(--text-secondary)">${notes.length} note${notes.length===1?'':'s'} for this game</span></summary>${rulesList(notes)}</details>`:''}`;}
+  return `${gr.length?`<h2 class="dsec">Things to know</h2>${rulesList(gr)}`:''}${notes.length?`<details class="grules gtk"${g.notes?' open':''}><summary>Good to know <span style="font-weight:400;color:var(--text-secondary)">${notes.length} note${notes.length===1?'':'s'} for this game</span></summary>${rulesList(notes)}</details>`:''}`;}
 function cardStatus(g){if(isSched(g))return 'Invite '+sendShort(g);
   const t=myTag(g), h=isHost(g)?HOSTING_TAG:'';
   if(h&&t)return h+t; if(t)return t; if(h)return h;
@@ -3743,9 +3915,9 @@ function monthCal(el,sel,onPick,maxOff=90){
 
 /* Card entry. In production this is Stripe's Payment Element: card details go straight to Stripe and never touch our servers's servers. */
 function cardFields(save){return `<div class="cardform">
-  <label class="field"><span>Card number</span><input name="ccnum" inputmode="numeric" autocomplete="cc-number" placeholder="1234 1234 1234 1234" maxlength="19"></label>
-  <div class="row2"><label class="field" style="flex:1"><span>Expiry</span><input name="ccexp" inputmode="numeric" autocomplete="cc-exp" placeholder="MM/YY" maxlength="5"></label>
-  <label class="field" style="flex:1"><span>CVC</span><input name="cccvc" inputmode="numeric" autocomplete="cc-csc" placeholder="123" maxlength="4"></label></div>
+  <label class="field req"><span>Card number</span><input name="ccnum" aria-required="true" inputmode="numeric" autocomplete="cc-number" placeholder="1234 1234 1234 1234" maxlength="19"></label>
+  <div class="row2"><label class="field req" style="flex:1"><span>Expiry</span><input name="ccexp" aria-required="true" inputmode="numeric" autocomplete="cc-exp" placeholder="MM/YY" maxlength="5"></label>
+  <label class="field req" style="flex:1"><span>CVC</span><input name="cccvc" aria-required="true" inputmode="numeric" autocomplete="cc-csc" placeholder="123" maxlength="4"></label></div><p class="reqnote"><b>*</b> Required</p>
   ${save?`<label class="checkrow"><input type="checkbox" name="ccsave" checked> Save this card for next time</label>`:''}
   <p class="fhint secure"><svg class="i sm" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Secured by Stripe. ${BRAND} never sees your full card number.</p></div>`;}
 function cardFormat(root){const n=root.querySelector('[name=ccnum]'),x=root.querySelector('[name=ccexp]');
@@ -3896,6 +4068,7 @@ function openWx(g){const w=wxOf(g);if(!w)return;const v=venueOf(g),hrs=wxHours(g
     <div class="list"><div class="row" style="cursor:default"><div class="main"><b>Chance of rain</b></div><span${w[2]>=50?' style="color:var(--alert);font-weight:700"':''}>${w[2]}%</span></div><div class="row" style="cursor:default"><div class="main"><b>Wind</b></div><span>${wind} km/h</span></div><div class="row" style="cursor:default"><div class="main"><b>UV index</b></div><span>${uv}${uv>=8?' · very high':uv>=3?' · moderate':' · low'}</span></div></div>
     <p class="hint" style="margin:12px 0 0">For the game's start time at this venue. Updated hourly.</p>`;
   document.getElementById('shareBg').classList.remove('hidden');document.getElementById('sharePop').classList.remove('hidden');document.getElementById('shareClose').focus({preventScroll:true});}
+document.addEventListener('click',e=>{if(e.target.closest('[data-hosttodo]')){e.stopPropagation();stack=[];goTab('notifications');const n=document.querySelector('#nTabs [data-nf="all"]');if(n&&n.getAttribute('aria-selected')!=='true')n.click();const sc=document.getElementById('tab-notifications');if(sc)sc.scrollTop=0;}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-wx]');if(b){e.stopPropagation();const g=games.find(x=>x.id===+b.dataset.wx);if(g){shareOpener=b;openWx(g);}}});
 function renderHero(){
   const next=games.filter(g=>g.mine==='in'&&!g.cancelled&&!isPast(g)).sort((a,b)=>a.day-b.day)[0];
@@ -4077,7 +4250,7 @@ const gPass=g=>(gSport==='all'||g.sport===gSport)&&(gfilt.role==='any'||g.role==
 function gEmpty(){return emptyState(EI.search,'No groups found','Try another sport or search, or clear your filters.','<button class="btn btn-secondary btn-md" id="gClear">Clear search and filters</button>');}
 const unreadOf=g=>myChatKeys(g.name).reduce((a,k)=>a+(chats[k].unread||0),0);
 const ucountHTML=u=>u?`<span class="ucount" aria-label="${u} unread message${u>1?'s':''}">${u}</span>`:'';
-const myGroupRow=g=>`<button class="row" data-group="${esc(g.name)}"><div class="gthumb">${pic(g)}</div><div class="main"><b>${esc(g.name)}</b><span>${label(g.sport)} · ${g.role}</span><span class="rnext">Next ${g.next}</span></div>${ucountHTML(unreadOf(g))}<svg class="i sm rowchev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>`;
+const myGroupRow=g=>`<button class="row" data-group="${esc(g.name)}"${runsGroup(g)?' data-run="1"':''}><div class="gthumb">${pic(g)}</div><div class="main"><b>${esc(g.name)}</b><span>${label(g.sport)} · ${g.role}</span><span class="rnext">Next ${g.next}</span></div>${ucountHTML(unreadOf(g))}<svg class="i sm rowchev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>`;
 /* Your groups, with each community as one row that opens to show its groups. A community
    sits where its first group would sort. While a search or filter is on, communities with
    a match open by themselves so the match is never hidden. */
@@ -4089,24 +4262,140 @@ function myGroupsHTML(list){
     if(seen.has(c.id))return;seen.add(c.id);
     const gs=list.filter(x=>x.community===c.id),open=filtering||openComm.has(c.id);
     const u=gs.reduce((a,x)=>a+unreadOf(x),0),sports=[...new Set(gs.map(x=>label(x.sport)))].join(', ');
-    const all=groups.filter(x=>x.member&&x.community===c.id).length;
-    out.push(`<div class="comm${open?' open':''}" data-comm="${c.id}">
+    const all=commGroups(c).length,mine=c.owner==='You',ed=mine&&editComm===c.id;
+    /* Edit mode (iOS style): dashed rows, a red minus to arm, then "Take out". */
+    const erow=g=>{let h=myGroupRow(g).replace('<button class="row"','<div class="row erowin"').replace(' data-run="1"','').replace(' data-group="',' data-egroup="');const k=h.lastIndexOf('</button>');h=h.slice(0,k)+'</div>'+h.slice(k+9);
+      return `<div class="erow" data-erow="${esc(g.name)}"><button type="button" class="eminus" data-earm="${esc(g.name)}" aria-label="Take ${esc(g.name)} out of ${esc(c.name)}" aria-expanded="false"><span></span></button>${h}<button type="button" class="etake" data-takeout="${esc(g.name)}" tabindex="-1">Take out</button></div>`;};
+    const rows=ed?gs.map(erow):gs.map(myGroupRow);
+    if(rows.length)rows[rows.length-1]=rows[rows.length-1].replace('class="row"','class="row lastg"');
+    out.push(`<div class="comm${open||ed?' open':''}${mine?' mine':''}${ed?' editing':''}" data-comm="${c.id}">
       <button class="row commhead" type="button" aria-expanded="${open}" aria-controls="cb-${c.id}" data-commtoggle="${c.id}">
         <div class="commstack" aria-hidden="true">${gs.slice(0,3).map(x=>`<div class="gthumb">${pic(x)}</div>`).join('')}</div>
-        <div class="main"><b>${esc(c.name)}</b><span>Community · ${all} group${all===1?'':'s'}</span><span class="rnext">${esc(sports)}</span></div>
-        ${open?'':ucountHTML(u)}
+        <div class="main"><b>${esc(c.name)}</b><span>Community · ${all} group${all===1?'':'s'}${c.owner==='You'?' · You run it':''}</span><span class="rnext">${esc(sports)}</span></div>
+        ${open||ed?'':ucountHTML(u)}
         <svg class="i sm commchev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-      </button>
-      <div class="commbody" id="cb-${c.id}" role="group" aria-label="Groups in ${esc(c.name)}"><div class="commin">${gs.map(myGroupRow).join('')}</div></div>
+      </button>${ed?`<button type="button" class="commdone" data-commdone>Done</button>`:mine?`<button type="button" class="commkebab" data-commmenu="${c.id}" aria-label="Options for ${esc(c.name)}" aria-haspopup="dialog"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></button>`:''}
+      <div class="commbody" id="cb-${c.id}" role="group" aria-label="Groups in ${esc(c.name)}"><div class="commin">${ed?'<p class="ehint">Tap <span class="eminus-mini" aria-hidden="true"></span> to take a group out. It keeps its members, games and chat.</p>':''}${rows.join('')}${ed?`<button type="button" class="eadd" data-eadd="${c.id}"><span class="eplus" aria-hidden="true"></span>Add groups</button>`:''}<button type="button" class="commlink${ed?' hidden':''}" data-commview="${c.id}">${all>gs.length?`See all ${all} groups`:'About this community'}<svg class="i sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div></div>
     </div>`);
   });
   return out.join('');
 }
+
+/* ===== Communities: host prompt, Discover rows, and the views to create and manage them ===== */
+const STACK_I='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="13" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-3"/></svg>';
+function commRow(c){const gs=commGroups(c),sports=[...new Set(gs.map(x=>label(x.sport)))].join(', ');
+  return `<button class="row commhead" type="button" data-commview="${c.id}"><div class="commstack" aria-hidden="true">${gs.slice(0,3).map(x=>`<div class="gthumb">${pic(x)}</div>`).join('')}</div>
+    <div class="main"><b>${esc(c.name)}</b><span>${gs.length} group${gs.length===1?'':'s'} · Run by ${c.owner==='You'?'you':esc(c.owner)}</span><span class="rnext">${esc(sports)}</span></div>
+    <svg class="i sm rowchev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>`;}
+/* Separate a group from its community. If it was the last group, the community goes too.
+   Undo puts everything back. */
+function takeOut(g){const c=COMMUNITIES.find(x=>x.id===g.community);if(!c)return;delete g.community;
+  const last=!commGroups(c).length,at=COMMUNITIES.indexOf(c);if(last){COMMUNITIES.splice(at,1);openComm.delete(c.id);if(editComm===c.id)editComm=null;}
+  renderGroups();if(stack.length&&stack.at(-1).type==='community')route();
+  toastUndo(last?`${g.name} taken out. ${c.name} had no groups left, so it's gone.`:`${g.name} taken out of ${c.name}.`,()=>{
+    if(last&&!COMMUNITIES.includes(c))COMMUNITIES.splice(at,0,c);g.community=c.id;openComm.add(c.id);renderGroups();if(stack.length&&stack.at(-1).type==='community')route();});}
+function renderCommExtras(){
+  const free=myRun().filter(g=>!g.community);
+  const pr=document.getElementById('commPrompt');
+  if(pr)pr.innerHTML=(!commPromptOff&&!gQuery&&free.length>=2)?`<div class="commprompt" role="region" aria-label="Group your groups">
+    <span class="cpico">${STACK_I}</span><div style="flex:1;min-width:0"><b>You run ${free.length} groups</b>
+    <p>Put them under one community, so players can find all your groups in one place.</p>
+    <div class="cpbtns"><button type="button" class="btn btn-primary btn-sm" data-newcomm>Create a community</button><button type="button" class="btn btn-ghost btn-sm" id="cpOff">Not now</button></div></div></div>`:'';
+  const cd=document.getElementById('commDisc');if(!cd)return;
+  const show=COMMUNITIES.filter(c=>{const gs=commGroups(c);if(!gs.length)return false;
+    const q=!gQuery||(c.name+' '+(c.about||'')).toLowerCase().includes(gQuery);
+    return (q&&(gSport==='all'||gs.some(g=>g.sport===gSport)))||gs.some(g=>!g.member&&gPass(g));});
+  cd.innerHTML=show.length?`<h2 class="sec lbl">Communities</h2><div class="list">${show.map(commRow).join('')}</div>`:'';
+}
+document.addEventListener('click',e=>{
+  if(e.target.closest('#cpOff')){commPromptOff=true;renderCommExtras();toast('Got it. You can make a community any time from the + button.');return;}
+  const nc=e.target.closest('[data-newcomm]');if(nc){push({type:'newcomm',pre:nc.dataset.newcomm?[nc.dataset.newcomm]:[]});return;}
+  const ea=e.target.closest('[data-earm]');if(ea){const r=ea.closest('.erow'),on=!r.classList.contains('armed');
+    document.querySelectorAll('.erow.armed').forEach(x=>{x.classList.remove('armed');x.querySelector('.eminus').setAttribute('aria-expanded','false');x.querySelector('.etake').tabIndex=-1;});
+    if(on){r.classList.add('armed');ea.setAttribute('aria-expanded','true');const t=r.querySelector('.etake');t.tabIndex=0;t.focus({preventScroll:true});}return;}
+  if(e.target.closest('.erowin'))return;
+  if(e.target.closest('[data-commdone]')){const id=editComm;editComm=null;renderGroups();document.querySelector(`[data-commmenu="${id}"]`)?.focus({preventScroll:true});return;}
+  const eadd=e.target.closest('[data-eadd]');if(eadd){push({type:'newcomm',id:eadd.dataset.eadd});return;}
+  const km=e.target.closest('[data-commmenu]');if(km){openCommMenu(km.dataset.commmenu,km);return;}
+  const to=e.target.closest('[data-takeout]');if(to){const g=groups.find(x=>x.name===to.dataset.takeout);if(g)takeOut(g);return;}
+  const cv=e.target.closest('[data-commview]');if(cv){push({type:'community',id:cv.dataset.commview});return;}
+});
+/* Community options (⋯ on a community you run), like an iOS action sheet. */
+function openCommMenu(id,from){const c=COMMUNITIES.find(x=>x.id===id);if(!c)return;shareOpener=from||document.activeElement;
+  const opt=(k,t,icon,cls)=>`<button type="button" class="sheetopt${cls?' '+cls:''}" data-cmm="${k}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true">${icon}</svg>${t}</button>`;
+  document.getElementById('shareTitle').textContent=c.name;
+  document.getElementById('shareBody').innerHTML=
+    opt('edit','Edit groups','<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>')+
+    opt('add','Add groups','<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>')+
+    opt('details','Name and about','<path d="M4 6h16M4 12h10M4 18h7"/>')+
+    opt('view','View community page','<circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/>');
+  document.querySelectorAll('#shareBody [data-cmm]').forEach(b=>b.onclick=()=>{const k=b.dataset.cmm;closeShare();
+    if(k==='edit'){editComm=id;openComm.add(id);setTimeout(()=>{renderGroups();const el=document.querySelector(`.comm[data-comm="${id}"]`);el&&el.scrollIntoView({block:'nearest',behavior:'smooth'});el&&el.querySelector('.eminus')?.focus({preventScroll:true});},260);return;}
+    setTimeout(()=>push(k==='view'?{type:'community',id}:{type:'newcomm',id}),280);});
+  document.getElementById('shareBg').classList.remove('hidden');document.getElementById('sharePop').classList.remove('hidden');
+  document.getElementById('shareClose').focus({preventScroll:true});}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&editComm&&document.getElementById('sharePop').classList.contains('hidden')){const id=editComm;editComm=null;renderGroups();document.querySelector(`[data-commmenu="${id}"]`)?.focus();}});
+/* The + on Groups: hosts choose a group or a community; everyone else goes straight to a new group. */
+function openCreateMenu(){
+  shareOpener=document.activeElement;
+  const opt=(k,t,sub,icon)=>`<button type="button" class="sheetopt" data-cm2="${k}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true">${icon}</svg><span style="display:flex;flex-direction:column;align-items:flex-start;text-align:left"><span>${t}</span><small style="font-weight:400;color:var(--text-tertiary)">${sub}</small></span></button>`;
+  document.getElementById('shareTitle').textContent='Create';
+  document.getElementById('shareBody').innerHTML=
+    opt('group','New group','A place for one crew and its games','<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/>')+
+    opt('comm','New community','Bring groups you run together under one name','<rect x="3" y="7" width="13" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-3"/>');
+  document.querySelectorAll('#shareBody [data-cm2]').forEach(b=>b.onclick=()=>{const k=b.dataset.cm2;closeShare();
+    setTimeout(()=>push(k==='comm'?{type:'newcomm',pre:[]}:{type:'create-group'}),280);});
+  document.getElementById('shareBg').classList.remove('hidden');document.getElementById('sharePop').classList.remove('hidden');
+  document.getElementById('shareClose').focus({preventScroll:true});
+}
+/* Drag one of your groups onto another (or onto your own community) to group them.
+   Long-press 450ms to pick up; moving first is a scroll, so nothing is taken. */
+(function(){let t=null,src=null,ghost=null,over=null,sx=0,sy=0,dragging=false,swallow=false,py=0,raf=0,px=0;
+  /* Near the top or bottom edge the list scrolls by itself, so a group further down can be reached. */
+  const edge=()=>{raf=0;if(!dragging)return;const sc=document.getElementById('tab-groups'),r=sc.getBoundingClientRect();
+    const nav=document.querySelector('nav.tabs'),bot=nav?Math.min(r.bottom,nav.getBoundingClientRect().top):r.bottom;
+    const head=document.querySelector('#tab-groups .homesticky,#tab-groups #gCtl');const top=head?head.getBoundingClientRect().bottom:r.top;
+    let d=0;if(over&&over.id==='dropOut')d=0;else if(py>bot-70)d=Math.min(14,(py-(bot-70))/4+3);else if(py<top+50)d=-Math.min(14,((top+50)-py)/4+3);
+    if(d){sc.scrollTop+=d;const tg=targetAt(px,py);if(tg!==over){if(over)over.classList.remove('dropok');over=tg;if(over)over.classList.add('dropok');}raf=requestAnimationFrame(edge);}};
+  const list=()=>document.getElementById('groupList');
+  const targetAt=(x,y)=>{const el=document.elementFromPoint(x,y);if(!el)return null;
+    if(el.closest('#dropOut'))return document.getElementById('dropOut');
+    const r=el.closest('#groupList .row[data-run]:not(.dragsrc)');if(r&&r!==src)return r;
+    const h=el.closest('#groupList .comm');if(h){const c=COMMUNITIES.find(x=>x.id===h.dataset.comm);if(c&&c.owner==='You')return h.querySelector('.commhead');}return null;};
+  const end=()=>{clearTimeout(t);t=null;if(ghost)ghost.remove();ghost=null;document.getElementById('dropOut')?.remove();if(src)src.classList.remove('dragsrc');
+    document.querySelectorAll('#groupList .dropok').forEach(x=>x.classList.remove('dropok'));src=null;over=null;dragging=false;};
+  document.addEventListener('pointerdown',e=>{const r=e.target.closest('#groupList .row[data-run]');if(!r||e.button>0)return;
+    sx=e.clientX;sy=e.clientY;src=r;t=setTimeout(()=>{dragging=true;swallow=true;r.classList.add('dragsrc');
+      if(navigator.vibrate)try{navigator.vibrate(10)}catch(_){}
+      ghost=document.createElement('div');ghost.className='dragghost';ghost.innerHTML=r.querySelector('.gthumb').outerHTML+'<span>Drop on another of your groups</span>';
+      ghost.style.left=sx+'px';ghost.style.top=sy+'px';document.body.appendChild(ghost);
+      const inC=r.closest('.comm'),cc=inC&&COMMUNITIES.find(x=>x.id===inC.dataset.comm);
+      if(cc&&cc.owner==='You'){const z=document.createElement('div');z.id='dropOut';z.className='dropout';z.textContent=`Drop here to take it out of ${cc.name}`;
+        const hd=document.querySelector('#tab-groups #gCtl');z.style.top=((hd?hd.getBoundingClientRect().bottom:120)+8)+'px';document.body.appendChild(z);}},450);});
+  document.addEventListener('pointermove',e=>{if(!src)return;
+    if(!dragging){if(Math.hypot(e.clientX-sx,e.clientY-sy)>8){clearTimeout(t);t=null;src=null;}return;}
+    ghost.style.left=e.clientX+'px';ghost.style.top=e.clientY+'px';px=e.clientX;py=e.clientY;if(!raf)raf=requestAnimationFrame(edge);
+    const tg=targetAt(e.clientX,e.clientY);if(tg!==over){if(over)over.classList.remove('dropok');over=tg;if(over)over.classList.add('dropok');}});
+  document.addEventListener('touchmove',e=>{if(dragging)e.preventDefault();},{passive:false});
+  document.addEventListener('pointerup',e=>{if(!src){return;}
+    if(dragging&&over&&over.id==='dropOut'){const g=groups.find(x=>x.name===src.dataset.group);end();if(g)takeOut(g);return;}
+    if(dragging&&over){const a=src.dataset.group;
+      if(over.classList.contains('commhead')){const id=over.closest('.comm').dataset.comm,c=COMMUNITIES.find(x=>x.id===id),g=groups.find(x=>x.name===a);
+        end();g.community=id;openComm.add(id);renderGroups();toast(`${g.name} is now in ${c.name}.`);return;}
+      const b=over.dataset.group;end();push({type:'newcomm',pre:[a,b]});return;}
+    end();});
+  document.addEventListener('pointercancel',end);
+  document.addEventListener('contextmenu',e=>{if(dragging||src&&t)e.preventDefault();});
+  document.addEventListener('click',e=>{if(swallow){swallow=false;e.stopPropagation();e.preventDefault();}},true);
+  /* A drag that ends without a click (touch) must not eat the next real tap. */
+  document.addEventListener('pointerdown',()=>{if(swallow&&!dragging)setTimeout(()=>{if(!dragging)swallow=false;},0);},true);
+})();
 function renderGroups(){
   document.getElementById('groupRow').innerHTML=groups.filter(g=>g.member).map(g=>`<button class="gcard" data-group="${esc(g.name)}"><div class="gph">${ico(g.sport)}${pic(g)}</div><div class="gtxt"><b>${g.name}</b><span>Next: ${g.next}</span></div></button>`).join('');
   const mine=groups.filter(g=>g.member&&gPass(g)).sort(GSORTS[gSortBy]),disc=groups.filter(g=>!g.member&&gPass(g)).sort(GSORTS[gSortBy]);
   document.getElementById('groupList').innerHTML=!groups.some(g=>g.member)?emptyState(EI.users,'No groups yet','Groups you join will show up here.','<button class="btn btn-secondary btn-md" data-pane-go="g-disc">Discover groups</button>'):mine.length?myGroupsHTML(mine):gEmpty();
   document.getElementById('groupDisc').innerHTML=disc.length?disc.map(g=>`<button class="row" data-group="${esc(g.name)}"><div class="gthumb">${pic(g)}</div><div class="main"><b>${g.name}</b><span>${label(g.sport)} · ${mem(g.members)}</span><span class="rnext">Next ${g.next}</span></div><svg class="i chev" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>`).join(''):gEmpty();
+  renderCommExtras();
   const have=['all',...SPORTS.filter(x=>x!=='all'&&groups.some(g=>g.sport===x))];
   document.getElementById('gSports').innerHTML=have.map(x=>`<button class="cat" data-gs="${x}" aria-pressed="${x===gSport}"><span class="ci">${ico(x,'i sm')}</span>${x==='all'?'All groups':label(x)}</button>`).join('');
   const n=Object.values(gfilt).filter(v=>v!=='any').length,bd=document.getElementById('gfiltBadge');bd.textContent=n;bd.classList.toggle('hidden',!n);
@@ -4322,6 +4611,17 @@ setInterval(()=>document.querySelectorAll('[data-cd]').forEach(el=>{
   if(h>1 && el._t && (Date.now()-el._t)<30000) return;
   const t=cdText(h); if(t!==el.textContent){el.textContent=t;} el._t=Date.now();
 }),1000);
+/* Game page, Airbnb-style (Joseph, 4 Dec 2026): icon, dark title line, one grey line. */
+const DI=Object.fromEntries(Object.entries({clock:'<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',pin:'<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',level:'<path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/>',card:'<rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/>',check:'<path d="M20 6 9 17l-5-5"/>'}).map(([k,v])=>[k,`<svg class="i di" viewBox="0 0 24 24" aria-hidden="true">${v}</svg>`]));
+const STREET_NO={'Burleigh Heads':'27','Robina':'19','Southport':'12','Nerang':'8','Palm Beach':'44','Miami':'3','Broadbeach':'101','Mermaid Beach':'15'};
+/* Street, suburb and postcode, without the state: everyone here is in Queensland. */
+function addrText(g){const st=venueOf(g).street;if(g.venueOpen)return st;const m=st.match(/^(.*), (.*) [A-Z]{2,3} (\d{4})$/);if(!m)return st.replace(/ QLD\b/,'');const no=STREET_NO[g.venue];return `${no?no+' ':''}${m[1]}, ${m[2]} ${m[3]}`;}
+const durText=g=>{const h=(g.dur||90)/60;return h===1?'1 hour':`${h} hours`;};
+function priceParts(g){const p=payOf(g);
+  if(p.mode==='free')return ['Free','Nothing to pay'];
+  if(p.mode==='venue')return [`${money(p.amt)} per player`,`Paid to the organiser by bank transfer${(p.paid||[]).includes('You')?'':'. Your spot is held until they confirm it'}`];
+  if(p.mode==='split')return [`${money(dueOf(g))} each`,`${money(p.amt)} court hire split ${g.cap} ways, paid when you join`];
+  return [`${money(p.amt)} per player`,'Paid when you join'];}
 function renderDetail(){
   const g=current; if(!g) return;
   document.querySelector('#screen-game .detail-head .title').textContent=g.title;
@@ -4330,37 +4630,45 @@ function renderDetail(){
   const top=ranked.slice(0,PEOPLE_MAX).map(n=>person(n,'in',n===org)).join('');
   const bcls='b-'+(g.sport in {tennis:1,padel:1,pickleball:1,basketball:1}?g.sport:'default');
   document.getElementById('detail').innerHTML=`
-    <div class="dbanner hero-bleed ${bcls}">${ico(g.sport)}${picCar(g)}<span class="btags">${(w=>w?`<button type="button" class="tag wxtag${w[2]>=50?' wet':''}" data-wx="${g.id}" aria-label="Forecast ${w[1]} degrees, ${w[0]}, ${w[2]} percent chance of rain. Show details">${wxIcon(w).replace('class="i"','class="i sm"')}${w[1]}°${w[2]>=50?' · '+w[2]+'% rain':''}${INFO_I}</button>`:'')(wxOf(g))}</span></div>
-    <h1 class="dtitle">${g.title}</h1>
+    <div class="dbanner hero-bleed ${bcls}">${ico(g.sport)}${picCar(g)}<span class="btags">${(w=>w?`<button type="button" class="tag wxtag${w[2]>=50?' wet':''}" data-wx="${g.id}" aria-label="${w[2]>=50?'Rain likely. ':''}Forecast ${w[1]} degrees, ${w[0]}, ${w[2]} percent chance of rain. Show details">${w[2]>=50?'<span class="wxwarn" aria-hidden="true">!</span>':''}${wxIcon(w).replace('class="i"','class="i sm"')}${w[1]}°${w[2]>=50?' · '+w[2]+'% rain':''}${INFO_I}</button>`:'')(wxOf(g))}</span></div>
+    <h1 class="dtitle">${esc(g.title)}</h1>
+    <p class="dsum">${label(g.sport)} · ${vibeName(vibeOf(g))}</p>
+    ${g.desc?`<p class="dbody dtop">${esc(g.desc)}</p>`:''}
+    <div class="dbar"><div class="bar gbar"><div style="width:${pct}%"></div></div><div class="bar-label"><span>${g.in.length} of ${g.cap} going</span><span>${spotsText(g)}</span></div></div>
     ${g.cancelled?`<div class="urgent-card" style="margin:8px 0 12px"><b>Cancelled${g.cancelReason?': '+esc(g.cancelReason):''}</b><br><span style="font-size:var(--text-sm)">Everyone who replied has been told${payOf(g).mode==='fixed'?' and card payments refunded':''}.</span></div>`:''}
     ${!notifOn&&!g.cancelled&&['in','wait','offered'].includes(g.mine)?`<div class="alertnudge"><span class="an-ic"><svg class="i" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span><span class="an-t"><b>${g.mine==='wait'?'Know the moment a spot opens':'Hear if this game changes'}</b><small>Alerts are off. We only send urgent ones about games you're in.</small><button class="btn btn-secondary btn-sm" id="alertOn">Turn on alerts</button></span></div>`:''}
     ${nightHTML(g)}
-    ${g.desc?`<p class="gdesc">${esc(g.desc)}</p>`:''}
     <div class="gprog">
-    <div class="bar gbar" style="background:var(--bg-tertiary)"><div style="width:${pct}%"></div></div>
-    <div class="bar-label"><span>${g.in.length} of ${g.cap} in</span><span>${spotsText(g)}</span></div>
     ${g.cancelled||g.in.length<g.cap?'':`<p class="rule">Full. ${payOf(g).mode==='fixed'?"Join the waitlist and you won't be charged unless you get a spot. If someone drops out you're added and charged automatically, and we tell you straight away.":`Join the waitlist. If someone drops out, the first person on the list gets the spot automatically and we tell you straight away${payOf(g).mode!=='free'?". You only pay once you're in":''}.`}</p>`}
     </div>
-    <div class="meta-row" data-field="time"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><b>${longDate(g)} · ${g.time}</b>${g.dur?' · '+(g.dur/60)+' hr':' · 1.5 hr'}${g.series?' · Weekly':''}</div>
-    <button type="button" class="meta-row venuebtn" data-field="venue" data-dir="${g.id}" aria-label="${esc(venueOf(g).name)}, ${esc(venueOf(g).street)}. Get directions"><svg class="i" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span><span class="vline">${esc(venueOf(g).name)}</span><small class="vstreet">${esc(venueOf(g).street)}</small>${g.venueNote?`<small class="vnote">${esc(g.venueNote)}</small>`:''}${g.venueOpen?'':'<small class="vdir">Get directions</small>'}</span></button>
-    <div class="meta-row" data-field="level"><svg class="i" viewBox="0 0 24 24"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>${bandText(g)}${g.format?' · '+g.format:''} · ${vibeName(vibeOf(g))}</div>
-    ${g.booked?`<div class="meta-row"><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Court ${g.booked.court} booked at ${g.booked.ven}</span></div>`:''}
-    <div class="meta-row" data-field="price"><svg class="i" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg><span>${priceText(g,true)}${g.mine==='in'&&payOf(g).mode!=='free'&&iPaid(g)&&!iPending(g)?' <span class="paidmark">'+TICK+'Paid</span>':''}${payOf(g).mode!=='free'?`<button type="button" class="infobtn" id="payInfo" aria-label="How payment and refunds work">${INFO_I}</button>`:''}</span></div>
-    ${iPending(g)&&!isHost(g)?`<div class="payself"><span>Waiting for the organiser to confirm your ${money(payOf(g).amt)} transfer. Your spot is held.</span></div>`:''}
-    ${isSched(g)?`<div class="schednote"><span class="badge-s new">Scheduled</span><p>The invite for this week goes out <b>${sendText(g)}</b>. Players can't see or reply to it until then.</p>${isHost(g)?'<button type="button" class="btn btn-secondary btn-sm" id="sendNow">Send invite now</button>':''}</div>`:''}
+    <div class="drule"></div>
     ${(()=>{const o=g.poster||(groups.find(x=>x.name===g.group)||{}).organiser||(invites.find(x=>x.group===g.group)||{}).from;const co=(g.hosts||[]).filter(h=>h.n!==o);
       if(o&&co.length){const yes=[o,...co.filter(h=>h.st==='yes').map(h=>h.n)],pend=co.filter(h=>h.st==='pending').map(h=>h.n);const nm=n=>n==='You'?'you':esc(n);
         const names=yes.length>1?yes.slice(0,-1).map(nm).join(', ')+' and '+nm(yes[yes.length-1]):nm(yes[0]);
         return `<div class="orgline cohost"><span class="avstack">${yes.map(n=>`<span class="avatar sm">${ini(n)}${face(n)}</span>`).join('')}</span><span class="orgtext"><span>Hosted by <b>${names.replace(/^you/,'You')}</b>${pend.length?`<small class="pendnote">${pend.map(esc).join(', ')} invited, waiting to confirm</small>`:''}</span><button class="link orggroup" data-group="${esc(g.group)}">${esc(g.group)}</button></span></div>`;}
       return o?`<div class="orgline${HOSTS[o]?' tappable':''}" ${HOSTS[o]?`data-view="host" data-host="${o}"`:''}><span class="avatar sm">${ini(o)}${face(o)}</span><span class="orgtext">${HOSTS[o]?`<button class="orgname" data-view="host" data-host="${o}">${g.one?'Posted':'Organised'} by <b>${o}</b></button>`:`<span>${o==='You'?(g.one?'You posted this game':'You organise this game'):`${g.one?'Posted':'Organised'} by <b>${o}</b>`}</span>`}<button class="link orggroup" data-group="${esc(g.group)}">${esc(g.group)}</button></span>${HOSTS[o]?`<button class="orgchev" data-view="host" data-host="${o}" aria-label="View ${o}'s profile">${chevron()}</button>`:''}</div>`:'';})()}
-    ${goodToKnow(g)}
-    <h2 class="sec">Who's playing ${seeAllBtn(g.in.length+g.wait.length,'seeAll')}</h2>
-    <div class="list">${top||emptyState(EI.users,'No one yet','Be the first to join this game.')}</div>
+    <div class="drule"></div>
+    <div class="irow" data-field="time">${DI.clock}<div class="it"><b>${longDate(g).replace(/ · /,', ')}, ${g.time}</b><span>${durText(g)}${g.series?' · Every week':''}</span></div></div>
+    <button type="button" class="irow venuebtn" data-field="venue" data-dir="${g.id}" aria-label="${esc(venueOf(g).name)}, ${esc(addrText(g))}. Open in Maps">${DI.pin}<div class="it"><b>${esc(venueOf(g).name)}</b><span>${esc(addrText(g))}</span></div>${chevron()}</button>
+    <div class="irow" data-field="level">${DI.level}<div class="it"><b>${bandText(g)}</b>${g.format?`<span>${esc(g.format)}</span>`:''}</div></div>
+    ${g.booked?`<div class="irow">${DI.check}<div class="it"><b>Court ${g.booked.court} booked</b><span>${esc(g.booked.ven)}</span></div></div>`:''}
+    <div class="irow" data-field="price">${DI.card}<div class="it"><b>${priceParts(g)[0]}${g.mine==='in'&&payOf(g).mode!=='free'&&iPaid(g)&&!iPending(g)?' <span class="paidmark">'+TICK+'Paid</span>':''}</b><span>${priceParts(g)[1]}</span></div>${payOf(g).mode!=='free'?`<button type="button" class="infobtn" id="payInfo" aria-label="How payment works for this game">${INFO_I}</button>`:''}</div>
+    ${iPending(g)&&!isHost(g)?`<div class="payself"><span>Waiting for the organiser to confirm your ${money(payOf(g).amt)} transfer. Your spot is held.</span></div>`:''}
+    ${isSched(g)?`<div class="schednote"><span class="badge-s new">Scheduled</span><p>The invite for this week goes out <b>${sendText(g)}</b>. Players can't see or reply to it until then.</p>${isHost(g)?'<button type="button" class="btn btn-secondary btn-sm" id="sendNow">Send invite now</button>':''}</div>`:''}
+    <div class="drule"></div>
+    <h2 class="dsec">Who's playing</h2>
+    ${g.in.length?`<div class="whorow"><span class="avstack lg">${ranked.slice(0,5).map(n=>`<span class="avatar">${ini(n)}${face(n)}</span>`).join('')}</span><div class="it"><b>${g.in.length} of ${g.cap} going</b><span>${spotsText(g)}${g.wait.length?' · '+g.wait.length+' waiting':''}</span></div></div>
+    <button type="button" class="btn-soft" id="seeAll">Show all players</button>`:emptyState(EI.users,'No one yet','Be the first to join this game.')}
     ${isHost(g)?`<div id="otPanel"></div>`:''}
     ${isHost(g)&&payOf(g).mode!=='free'?hostPayments(g):''}
     ${g.one||NO_TEAMS[g.sport]?'':isHost(g)?`<button class="btn btn-secondary btn-block" id="buildTeams" style="margin-top:12px">Build ${RACKET[g.sport]?"courts":"teams"} by level</button>`:`<details class="grules teamsdd" id="teamsDD"><summary>${RACKET[g.sport]?"Courts":"Teams"} by level <span>preview</span></summary><div id="teams"></div></details>`}
     ${isHost(g)?'<div id="teams"></div>':''}
-    <div class="list" style="margin-top:16px"><button class="row" data-view="venue"><div class="sicon"><svg class="i" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></div><div class="main"><b>Venue and booking</b><span>${esc(g.venue)} · courts, parking and directions</span></div>${chevron()}</button></div>`;
+    ${goodToKnow(g)?`<div class="drule"></div>${goodToKnow(g)}`:''}
+    <div class="drule"></div>
+    <h2 class="dsec">Where you'll play</h2>
+    <button type="button" class="dmap" data-view="venue" aria-label="${esc(venueOf(g).name)}: courts, parking and booking"><span class="dpin">${DI.pin}</span></button>
+    <p class="dplace"><b>${esc(venueOf(g).name)}</b><span>${esc(addrText(g))}</span></p>
+    <p class="dlinks"><button type="button" class="ulink" data-dir="${g.id}">Open in Maps</button><button type="button" class="ulink" data-view="venue">Courts, parking and booking</button></p>`;
   const bar=document.getElementById('rsvpBar');
   bar.classList.toggle('hidden',!!g.cancelled);
   updateMsgBadge();
@@ -4514,7 +4822,7 @@ function drawRsvp(g){
    /* dropFx fades #rAct out during the cancel transition. It is reused rather than
       rebuilt, so those inline styles would survive and hide the next action, which is
       exactly how the Join button went missing. Clear them on every draw. */
-   ra.style.opacity='';ra.style.pointerEvents='';ra.style.transition='';
+   if(!barSwap){ra.style.opacity='';ra.style.pointerEvents='';ra.style.transition='';}
    /* Coming out of the cancelled state the bar does not cut, it slides: the cancelled
       wording leaves to the left and the next state arrives from the right into the space
       it left. Only on that one transition, because everywhere else the bar is answering
@@ -4525,9 +4833,14 @@ function drawRsvp(g){
         glass, so fading it would show the player list sliding about behind the words,
         which is exactly what it used to do. It is held opaque, and apricot, until the
         cancelled wording has gone. */
-     const EASE='cubic-bezier(.32,.72,0,1)', OUT=220, GAP=90, IN=340;
+     const EASE='cubic-bezier(.32,.72,0,1)', OUT=260, GAP=120, IN=360;
      const bar=document.getElementById('rsvpBar');
-     bar.classList.add('swapping','dropping');
+     /* The bar goes plain white as the words begin to leave and stays white and empty
+        until the next state has arrived (Joseph, 5 Dec 2026). */
+     bar.classList.add('swapping','whiten');bar.style.transition='background-color 160ms linear';
+     /* The outgoing words keep their own styling (confirmed + dropping) until they have
+        gone; the new state's classes are applied in the empty beat below. */
+     bar._keep=true;
      /* The control that was just tapped keeps focus, and its focus ring then draws a
         box around wording that is on its way out. Hand focus back to the bar. */
      if(bar.contains(document.activeElement))try{document.activeElement.blur();}catch(e){}
@@ -4541,25 +4854,25 @@ function drawRsvp(g){
      /* The cancelled wording leaves to the left, the bar is briefly empty, then the new
         state arrives from the right: one direction of travel, so the eye follows the
         change rather than watching two states cross-fade in the same place. */
-     [ri,ra].forEach(el=>{el.style.transition=`transform ${OUT}ms ${EASE}, opacity ${OUT-70}ms linear`;
-       el.style.transform='translateX(-34px)';el.style.opacity='0';});
+     ra.style.transition='none';ra.style.opacity='0';ra.style.pointerEvents='none';
+     ri.style.transition=`transform ${OUT}ms ${EASE}, opacity ${OUT-60}ms linear`;
+     ri.style.transform='translateY(22px)';ri.style.opacity='0'; /* sinks down and out (Joseph, 5 Dec 2026) */
      setTimeout(()=>{
-       /* the colour changes while the bar is empty, so no word ever crossfades */
-       bar.classList.remove('dropping');
+       bar.classList.remove('dropping');bar.classList.toggle('confirmed',confirmed);bar.classList.toggle('pending',pending);bar._keep=false;
        ri.innerHTML=info;ra.innerHTML=act;
-       [ri,ra].forEach(el=>{el.style.transition='none';el.style.transform='translateX(32px)';});
+       [ri,ra].forEach(el=>{el.style.transition='none';el.style.transform='translateY(22px)';el.style.opacity='0';}); /* then rises up into place */
        /* measure what the new content actually needs, then ease to it */
        bar.style.height='auto';
        const h1=bar.getBoundingClientRect().height;
        bar.style.height=h0+'px';
        void bar.offsetHeight;
-       bar.style.transition=`height ${GAP+IN/2}ms ${EASE}`;
+       bar.style.transition=`height ${GAP+IN/2}ms ${EASE}, background-color 160ms linear`;
        bar.style.height=h1+'px';
        requestAnimationFrame(()=>{[ri,ra].forEach(el=>{
-         el.style.transition=`transform ${IN}ms ${EASE}, opacity ${IN-110}ms linear`;
-         el.style.transform='translateX(0)';el.style.opacity='1';});});
+         el.style.transition=`transform ${IN}ms ${EASE}, opacity ${IN-120}ms linear`;
+         el.style.transform='translateY(0)';el.style.opacity='1';el.style.pointerEvents='';});});
        setTimeout(()=>{[ri,ra].forEach(el=>{el.style.transition='';el.style.transform='';el.style.opacity='';});
-         bar.classList.remove('swapping');
+         bar.classList.remove('swapping','whiten');
          bar.style.height='';bar.style.overflow='';bar.style.transition='';},IN+70);
      },OUT+GAP);
    } else {
@@ -4567,8 +4880,8 @@ function drawRsvp(g){
      ri.innerHTML=info; ra.innerHTML=act;
    }}
   const rs=document.getElementById('rSub');rs.innerHTML=sub;rs.classList.toggle('hidden',!sub);
-  {const rb=document.getElementById('rsvpBar');rb.classList.toggle('confirmed',confirmed);
-   rb.classList.toggle('pending',pending);rb.classList.remove('dropping');}
+  {const rb=document.getElementById('rsvpBar');if(!rb._keep){rb.classList.toggle('confirmed',confirmed);
+   rb.classList.toggle('pending',pending);rb.classList.remove('dropping');}}
   rsvpFx(g);
   requestAnimationFrame(placeFab);
 }
@@ -4583,6 +4896,8 @@ function rsvpFx(g){
   if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   const kind=g.mine==='in'?'join':last.mine==='in'?'leave':g.mine==='wait'?'wait':'swap';
   const bar=document.getElementById('rsvpBar');
+  /* The drop-out swap does its own slide; a second animation on top made it jitter. */
+  if(bar.classList.contains('swapping'))return;
   bar.classList.remove('fx-join','fx-leave','fx-wait','fx-swap');void bar.offsetWidth;bar.classList.add('fx-'+kind);
   clearTimeout(rsvpFx.t);rsvpFx.t=setTimeout(()=>bar.classList.remove('fx-'+kind),1000);
   if(kind==='join')haptic('success');else haptic('tap');
@@ -4851,7 +5166,7 @@ function reply(v){
     const paidNow=(p.paid||[]).includes('You')&&p.mode!=='venue'&&!ownGame(g);
     const go=()=>{
       /* Before any state changes, while the confirmed ring is still on screen. */
-      if(v==='out'){dropFx();replyFx('out');}
+      if(v==='out'){dropFx();try{haptic('tap');}catch(e){}}
       leaveGame(g,'in');if(v==='maybe'){g.maybe.push('You');g.mine='maybe';toast('Changed to maybe. Your spot is released.','warn');}else if(!paidNow)toast(g.wait.length?"You've dropped out. Your spot went to the next person waiting.":"You've dropped out. Thanks for letting everyone know.",'warn');render();};
     if(paidNow){dropConfirm(g,go);return;}
     go();return;
@@ -4940,7 +5255,8 @@ function dropFx(){
     });
   },180);
   dropHold=Date.now()+DROP_MS; barSwap=true;
-  setTimeout(()=>{bar.classList.remove('dropping');bar.style.opacity='';bar.style.transition='';
+  setTimeout(()=>{if(barSwap||bar.classList.contains('swapping'))return;
+    bar.classList.remove('dropping');bar.style.opacity='';bar.style.transition='';
     if(act){act.style.opacity='';act.style.pointerEvents='';act.style.transition='';}
     if(ptxt){ptxt.style.opacity='';ptxt.style.transform='';ptxt.style.transition='';}
   },DROP_MS+220);
@@ -4978,7 +5294,7 @@ function orgTool(g,k){
   if(k==='msg'){panel.innerHTML=`<div class="otbox"><b>Message everyone who is In</b><p>Goes to ${g.in.length} player${g.in.length===1?'':'s'} as a game-thread message and a notification.</p><textarea id="otText" class="otta" placeholder="e.g. Courts 3 and 4 tonight, bring a light shirt">Courts 3 and 4 tonight. Bring a light and a dark shirt.</textarea><button class="btn btn-primary btn-block" id="otSend">Send</button></div>`;
     document.getElementById('otSend').onclick=()=>{const t=document.getElementById('otText').value.trim();if(!t)return;const c=ensureChat('game-'+g.id);c.msgs.push({who:'You',text:t});panel.innerHTML='';toast(`Sent to ${g.in.length} players.`);};return;}
   if(k==='nudge'){const nr=g.noreply||[];confirmBox(`Remind ${nr.length} ${nr.length===1?'person':'people'} who ${nr.length===1?"hasn't":"haven't"} replied?`,`${nr.join(', ')} ${nr.length===1?'gets':'get'} one notification: "${esc(g.title)} has ${Math.max(0,g.cap-g.in.length)} spot${g.cap-g.in.length===1?'':'s'} left. Are you in?"`,'Send reminder',()=>toast(`Reminder sent to ${nr.length} player${nr.length===1?'':'s'}.`));return;}
-  if(k==='guest'){panel.innerHTML=`<div class="otbox"><b>Add a guest</b><p>For someone who replied on WhatsApp or is not on ${BRAND} yet. They take a spot like anyone else.</p><label class="field"><span>Name</span><input id="gName" placeholder="e.g. Dave" autocomplete="off"></label>${payOf(g).mode!=='free'?`<div class="toggle" style="padding:0 0 12px"><span>They have paid you directly</span><button type="button" class="switch" role="switch" aria-checked="true" id="gPaid"></button></div>`:''}<button class="btn btn-primary btn-block" id="gAdd">Add to the game</button></div>`;
+  if(k==='guest'){panel.innerHTML=`<div class="otbox"><b>Add a guest</b><p>For someone who replied on WhatsApp or is not on ${BRAND} yet. They take a spot like anyone else.</p><label class="field req"><span>Name</span><input id="gName" placeholder="e.g. Dave" autocomplete="off" aria-required="true"></label>${payOf(g).mode!=='free'?`<div class="toggle" style="padding:0 0 12px"><span>They have paid you directly</span><button type="button" class="switch" role="switch" aria-checked="true" id="gPaid"></button></div>`:''}<button class="btn btn-primary btn-block" id="gAdd">Add to the game</button></div>`;
     document.getElementById('gAdd').onclick=()=>{const n=document.getElementById('gName').value.trim();if(!n)return;if(g.in.length<g.cap){g.in.push(n);const p=payOf(g);if(p.mode!=='free'){const pd=document.getElementById('gPaid').getAttribute('aria-checked')==='true';if(pd)p.paid=(p.paid||[]).concat(n);else p.pending=(p.pending||[]).concat(n);}toast(`${n} added. ${g.cap-g.in.length} spot${g.cap-g.in.length===1?'':'s'} left.`);}else{g.wait.push(n);toast(`Full. ${n} added to the waitlist.`);}renderDetail();};return;}
   if(k==='attend'){g.noshow=g.noshow||[];panel.innerHTML=`<div class="otbox"><b>Who turned up?</b><p>Tick anyone who did not show. This feeds show-up rates, which only organisers see.</p><div class="list">${g.in.map(n=>`<label class="row" style="cursor:pointer"><input type="checkbox" data-ns="${esc(n)}" ${g.noshow.includes(n)?'checked':''} style="width:20px;height:20px;accent-color:var(--alert)"><div class="avatar sm">${ini(n)}${face(n)}</div><div class="main"><b>${n==='You'?'You':n}</b><span>${g.noshow.includes(n)?'No show':'Played'}</span></div></label>`).join('')}</div><button class="btn btn-primary btn-block" id="nsSave">Save attendance</button></div>`;
     document.getElementById('nsSave').onclick=()=>{g.noshow=[...panel.querySelectorAll('[data-ns]:checked')].map(x=>x.dataset.ns);panel.innerHTML='';toast(g.noshow.length?`${g.noshow.length} no-show${g.noshow.length===1?'':'s'} recorded.`:'Everyone played. Nice.');};return;}
@@ -5344,7 +5660,7 @@ function route(){
    sb.innerHTML=up?'<svg class="i" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>':'<svg class="i" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>';
    sb.setAttribute('aria-label',up?(v.type==='map'?'Close map':'Close'):'Back');}
   {const eb=document.getElementById('editBar');if(eb)eb.classList.add('hidden');}
-  view.after&&view.after();
+  view.after&&view.after();requestAnimationFrame(markFoots);setTimeout(markFoots,400);
   if(!v.seen&&!['addcard','location','profile','trash','contactset','follows','starred'].includes(v.type)){v.seen=1;skeleton('screen-sub',document.querySelector('#subBody .hero-bleed')?'screen-sub-hero':null);}
 }
 function chevron(){return '<svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>';}
@@ -5399,6 +5715,7 @@ const VIEWS={
     return {title:g.name,action:inviteIcon,html:`
       <div class="gbanner hero-bleed">${ico(g.sport)}${picCar(g)}</div>
       <div class="gsum">
+        <h1 class="gtitle">${esc(g.name)}</h1>
         <div class="meta-row"><svg class="i" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>${mem(g.members)}</span>${g.member?'<span class="tag in">'+TICK+'Member</span>':''}</div>
         <div class="meta-row">${g.privacy==='Private'?`<svg class="i" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span>Private, invite only</span>`:`<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>Open to join</span>`}</div>
         <div class="meta-row">${ico(g.sport)}<span>${label(g.sport)}</span></div>
@@ -5486,13 +5803,15 @@ const VIEWS={
           <input type="file" id="coverFile" accept="image/*" class="sr-only" tabindex="-1" aria-hidden="true">
           <small class="hint" id="coverHint"></small></div>
         
-        <div class="fgroup ftitle"><input name="title" aria-label="Title" placeholder="Game title, e.g. Wednesday social doubles" value="${v.edit?esc(v.edit.title):''}">
-          <textarea name="desc" aria-label="Description" placeholder="Description: pace, what to bring, who it suits">${v.edit?esc(v.edit.desc||''):''}</textarea></div>
+        <div class="fgroup ftitle req"><span class="ftreq" aria-hidden="true">*</span><input name="title" aria-label="Title" aria-required="true" placeholder="Game title, e.g. Wednesday doubles" value="${v.edit?esc(v.edit.title):''}">
+          <textarea name="desc" aria-label="Description" placeholder="Description: pace, what to bring, who it suits">${v.edit?esc(v.edit.desc||''):''}</textarea></div><p class="reqnote"><b>*</b> Required</p>
         <div class="fgroup">
           ${frow('sports','Sport',`<select name="sport" id="gameSport">${opts(
               SPORTS.filter(x=>x!=='all').map(x=>[x,label(x)]),
               v.edit?v.edit.sport:((groups.find(g=>g.name===pre)||{}).sport||'tennis'))}</select>`)}
-          ${frow('users','Group',`<select name="group">${opts(pool.map(g=>[g.name,g.name]),pre)}</select>`)}
+          ${isEdit?frow('users','Group',`<select name="group">${opts(pool.map(g=>[g.name,g.name]),pre)}</select>`):`
+          <label class="frow" id="ptGroupRow">${FI('users')}<span class="fl" id="ptGroupLbl">Group</span><select name="group" id="ptGroup">${opts(pool.map(g=>[g.name,g.name]).concat([['__new','+ New group']]),pre)}</select></label>
+          <div class="ptnew hidden" id="ptNewGroup"><label class="field req"><span>New group name</span><input id="ptNGName" maxlength="40" autocomplete="off" aria-required="true" placeholder="e.g. Runaway Bay Social"></label><p class="hint" style="margin:-4px 0 0">Created when you post, with you as organiser. You can add a photo and invite people after.</p></div>`}
           <button type="button" class="frow" id="dateRow" aria-expanded="false" aria-controls="dateCal">${FI('cal')}<span class="fl" id="calLbl">Date</span><span class="fv" id="dateVal"></span>${chevron()}</button>
           <div class="mcal fexp hidden" id="dateCal" role="group" aria-labelledby="calLbl"></div>
           ${frow('clock','Starts',`<input name="time" type="time" value="18:00">`)}
@@ -5504,7 +5823,7 @@ const VIEWS={
           ${frow('grid','Format',`<select name="format" id="fmtSel">${opts(fmtOpts(grp0.sport||'tennis'),v.edit?v.edit.format:undefined)}</select>`)}
           ${frow('people','Spots',`<input name="cap" type="number" min="2" max="40" inputmode="numeric" value="${v.edit?v.edit.cap:(RACKET[grp0.sport]?4:10)}">`)}
           ${frow('level','Level',`<select name="level">${opts(levelOpts(grp0.sport||'tennis'),v.edit?v.edit.level:'All levels')}</select>`)}
-          ${frow('vibe','Vibe',`<div class="seg2 vibeseg" role="radiogroup" aria-label="Vibe">${VIBES.map(([k,t,d])=>`<button type="button" role="radio" data-vibe="${k}" aria-checked="${(v.edit?vibeOf(v.edit):'social')===k}">${t}</button>`).join('')}</div><input type="hidden" name="vibe" value="${v.edit?vibeOf(v.edit):'social'}"><small class="hint vibehint">${vibeDesc(v.edit?vibeOf(v.edit):'social')}</small>`)}
+          ${frow('vibe','Vibe',`<div class="seg2 vibeseg" role="radiogroup" aria-label="Vibe">${VIBES.map(([k,t,d])=>`<button type="button" role="radio" data-vibe="${k}" aria-checked="${(v.edit?vibeOf(v.edit):'mixed')===k}">${t}</button>`).join('')}</div><input type="hidden" name="vibe" value="${v.edit?vibeOf(v.edit):'social'}"><small class="hint vibehint">${vibeDesc(v.edit?vibeOf(v.edit):'social')}</small>`)}
         </div>
         <div class="fgroup">
           <button type="button" class="frow" id="hostsRow">${FI('star')}<span class="fl">Hosts</span><span class="fv" id="hostsVal">You</span>${chevron()}</button>
@@ -5543,11 +5862,14 @@ const VIEWS={
         <div class="fgroup ftitle"><textarea name="notes" aria-label="Notes for this game" placeholder="Notes for this game (optional), one per line, e.g. Courts 3 and 4 this week">${v.edit&&Array.isArray(v.edit.notes)?esc(v.edit.notes.join('\n')):''}</textarea></div>
         <p class="fnote">Your group rules show on the game automatically.</p>
         <p class="err hidden" id="formErr" role="alert"></p>
-        <button class="btn btn-primary btn-block${isEdit?' sr-only':''}" type="submit"${isEdit?' tabindex="-1" aria-hidden="true"':''}>${isEdit?'Save changes':'Post game'}</button>
+        ${isEdit?'':'<div class="vfoot">'}<button class="btn btn-primary btn-block${isEdit?' sr-only':''}" type="submit"${isEdit?' tabindex="-1" aria-hidden="true"':''}>${isEdit?'Save changes':'Post game'}</button>${isEdit?'':'</div><i class="vsent" aria-hidden="true"></i>'}
         <p class="hint" style="margin-top:12px">${isEdit?'Players who replied are told what changed.':'Members get one notification. Next you can share the link to your WhatsApp group.'}</p>
       </form>`,
       after(){let cost='free', di=v.edit?v.edit.day:2, repeat=false;
         const grpSel=document.querySelector('#gameForm [name=group]');
+        /* A game always lives in a group (Joseph, 5 Dec 2026). "+ New group" creates one when you post. */
+        const ptDraw=()=>{const ng=document.getElementById('ptNewGroup');if(ng)ng.classList.toggle('hidden',grpSel.value!=='__new');};
+        if(document.getElementById('ptNewGroup'))grpSel.addEventListener('change',()=>{ptDraw();if(grpSel.value==='__new')document.getElementById('ptNGName').focus({preventScroll:true});});
         /* Cover: your own photo, or pick one of the sport's 5 illustrations (Luma/Partiful-style strip). Default is an illustration. */
         const eid=isEdit?v.edit.id:nextId;
         let cover={photo:v.edit?v.edit.photo||null:null,img:v.edit?v.edit.img||null:null,photos:v.edit&&v.edit.photos?v.edit.photos.slice():null,ill:v.edit&&v.edit.ill?v.edit.ill:null,use:v.edit?((v.edit.photo||v.edit.img||v.edit.photos)?'photo':v.edit.ill?'ill':'none'):'none'};
@@ -5713,6 +6035,9 @@ const VIEWS={
         document.getElementById('gameForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);
         const title=clean(f.get('title')); const err=document.getElementById('formErr');
         if(!title){fieldError(e.target.elements.title,'Give the game a title, like "Saturday social doubles".');return;}
+        if(!isEdit&&grpSel.value==='__new'&&!document.getElementById('ptGroupRow').closest('.hidden')){const nm=clean(document.getElementById('ptNGName').value);
+          if(nm.length<2){fieldError(document.getElementById('ptNGName'),'Name the new group.');return;}
+          if(groups.some(g=>g.name.toLowerCase()===nm.toLowerCase())){fieldError(document.getElementById('ptNGName'),'You already have a group with that name.');return;}}
         if(cost==='fixed'&&!(+f.get('amt')>0)){fieldError(e.target.elements.amt,'Set a price above $0, or choose Free.');return;}
         if(cost==='venue'&&!(+f.get('amt')>0)){fieldError(e.target.elements.amt,'Set the amount players transfer, or choose Free.');return;}
         if(isEdit){const n=v.edit.in.length,cap=+f.get('cap');
@@ -5727,7 +6052,10 @@ const VIEWS={
          if(sb.dataset.go!=='1')return;sb.dataset.go='0';}
         if(isEdit){const bar=document.getElementById('editBar');bar.classList.add('hidden');delete bar.dataset.on;gameCoverChanged=null;}
         const [h,m]=f.get('time').split(':').map(Number); const t=`${(h%12)||12}:${String(m).padStart(2,'0')}${h<12?'am':'pm'}`;
-        const grp=groups.find(x=>x.name===f.get('group'))||{};
+        let ptGroup=f.get('group');
+        if(!isEdit&&ptGroup==='__new'){ptGroup=clean(document.getElementById('ptNGName').value);
+          groups.push({name:ptGroup,sport:f.get('sport'),members:1,next:'No games yet',member:true,role:'Organiser',privacy:'Private',about:'New group.',organiser:'You'});}
+        const grp=groups.find(x=>x.name===ptGroup)||{};
         const base={sport:(f.get('sport')||grp.sport),photos:cover.use==='photo'&&cover.photos&&cover.photos.length?cover.photos:null,photo:cover.use==='photo'?cover.photo:null,img:cover.use==='photo'?cover.img:null,ill:cover.use==='ill'?cover.ill:null,hosts:hosts.length?hosts:undefined,title,day:di%7,week:Math.floor(di/7),time:t,venue:f.get('venue'),level:f.get('level'),vibe:f.get('vibe')||'social',cap:Math.max(2,+f.get('cap')||4),group:grp.name,desc:clean(f.get('desc')),notes:(f.get('notes')||'').split('\n').map(clean).filter(Boolean),dur:+f.get('dur'),format:f.get('format'),cutoff:+f.get('cutoff'),minp:+f.get('minp')};
         if(isEdit){Object.assign(v.edit,base);
           const pp=PAY[v.edit.id]||{mode:'free'},was=pp.mode==='split'?'fixed':pp.mode,wasAmt=pp.mode==='split'?dueOf(v.edit):pp.amt||0,amt=Math.max(0,+f.get('amt')||0);
@@ -5771,7 +6099,7 @@ const VIEWS={
         <label class="field"><span>About</span><textarea name="about" placeholder="When you play, who it suits"></textarea></label>
         <label class="field"><span>Group rules <em>Optional</em></span><textarea name="rules" placeholder="One per line, e.g. Drop out by 6pm the day before"></textarea><small class="hint">Shown on every game in this group.</small></label>
         <p class="err hidden" id="formErr" role="alert"></p>
-        <button class="btn btn-primary btn-block" type="submit">Create group</button>
+        <div class="vfoot"><button class="btn btn-primary btn-block" type="submit">Create group</button></div><i class="vsent" aria-hidden="true"></i>
       </form>`,
       after(){
         /* Cover for a group that does not exist yet. Same picker, crop and stock sheet as
@@ -5823,6 +6151,8 @@ const VIEWS={
         {const sb=e.target.querySelector('[type=submit]');if(!sb.classList.contains('is-loading')){busy(sb,'Creating…',()=>{btnDone(sb,'Created',()=>{sb.dataset.go='1';e.target.requestSubmit();},600);},700);return;}if(sb.dataset.go!=='1')return;sb.dataset.go='0';}
         if(groups.some(g=>g.name.toLowerCase()===name.toLowerCase())){err.textContent='A group with that name already exists.';err.classList.remove('hidden');return;}
         groups.push({photos:photos.length?photos.slice():null,rules:(f.get('rules')||'').split('\n').map(x=>x.trim()).filter(Boolean),name,sport:f.get('sport'),members:1,next:'No games yet',member:true,role:'Organiser',privacy:f.get('privacy'),about:(f.get('about').trim()||'New group.')+(f.get('level')&&f.get('level')!=='All levels'?' Levels '+f.get('level')+'.':''),organiser:'You',venue:f.get('venue')});
+        const back=stack.at(-2);
+        if(stack.at(-1)&&stack.at(-1).forComm&&back&&back.type==='newcomm'){renderGroups();stack.pop();back.ticks=(back.ticks||[]).concat(name);route();toast(`${name} created and ticked. You can invite people once the community is set up.`);return;}
         renderGroups(); stack.pop(); toast('Group created. Now invite your people.'); push({type:'group',name}); setTimeout(()=>openShare({type:'group',name}),500);};}};
   },
   map(){
@@ -5867,7 +6197,11 @@ const VIEWS={
         const cards=document.getElementById('mapCards');
         const pinFor=id=>[...document.querySelectorAll('.mapinner [data-pin]')].find(b=>b.dataset.pin.split(',').includes(String(id)));
         const mark=(id,pan)=>{document.querySelectorAll('.mapinner [data-pin]').forEach(x=>x.setAttribute('aria-pressed','false'));const b=pinFor(id);if(!b)return;b.setAttribute('aria-pressed','true');
-          if(pan)sc.scrollTo({left:parseFloat(b.style.left)/100*inner.offsetWidth-sc.clientWidth/2,top:parseFloat(b.style.top)/100*inner.offsetHeight-(sc.clientHeight-cards.offsetHeight)/2,behavior:'smooth'});};
+          if(pan){/* centre the pin in the map space left above the cards (and their close button) */
+            const sr=sc.getBoundingClientRect(),cl=document.getElementById('mapCardsClose'),ct=cards.classList.contains('hidden')?sr.bottom:Math.min(cards.getBoundingClientRect().top,cl?cl.getBoundingClientRect().top:1e9);
+            const vis=Math.max(80,ct-sr.top),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const br=b.getBoundingClientRect();
+            sc.scrollBy({left:(br.left+br.width/2)-(sr.left+sr.width/2),top:(br.top+br.height/2)-(sr.top+vis/2),behavior:reduce?'auto':'smooth'});}};
         const track=document.getElementById('mapCardsTrack');
         const closeCards=()=>{cards.classList.remove('up');
           setTimeout(()=>{if(!cards.classList.contains('up')){cards.classList.add('hidden');track.innerHTML='';}},220);
@@ -5929,7 +6263,9 @@ const VIEWS={
           const ids=b.dataset.pin.split(',');
           document.querySelectorAll('.mapinner [data-pin]').forEach(x=>x.setAttribute('aria-pressed','false'));
           b.setAttribute('aria-pressed','true');
-          showCards(ids);});
+          showCards(ids);
+          /* Pivot the map so the tapped place sits in the middle of the space above the cards (Joseph, 5 Dec 2026). */
+          setTimeout(()=>mark(ids[0],true),320);});
         bindPins();
         let t;track.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(()=>{
           const mid=track.scrollLeft+track.clientWidth/2;let best=null,d=1e9;
@@ -6034,7 +6370,7 @@ const VIEWS={
       <div class="meta-row"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Bookings through the venue's own site</div>
       <button class="btn btn-primary btn-block" data-view="book">Book a court in ${BRAND}</button>
       <button class="btn btn-secondary btn-block" id="ext">Book on the venue's site</button>
-      <button class="btn btn-secondary btn-block" id="dir">Get directions</button>
+      <button class="btn btn-secondary btn-block" id="dir">Open in Maps</button>
       <p class="hint" style="margin-top:12px">In-app booking is a preview of a post-pilot feature. For the pilot we link to the venue's own booking page.</p>`,
       after(){document.getElementById('ext').onclick=()=>toast('Would open the venue booking site in your browser.');document.getElementById('dir').onclick=()=>toast('Would open Maps with directions.');}};},
   calfeed(){return {title:'Calendar feed',html:`<p style="font-size:var(--text-sm);margin:0 0 12px">Add one private link to your phone's calendar. Games you are In for appear automatically, and moved or cancelled games update by themselves.</p>
@@ -6077,7 +6413,7 @@ const VIEWS={
 
       <h2 class="sec">About you</h2>
       <form id="profForm">
-        <label class="field"><span>Display name</span><input name="name" value="${esc(me.name)}" autocomplete="nickname"></label>
+        <label class="field req"><span>Display name</span><input name="name" value="${esc(me.name)}" autocomplete="nickname" aria-required="true"></label><p class="reqnote"><b>*</b> Required</p>
         <label class="field"><span>Home area</span><select name="area">${opts(AREAS.map(a=>[a,a]),me.area)}</select></label>
         <label class="field"><span>Short bio <em class="count" id="bioCount">${me.bio.length}/140</em></span><textarea name="bio" maxlength="140">${esc(me.bio)}</textarea></label>
         <label class="field"><span>How far will you travel?</span><select name="radius">${opts([['5','Up to 5 km'],['10','Up to 10 km'],['15','Up to 15 km'],['25','Up to 25 km'],['40','Anywhere on the coast']],me.radius)}</select></label>
@@ -6111,6 +6447,73 @@ const VIEWS={
         document.getElementById('addPhoto').onclick=()=>toast('Would open your camera or photo library.');
         document.getElementById('profSave').onclick=()=>{syncMe();pop();};
       }};},
+  /* New or edit community. Only groups you organise can go in; a group already in another
+     of your communities moves when ticked. Communities show in Discover; private groups
+     inside still need an invite. */
+  newcomm(v){const c=v.id?COMMUNITIES.find(x=>x.id===v.id):null,edit=!!c,mine=myRun(),pre=new Set(v.pre||[]);
+    const ck=g=>{const other=g.community&&g.community!==(c&&c.id)?COMMUNITIES.find(x=>x.id===g.community):null;
+      const on=v.ticks?v.ticks.includes(g.name):edit?g.community===c.id:pre.has(g.name);
+      return `<label class="ckrow"><div class="gthumb">${pic(g)}</div><div class="main"><b>${esc(g.name)}</b><span>${other?`Now in ${esc(other.name)}. Ticking moves it.`:`${label(g.sport)} · ${mem(g.members)}`}</span></div><input type="checkbox" name="cg" value="${esc(g.name)}"${on?' checked':''} aria-label="Include ${esc(g.name)}"></label>`;};
+    return {title:edit?'Edit community':'New community',html:`
+      <form id="ncForm" novalidate>
+        <p class="hint" style="margin:0 0 16px">A community brings groups you run together under one name. Each group keeps its own members, games and chat.</p>
+        <label class="field req"><span>Community name</span><input name="name" maxlength="50" required value="${esc(v.draftName!=null?v.draftName:c?c.name:'')}" placeholder="e.g. Gold Coast Racquet Social" autocomplete="off"></label>
+        <p class="ferr hidden" id="ncNameErr" role="alert"></p><p class="reqnote"><b>*</b> Required</p>
+        <label class="field"><span>About <em>Optional</em></span><textarea name="about" rows="3" maxlength="200" placeholder="What ties these groups together?">${esc(v.draftAbout!=null?v.draftAbout:c&&c.about||'')}</textarea></label>
+        <h2 class="sec lbl">Groups you run</h2>${edit?'<p class="hint" style="margin:-4px 0 8px">Untick a group to take it out. It keeps its members, games and chat.</p>':''}
+        ${mine.length?`<div class="cklist">${mine.map(ck).join('')}</div>`:'<p class="hint" style="margin:0 0 12px">You don\'t run any groups yet. Create one here and it goes straight into this community.</p>'}
+        <button type="button" class="eadd" id="ncNewGroup" style="margin-top:12px"><span class="eplus" aria-hidden="true"></span>Create a new group</button>
+        <p class="ferr hidden" id="ncGrpErr" role="alert"></p>
+        <p class="hint" style="margin:12px 0 0">Communities show in Discover. Private groups inside still need an invite.</p>
+        <div class="vfoot"><button class="btn btn-primary btn-block" type="submit">${edit?'Save changes':'Create community'}</button></div><i class="vsent" aria-hidden="true"></i>
+      </form>
+      ${edit?'<button type="button" class="btn btn-danger btn-block" id="ncDel">Delete community</button>':''}`,
+      after(){const f=document.getElementById('ncForm');
+        /* Create a group without losing what's been typed: keep the draft on this screen's
+           entry, then come back with the new group ticked. */
+        document.getElementById('ncNewGroup').onclick=()=>{const fd=new FormData(f);v.draftName=fd.get('name');v.draftAbout=fd.get('about');v.ticks=fd.getAll('cg');push({type:'create-group',forComm:true});};
+        f.addEventListener('input',()=>document.getElementById('ncNameErr').classList.add('hidden'));f.addEventListener('change',e=>{if(e.target.name==='cg')document.getElementById('ncGrpErr').classList.add('hidden');});
+        f.onsubmit=e=>{e.preventDefault();const fd=new FormData(f),name=clean(fd.get('name')).replace(/\s+/g,' '),about=clean(fd.get('about')),picked=fd.getAll('cg');
+          const ne=document.getElementById('ncNameErr'),ge=document.getElementById('ncGrpErr');ne.classList.add('hidden');ge.classList.add('hidden');
+          const dup=COMMUNITIES.some(x=>x!==c&&x.name.toLowerCase()===name.toLowerCase());
+          if(name.length<2||dup){ne.textContent=dup?'There is already a community with that name.':'Give your community a name.';ne.classList.remove('hidden');f.name.focus();return;}
+          if(!picked.length){ge.textContent='Tick at least one group.';ge.classList.remove('hidden');return;}
+          let cc=c;if(!cc){cc={id:'c'+Date.now(),name,about,owner:'You'};COMMUNITIES.push(cc);}else{cc.name=name;cc.about=about;}
+          myRun().forEach(g=>{if(picked.includes(g.name))g.community=cc.id;else if(g.community===cc.id)delete g.community;});
+          openComm.add(cc.id);commPromptOff=true;
+          goTab('groups');renderGroups();toast(edit?'Community saved.':`${name} created with ${picked.length} group${picked.length===1?'':'s'}.`);};
+        const d=document.getElementById('ncDel');if(d)d.onclick=()=>confirmBox(`Delete ${c.name}?`,'Its groups stay as they are, with the same members and games. They just stop being grouped.','Delete community',()=>{
+          groups.forEach(g=>{if(g.community===c.id)delete g.community;});COMMUNITIES.splice(COMMUNITIES.indexOf(c),1);openComm.delete(c.id);goTab('groups');renderGroups();toast('Community deleted. Its groups are unchanged.');},true);}};},
+  /* Pick a group's community from its settings. Applies straight away. */
+  commpick(v){const g=groups.find(x=>x.name===v.groupname)||{};const own=COMMUNITIES.filter(c=>c.owner==='You');
+    const r=(val,t,sub)=>`<label class="radio"><input type="radio" name="cp" value="${val}"${(g.community||'')===val?' checked':''}><span><b>${esc(t)}</b>${sub?`<small>${sub}</small>`:''}</span></label>`;
+    return {title:'Community',html:`
+      <p class="hint" style="margin:0 0 16px">Which community should ${esc(g.name)} be part of? Changes apply straight away.</p>
+      <div class="cplist" role="radiogroup" aria-label="Community for ${esc(g.name)}">${r('','Not in a community','')}${own.map(c=>r(c.id,c.name,`${commGroups(c).length} group${commGroups(c).length===1?'':'s'}`)).join('')}</div>
+      <button type="button" class="btn btn-secondary btn-block plus" data-newcomm="${esc(g.name)}" style="margin-top:16px">New community</button>`,
+      after(){document.querySelectorAll('[name=cp]').forEach(i=>i.onchange=()=>{const was=g.community;
+        if(i.value)g.community=i.value;else delete g.community;
+        const c=COMMUNITIES.find(x=>x.id===i.value);if(c)openComm.add(c.id);renderGroups();
+        toast(c?`${g.name} is now in ${c.name}.`:`${g.name} is no longer in ${(COMMUNITIES.find(x=>x.id===was)||{}).name||'a community'}.`);setTimeout(pop,250);});}};},
+  /* Community page: its groups, who runs it, and (for the owner) edit. */
+  community(v){const c=COMMUNITIES.find(x=>x.id===v.id);if(!c)return {title:'Community',html:'<div class="estate" role="status"><p><b>This community isn\'t available</b></p><p class="hint" style="margin:8px 0 16px">It may have been removed.</p><button class="btn btn-secondary btn-block" type="button" onclick="pop()">Go back</button></div>'};
+    const gs=commGroups(c),sports=[...new Set(gs.map(x=>label(x.sport)))].join(', '),mineN=gs.filter(g=>g.member).length;
+    const own=c.owner==='You';
+    const row=g=>(own?'<div class="cgrow">':'')+`<button class="row" data-group="${esc(g.name)}"><div class="gthumb">${pic(g)}</div><div class="main"><b>${esc(g.name)}</b><span>${label(g.sport)} · ${mem(g.members)}${g.privacy==='Private'?' · Private':''}</span><span class="rnext">Next ${g.next}</span></div>${g.member&&!own?'<span class="tag in">Member</span>':''}<svg class="i sm rowchev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>`+(own?`<button type="button" class="btn btn-ghost btn-sm takeout" data-takeout="${esc(g.name)}" aria-label="Take ${esc(g.name)} out of ${esc(c.name)}">Take out</button></div>`:'');
+    return {title:'Community',html:`
+      <div class="commhero"><div class="commstack" aria-hidden="true">${gs.slice(0,3).map(x=>`<div class="gthumb">${pic(x)}</div>`).join('')}</div></div>
+      <h1 class="gtitle" style="margin-top:16px">${esc(c.name)}</h1>
+      <div class="gsum">
+        <div class="meta-row">${STACK_I}<span>${gs.length} group${gs.length===1?'':'s'}${mineN?` · you're in ${mineN}`:''}</span></div>
+        ${sports?`<div class="meta-row">${ico(gs[0].sport)}<span>${esc(sports)}</span></div>`:''}
+        <div class="meta-row"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span>${c.owner==='You'?'You run this community':'Run by '+esc(c.owner)}</span></div>
+      </div>
+      ${c.about?`<p class="dbody" style="margin:12px 0 0">${esc(c.about)}</p>`:''}
+      ${c.owner==='You'?`<button type="button" class="btn btn-secondary btn-block" id="ccEdit" style="margin-top:16px">Edit community</button>`:''}
+      <h2 class="sec">Groups</h2>
+      <div class="list">${gs.map(row).join('')||'<p class="hint">No groups yet.</p>'}</div>
+      <p class="hint" style="margin:12px 0 0">${own?'Taking a group out keeps its members, games and chat. It just stops being part of this community.':'Each group has its own members and games. Private groups need an invite from their organiser.'}</p>`,
+      after(){const e=document.getElementById('ccEdit');if(e)e.onclick=()=>push({type:'newcomm',id:c.id});}};},
   sport(v){
     const k=v.sport, has=k in me.levels, cur=has?me.levels[k]:(v.suggest||3.0), i=Object.assign({years:'1 to 2 years',format:'Doubles',hand:'Right',pos:'Any'},me.info[k]||{});
     if(v.suggest) {v.pick=v.suggest;}
@@ -6129,7 +6532,7 @@ const VIEWS={
       <p class="hint" style="margin:12px 0 0">Self-assessed. Organisers can adjust your level for their group.</p>
       <label class="field" style="margin-top:16px"><span>How long have you played?</span><select id="yrsSel">${opts(['Under 1 year','1 to 2 years','2 to 5 years','5 to 10 years','Over 10 years'].map(x=>[x,x]),i.years)}</select></label>
       ${extra}
-      <button class="btn btn-primary btn-block" id="sportSave">${has?'Save':'Add '+label(k)}</button>
+      <div class="vfoot"><button class="btn btn-primary btn-block" id="sportSave">${has?'Save':'Add '+label(k)}</button></div><i class="vsent" aria-hidden="true"></i>
       ${has?`<button class="btn btn-danger btn-block" id="sportDel">Remove ${label(k)}</button>`:''}`,
       after(){
         let lv=pick, fmt=i.format, hand=i.hand;
@@ -6141,7 +6544,7 @@ const VIEWS={
           syncMe();toast(`${label(k)} saved as ${lvlName(lv,k)}.`);pop();};
         const del=document.getElementById('sportDel'); if(del) del.onclick=()=>{delete me.levels[k];delete me.info[k];syncMe();toast(`${label(k)} removed.`);pop();};
       }};},
-  addcard(){return {title:wallet.card?'Replace card':'Add a card',html:`<form id="cardForm" novalidate>${cardFields(false)}<button class="btn btn-primary btn-block" type="submit">Save card</button></form>`,
+  addcard(){return {title:wallet.card?'Replace card':'Add a card',html:`<form id="cardForm" novalidate>${cardFields(false)}<div class="vfoot"><button class="btn btn-primary btn-block" type="submit">Save card</button></div><i class="vsent" aria-hidden="true"></i></form>`,
     after(){const f=document.getElementById('cardForm');cardFormat(f);f.onsubmit=e=>{e.preventDefault();const c=cardRead(f);if(!c)return;const sb=f.querySelector('[type=submit]');busy(sb,'Saving…',()=>{wallet.card=c.label;wallet.exp=c.exp;pop();toast(`${c.label} saved.`);},700);};}};},
   host(v){const n=v.host,h=HOSTS[n],gr=hostGroups(n),gs=hostGames(n);
     return {title:n,html:`
@@ -6227,7 +6630,7 @@ const VIEWS={
         <div class="bar-label"><span>${g.in.length} of ${g.cap} in</span><span>${spotsText(g)}</span></div>
         <div class="guestwho">${showNames?(()=>{const MAX=9,n=g.in.length,show=n>MAX?MAX-1:n;return g.in.slice(0,show).map(x=>`<span>${ini(x)}${face(x)}</span>`).join('')+(n>show?`<span class="wmore">+${n-show}</span>`:'');})():'<small>Who is playing is shown to group members</small>'}</div>
         <form id="guestForm" style="margin-top:16px">
-          <label class="field"><span>Your first name</span><input id="guestName" placeholder="e.g. Dave" autocomplete="given-name"></label>
+          <label class="field req"><span>Your first name</span><input id="guestName" placeholder="e.g. Dave" autocomplete="given-name" aria-required="true"></label><p class="reqnote"><b>*</b> Required</p>
           <label class="field"><span>Mobile (so the organiser can reach you)</span><input id="guestPhone" inputmode="tel" placeholder="04..."></label>
           <button class="btn btn-primary btn-block" type="submit">${left>0?(p.mode==='free'?"I'm in":p.mode==='venue'?"I'm in, I'll pay the organiser":`I'm in, pay ${money(dueOf(g))}`):'Join the waitlist'}</button>
           <button type="button" class="btn btn-secondary btn-block" id="guestOut">Can't make it</button>
@@ -6265,7 +6668,7 @@ const VIEWS={
       <label class="field"><span>UTR (optional)</span><input name="utr" inputmode="decimal" value="${esc(me.utr)}" placeholder="e.g. 5.2"></label>
       <label class="field"><span>Playtomic level (optional)</span><input name="pt" inputmode="decimal" value="${esc(me.playtomic)}" placeholder="e.g. 2.8"></label>
       <div class="toggle" style="padding:8px 0 16px"><span>Show next to my level</span><button type="button" class="switch" role="switch" aria-checked="${me.showLevel}" aria-label="Show ratings next to my level" id="showLvl"></button></div>
-      <button class="btn btn-primary btn-block">Save</button></form>`,
+      <div class="vfoot"><button class="btn btn-primary btn-block">Save</button></div><i class="vsent" aria-hidden="true"></i></form>`,
       after(){document.getElementById('ratForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);me.utr=f.get('utr').trim();me.playtomic=f.get('pt').trim();me.showLevel=document.getElementById('showLvl').getAttribute('aria-checked')==='true';toast('Ratings saved.');pop();};}};},
   /* Account deletion. Required by Apple and Google for any app that creates accounts,
      and it has to actually delete, not deactivate. Groups you own are handed over first,
@@ -6332,9 +6735,10 @@ const VIEWS={
         <button type="button" id="egRepos">Add free stock</button>
       </div>
       <form id="egForm">
-        <label class="field"><span>Group name</span><input name="name" value="${esc(g.name||'')}" maxlength="40" required></label>
+        <label class="field req"><span>Group name</span><input name="name" value="${esc(g.name||'')}" maxlength="40" required></label><p class="reqnote"><b>*</b> Required</p>
         <label class="field"><span>About</span><textarea name="about" rows="3" maxlength="300">${esc(g.about||'')}</textarea></label>
       </form>
+      ${runsGroup(g)?`<div class="list" style="margin-top:8px"><button type="button" class="row" data-view="commpick" data-groupname="${esc(g.name)}"><div class="sicon">${STACK_I}</div><div class="main"><b>Community</b><span>${g.community?esc((COMMUNITIES.find(x=>x.id===g.community)||{}).name||'None'):'Not in a community'}</span></div><svg class="i sm rowchev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div>`:''}
       <div style="height:84px" aria-hidden="true"></div>`,
     after(){
       /* The save bar only appears once something has actually changed, so an
@@ -6624,6 +7028,11 @@ function skeleton(id,variant,ms=600){
   kids[0].before(w);sc.setAttribute('aria-busy','true');
   skTimer=setTimeout(clearSkeleton,ms);}
 function clearSkeleton(){clearTimeout(skTimer);document.querySelectorAll('.skwrap').forEach(w=>{w.parentElement.removeAttribute('aria-busy');w.remove();});document.querySelectorAll('.skhid').forEach(c=>c.classList.remove('skhid'));}
+
+/* Sticky save bars: mark them while they float over content (see .vfoot). */
+function markFoots(){const sc=document.querySelector('.screen:not(.hidden)');if(!sc)return;const sb=sc.getBoundingClientRect().bottom;
+  sc.querySelectorAll('.vfoot').forEach(f=>{const n=f.nextElementSibling;f.classList.toggle('stuck',!!n&&n.getBoundingClientRect().top>sb+1);});}
+document.addEventListener('scroll',markFoots,{capture:true,passive:true});addEventListener('resize',markFoots,{passive:true});
 function show(id){
   document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('hidden',s.id!==id));
   const inGame=id==='screen-game', sub=inGame||id==='screen-people'||id==='screen-sub';
@@ -7701,7 +8110,7 @@ document.getElementById('filtPop').addEventListener('click',e=>{const ty=e.targe
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.getElementById('filtPop').classList.contains('hidden'))closeFilt();});
 
 document.getElementById('createBtn').addEventListener('click',()=>push({type:'create-game'}));
-document.getElementById('newGroup').addEventListener('click',()=>push({type:'create-group'}));
+document.getElementById('newGroup').addEventListener('click',openCreateMenu);
 document.getElementById('rsvpBar').addEventListener('click',e=>{const b=e.target.closest('[data-v]');
   if(!b)return;
   /* A pointer click leaves the focus ring drawn around a control that is about to be
@@ -7804,17 +8213,18 @@ function obRender(){
     <div class="onb-foot">${next('Continue')}</div>`;
   if(key==='name') h=`<h1 id="onbTitle">Set up your profile</h1><p class="lead">Your name is what players see on games. Your handle is how an organiser invites the right you.</p>
     <button class="onb-photo" type="button" data-ob="toast" data-v="Would open your camera or photos.">${obIcon(OBI.cam)}Add photo</button>
-    <label class="field"><span>Name</span><input id="obName" value="${esc(ob.name||'')}" placeholder="Full name" autocomplete="name" aria-describedby="obNameHint"></label>
+    <label class="field req"><span>Name</span><input id="obName" value="${esc(ob.name||'')}" placeholder="Full name" autocomplete="name" aria-describedby="obNameHint" aria-required="true"></label>
     <p class="hint" id="obNameHint" role="status" style="margin:0 0 16px">Your first name and last initial show on games you join.</p>
-    <label class="field unfield"><span>Handle</span>
+    <label class="field unfield req"><span>Handle</span>
       <span class="unwrap"><span class="unat" aria-hidden="true">@</span>
         <input id="obUser" value="${esc(ob.user)}" placeholder="yourhandle" autocomplete="username"
           autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="20"
           aria-describedby="obUserHint"></span></label>
     <p class="hint unhint" id="obUserHint" role="status">3 to 20 characters. Letters, numbers, full stops and underscores.</p>
+    <p class="reqnote"><b>*</b> Required</p>
     <div class="onb-foot">${next('Continue')}</div>`;
   if(key==='sports') h=`<h1 id="onbTitle">What do you play?</h1><p class="lead">Pick as many as you like. This helps us find games that fit your criteria.${ob.sports.length?` <b>${ob.sports.length} selected.</b>`:''}</p>
-    <div class="onb-grid" role="group" aria-label="Sports">${SPORTS.filter(k=>k!=='all').map(k=>`<button class="onb-tile" data-ob="sport" data-v="${k}" aria-pressed="${ob.sports.includes(k)}">${ico(k)}${label(k)}</button>`).join('')}</div>
+    <div class="onb-pills" role="group" aria-label="Sports">${SPORTS.filter(k=>k!=='all').map(k=>`<button type="button" class="chip mchip onb-pill" data-ob="sport" data-v="${k}" aria-pressed="${ob.sports.includes(k)}">${ico(k,'i sm')}${label(k)}</button>`).join('')}</div>
     <div class="onb-foot">${next('Continue',!ob.sports.length)}</div>`;
   /* Not a wall of legal text with one tick under it. The three things a player actually
      signs up to are stated in plain English first, then one tick covers them. The full
@@ -7827,10 +8237,11 @@ function obRender(){
       <li><span class="tmnum">3</span><span class="tmtxt"><b>Your data stays yours</b><span>We collect the minimum to run a game, never sell it, and never read your messages. Delete your account any time and it goes with you.</span></span></li>
     </ol>
     <label class="tmagree${ob.terms?' on':''}">
-      <input type="checkbox" id="obTerms" ${ob.terms?'checked':''}>
+      <input type="checkbox" id="obTerms" ${ob.terms?'checked':''} aria-required="true">
       <span class="tmtick" aria-hidden="true">${obIcon('<path d="m5 13 4 4L19 7"/>')}</span>
-      <span class="tmlabel">I agree to the <button type="button" class="link" data-ob="doc" data-v="terms">Terms of Use</button> and the <button type="button" class="link" data-ob="doc" data-v="privacy">Privacy Policy</button>.</span>
+      <span class="tmlabel">I agree to the <button type="button" class="link" data-ob="doc" data-v="terms">Terms of Use</button> and the <button type="button" class="link" data-ob="doc" data-v="privacy">Privacy Policy</button>.<span class="freq" aria-hidden="true">*</span></span>
     </label>
+    <p class="reqnote" style="margin:8px 0 0"><b>*</b> Required</p>
     <p class="tmfine">Recorded against version ${TERMS_VER}. If these change in a way that matters, we ask you again rather than quietly updating them.</p>
     <div class="onb-foot">${next('Agree and continue',!ob.terms)}</div>`;
   /* Guided level check. Three questions, each worth 0 to 3, mapped onto the five
@@ -7930,7 +8341,7 @@ function obRender(){
       <div class="cvbtns"><button type="button" class="plus" id="obPicUp">Add photo</button><button type="button" class="plus" id="obPicStock">Add free stock</button></div>
       <input type="file" id="obPicFile" accept="image/*" multiple style="display:none" tabindex="-1" aria-hidden="true">
       <small class="hint">A photo helps people spot your group in a list. You can change it any time.</small></div>
-    <label class="field"><span>Group name</span><input id="obGrp" placeholder="e.g. Burleigh Saturday Doubles" value="${esc(ob.grp)}"></label>
+    <label class="field req"><span>Group name</span><input id="obGrp" placeholder="e.g. Burleigh Saturday Doubles" value="${esc(ob.grp)}" aria-required="true"></label><p class="reqnote"><b>*</b> Required</p>
     <label class="field"><span>Sport</span><select id="obGrpSport">${(ob.sports.length?ob.sports:['tennis']).map(k=>`<option value="${k}">${label(k)}</option>`).join('')}</select></label>
     <h2 class="flabel">Who can find it</h2>
     <div class="obradios" role="radiogroup" aria-label="Who can find it">${[['Private','Private','Invite only. It stays off search and nobody can request to join.'],['Discoverable','Anyone nearby can find it','It shows in search for players in your area. You still approve every member.']].map(([v,t,d])=>{const on=v==='Discoverable'?ob.priv==='Discoverable':ob.priv!=='Discoverable';return `<button type="button" class="obradio" role="radio" data-ob="priv" data-v="${v}" aria-checked="${on}"><span class="rmark" aria-hidden="true"></span><span class="rtxt"><b>${t}</b><span>${d}</span></span></button>`;}).join('')}</div>
@@ -8246,7 +8657,8 @@ function renderHostStrip(){const el=document.getElementById('hostStrip');const s
   if(!grps.length){if(el)el.innerHTML='';if(set)set.innerHTML='';return;}
   const att=hostAttention().length;
   const hostStripInner=`<span class="hic">${obIcon(OBI.clip)}</span><span><b>Hosting</b><span>${hs.length} game${hs.length===1?'':'s'} this week · ${grps.length} group${grps.length===1?'':'s'}</span></span>${att?`<span class="att">${att} to do</span>`:''}${chevron()}`;
-  const html=`<button class="hoststrip" data-view="hosting">${hostStripInner}</button>`;
+  /* The "N to do" pill is its own button: those to-dos are Host alerts, so it opens Alerts (Joseph, 5 Dec 2026). */
+  const html=att?`<div class="hswrap"><button class="hoststrip" data-view="hosting" aria-label="Hosting: ${hs.length} games this week, open the hosting hub">${hostStripInner.replace(/<span class="att">[^<]*<\/span>/,'<span class="att attgap" aria-hidden="true">'+att+' to do</span>')}</button><button type="button" class="att attbtn" data-hosttodo aria-label="${att} hosting to-dos, open Alerts">${att} to do</button></div>`:`<button class="hoststrip" data-view="hosting">${hostStripInner}</button>`;
   if(el)el.innerHTML=html;
   if(set)set.innerHTML=`<button class="hoststrip setstrip" data-view="hosting">${hostStripInner}</button>`;}
 
@@ -8263,13 +8675,14 @@ VIEWS.lfg=function(){
       <button type="button" class="frow" id="lfDateRow" aria-expanded="false" aria-controls="lfCal">${FI('cal')}<span class="fl" id="lfCalLbl">Date</span><span class="fv" id="lfDateVal"></span>${chevron()}</button>
       <div class="mcal fexp hidden" id="lfCal" role="group" aria-labelledby="lfCalLbl"></div>
       ${frow('clock','Starts',`<input id="lfTime" type="time" value="${st.time}">`)}
-      ${frow('pin','Area',`<input id="lfArea" list="lfAreas" placeholder="Suburb or area" autocomplete="off" enterkeyhint="done"><datalist id="lfAreas">${AREAS.map(a=>`<option value="${esc(a)}"></option>`).join('')}</datalist>`)}
+      ${frow('pin','Area <span class="freq" aria-hidden="true">*</span>',`<input id="lfArea" list="lfAreas" placeholder="Suburb or area" autocomplete="off" enterkeyhint="done" aria-required="true"><datalist id="lfAreas">${AREAS.map(a=>`<option value="${esc(a)}"></option>`).join('')}</datalist>`)}
       ${frow('level','Level wanted',`<select id="lfLvl">${opts([['near','Around my level'],['any','Any level']].concat(levelOpts().filter(o=>o[0]!=='All levels')),st.lvl)}</select>`)}
     </div>
+    <p class="reqnote" style="margin-top:-8px"><b>*</b> Required</p>
     <p class="hint" id="lfOpen" style="margin:0 0 16px">${oneOpenText(st.sport)}</p>
     <label class="field"><span>Note <em>Optional</em></span><textarea id="lfNote" placeholder="Social hit, an hour or so. Happy to book a court."></textarea></label>
     <div class="otbox" style="margin:0 0 16px"><b>Venue agreed in chat</b><p>You pick the area now and settle the court together once someone joins. Your phone number is never shown.</p></div>
-    <button class="btn btn-primary btn-block" id="lfPost">Post game</button>`,
+    <div class="vfoot"><button class="btn btn-primary btn-block" id="lfPost">Post game</button></div><i class="vsent" aria-hidden="true"></i>`,
     after(){
       const sp=document.getElementById('lfSport'),ar=document.getElementById('lfArea');
       const dv=document.getElementById('lfDateVal'),dr=document.getElementById('lfDateRow'),dc=document.getElementById('lfCal');
@@ -8301,8 +8714,9 @@ me.oneOn=me.oneOn||{};
 function alertSummary(){const el=document.getElementById('setAlertRow');if(!el)return;
   el.innerHTML=notifOn
     ? `<svg class="i srowic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.27 21a2 2 0 0 0 3.46 0"/><path d="M3.26 15.33A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.67C19.4 13.95 18 12.2 18 8a6 6 0 0 0-12 0c0 4.2-1.4 5.95-2.74 7.33"/></svg><span>Game alerts<small>On. A spot opening, a game changing, one reminder.</small></span><button class="switch" role="switch" aria-checked="true" aria-label="Game alerts" id="setAlertOff"></button>`
-    : `<svg class="i srowic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.27 21a2 2 0 0 0 3.46 0"/><path d="M3.26 15.33A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.67C19.4 13.95 18 12.2 18 8a6 6 0 0 0-12 0c0 4.2-1.4 5.95-2.74 7.33"/></svg><span>Game alerts<small>Off. You will not hear when a spot opens for you.</small></span><button class="btn btn-secondary btn-sm" id="setAlertOn">Turn on</button>`;
-  const on=document.getElementById('setAlertOn');if(on)on.onclick=openAlertAsk;
+    : `<svg class="i srowic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.27 21a2 2 0 0 0 3.46 0"/><path d="M3.26 15.33A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.67C19.4 13.95 18 12.2 18 8a6 6 0 0 0-12 0c0 4.2-1.4 5.95-2.74 7.33"/></svg><span>Game alerts<small>Off. You will not hear when a spot opens for you.</small></span><button class="switch" role="switch" aria-checked="false" aria-label="Game alerts" id="setAlertOn"></button>`;
+  /* A switch like every other setting; switching it on brings up the permission prompt (Joseph, 5 Dec 2026). */
+  const on=document.getElementById('setAlertOn');if(on)on.onclick=e=>{e.stopPropagation();openAlertAsk();};
   const off=document.getElementById('setAlertOff');if(off)off.onclick=()=>{notifOn=false;
     toast('Game alerts off. We will email the urgent ones instead.');render();};
 }
@@ -8343,8 +8757,14 @@ VIEWS.hosting=function(){const hs=hostedGames(),att=hostAttention(),grps=groups.
   let seen=false;try{seen=localStorage.getItem('onbDone')==='1';}catch(e){}
   /* Deep links for review: ?screen=<name> opens straight onto one screen and skips
      onboarding, so a single link lands on the thing being discussed. */
-  const DEEPLINK={alerts:openAlertAsk,'alerts-onb':()=>{openOnboarding();ob.step=obSteps().indexOf('notify');obRender();}};
-  const want=new URLSearchParams(location.search).get('screen');
+  const DEEPLINK={
+    /* Test link for community editing: a community you run (two of your groups), open on Groups. */
+    communities:()=>{if(!COMMUNITIES.some(c=>c.id==='demo-mine')){COMMUNITIES.push({id:'demo-mine',name:'North Coast Pickleball',owner:'You',about:'Monday and Thursday pickleball, north end of the coast.'});
+        ['Southport Picklers','Runaway Bay Pickleball'].forEach(n=>{const g=groups.find(x=>x.name===n);if(g)g.community='demo-mine';});}
+      commPromptOff=true;openComm.add('demo-mine');goTab('groups');document.querySelector('[data-pane="g-mine"]')?.click();renderGroups();
+      setTimeout(()=>document.querySelector('.comm[data-comm="demo-mine"]')?.scrollIntoView({block:'start'}),300);},
+    alerts:openAlertAsk,'alerts-onb':()=>{openOnboarding();ob.step=obSteps().indexOf('notify');obRender();}};
+  const want=new URLSearchParams(location.search).get('screen')||(location.hash.match(/screen=([\w-]+)/)||[])[1];
   if(DEEPLINK[want]){setTimeout(DEEPLINK[want],120);return;}
   /* ONB_MODE: 'always' opens sign-up on every load (the demo link), 'never' skips it
      (the screen-review link), 'auto' opens it until someone finishes it once. */
@@ -8399,14 +8819,13 @@ const TOUR_STEPS=[
    before(){goTab('home');const b=document.querySelector('.ttabs [data-pane="h-mine"]');if(b&&b.getAttribute('aria-selected')!=='true')b.click();}},
   {t:'This is your hosting hub',
    b:'Post a game, see who is in, and clear your to-do list. Nothing here is visible to players.',
-   cta:'Got it'},
+   cta:'Got it',
+   /* If Continue was used instead of tapping Hosting, open the hub anyway so the next step has a Back button to point at. */
+   before(){const top=stack[stack.length-1];if(!top||top.type!=='hosting')push({type:'hosting'});}},
   {sel:'#subBack', t:'Back takes you home',
    b:'The bottom tabs are hidden while you are inside a screen. Back returns you to where you were.',
-   tap:'Tap Back to carry on'},
-  {sel:'#setHosting', t:'Hosting is in Settings too',
-   b:'The same shortcut sits at the top of Settings, so you can reach your hosting hub from either place.',
-   cta:'Next',
-   before(){stack=[];goTab('settings');}},
+   tap:'Tap Back to carry on',
+   before(){const top=stack[stack.length-1];if(!top||top.type!=='hosting')push({type:'hosting'});}},
   {sel:'#startTour', t:'That is the tour',
    b:'You can run it again any time from here in Settings.',
    cta:'Done',
